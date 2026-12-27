@@ -30,6 +30,7 @@ const SKILL_BASE_DAMAGE = Object.freeze({
 });
 
 const MAX_RAID_DAMAGE = 9500;
+const ABSOLUTE_MAX_RAID_DAMAGE = 19500;
 const MIN_RAID_DAMAGE = 100;
 const MAX_TICKET_AGE_MS = 120_000;
 const MIN_CONSECUTIVE_TAP_MS = 40;
@@ -48,19 +49,21 @@ function purgeExpiredTickets(nowMs) {
   }
 }
 
-export function issueRaidTicket({ accountId, dayIndex = 1, nowMs = Date.now() }) {
+export function issueRaidTicket({ accountId, dayIndex = 1, beaconEligible = false, nowMs = Date.now() }) {
   if (typeof accountId !== 'string' || !/^0x[0-9a-fA-F]{40}$/.test(accountId)) {
     throw new Error('ANTI_CHEAT_INVALID_ACCOUNT');
   }
   const safeDay = Number.isInteger(Number(dayIndex)) ? Number(dayIndex) : 1;
+  const beaconFlag = beaconEligible ? '1' : '0';
   const nonce = crypto.randomBytes(12).toString('hex');
-  const payload = `${accountId.toLowerCase()}:${safeDay}:${nowMs}:${nonce}`;
+  const payload = `${accountId.toLowerCase()}:${safeDay}:${nowMs}:${nonce}:${beaconFlag}`;
   const sig = crypto.createHmac('sha256', activeTicketSecret).update(payload).digest('hex').slice(0, 32);
   return {
     raidTicket: `${payload}:${sig}`,
     ticketNonce: nonce,
     issuedAtMs: nowMs,
     expiresAtMs: nowMs + MAX_TICKET_AGE_MS,
+    beaconSnapshotted: Boolean(beaconEligible),
     maxDurationSeconds: 90,
   };
 }
@@ -73,6 +76,8 @@ export function verifyAndClampCombatSubmission({
   authoritativeSquadAura = false,
   authoritativePactOverdrive = false,
   authoritativeRelicBonusMult = 1.0,
+  authoritativeStreakMult = 1.0,
+  authoritativePreRaidBonus = 0,
   nowMs = Date.now(),
 }) {
   if (typeof accountId !== 'string' || !/^0x[0-9a-fA-F]{40}$/.test(accountId)) {
@@ -81,27 +86,41 @@ export function verifyAndClampCombatSubmission({
 
   const rawClaimed = Number(claimedDamage);
   const rawRelicMult = Number(authoritativeRelicBonusMult ?? 1.0);
-  if (!Number.isFinite(rawClaimed) || !Number.isFinite(rawRelicMult) || !Number.isFinite(nowMs)) {
+  const rawStreakMult = Number(authoritativeStreakMult ?? 1.0);
+  const rawPreBonus = Number(authoritativePreRaidBonus ?? 0);
+  if (
+    !Number.isFinite(rawClaimed) ||
+    !Number.isFinite(rawRelicMult) ||
+    !Number.isFinite(rawStreakMult) ||
+    !Number.isFinite(rawPreBonus) ||
+    !Number.isFinite(nowMs)
+  ) {
     throw new Error('ANTI_CHEAT_NON_FINITE_INPUT');
   }
 
-  // 1. Mandatory HMAC-SHA256 Raid Ticket Validation (fail-closed: Q4M-SC-01)
+  // 1. Mandatory HMAC-SHA256 Raid Ticket Validation (fail-closed: Q4M-SC-01, Q4M-DL-11)
   if (typeof raidTicket !== 'string' || !raidTicket) {
     throw new Error('ANTI_CHEAT_MISSING_RAID_TICKET');
   }
   const parts = raidTicket.split(':');
-  if (parts.length !== 5) {
+  if (parts.length !== 5 && parts.length !== 6) {
     throw new Error('ANTI_CHEAT_INVALID_TICKET_FORMAT');
   }
-  const [tAccount, tDay, tIssuedStr, tNonce, tSig] = parts;
-  if (!/^[0-9a-f]{16,32}$/.test(tNonce)) {
+  const tAccount = parts[0];
+  const tDay = parts[1];
+  const tIssuedStr = parts[2];
+  const tNonce = parts[3];
+  const tBeaconFlag = parts.length === 6 ? parts[4] : '1';
+  const tSig = parts.length === 6 ? parts[5] : parts[4];
+  if (!/^[0-9a-f]{16,32}$/.test(tNonce) || (tBeaconFlag !== '0' && tBeaconFlag !== '1')) {
     throw new Error('ANTI_CHEAT_INVALID_TICKET_NONCE');
   }
   const issuedMs = Number(tIssuedStr);
   if (!Number.isFinite(issuedMs)) {
     throw new Error('ANTI_CHEAT_INVALID_TICKET_TIMESTAMP');
   }
-  const expectedPayload = `${tAccount}:${tDay}:${tIssuedStr}:${tNonce}`;
+  const expectedPayload =
+    parts.length === 6 ? `${tAccount}:${tDay}:${tIssuedStr}:${tNonce}:${tBeaconFlag}` : `${tAccount}:${tDay}:${tIssuedStr}:${tNonce}`;
   const expectedSig = crypto
     .createHmac('sha256', activeTicketSecret)
     .update(expectedPayload)
@@ -135,7 +154,11 @@ export function verifyAndClampCombatSubmission({
     throw new Error('ANTI_CHEAT_EXCESSIVE_STRIKE_COUNT');
   }
 
-  const safeRelicMult = Math.max(1.0, Math.min(1.65, rawRelicMult));
+  // Q4M-DL-09 & Q4M-DL-11 Fix: Strip +10% Beacon bonus if not snapshotted at ticket issue, and fold streak + preRaidBonus BEFORE final absolute ceiling clamp
+  const adjustedRelicMult = tBeaconFlag === '0' && rawRelicMult >= 1.1 ? Math.max(1.0, rawRelicMult - 0.1) : rawRelicMult;
+  const safeRelicMult = Math.max(1.0, Math.min(1.75, adjustedRelicMult));
+  const safeStreakMult = Math.max(1.0, Math.min(2.0, rawStreakMult));
+  const safePreBonus = Math.max(0, Math.min(3500, Math.floor(rawPreBonus)));
   const baseRollCeil = authoritativePactOverdrive ? 1.56 : authoritativeSquadAura ? 1.45 : 1.16;
 
   let combo = 1.0;
@@ -188,7 +211,9 @@ export function verifyAndClampCombatSubmission({
 
   const effectiveMaxRaid = Math.round(MAX_RAID_DAMAGE * safeRelicMult);
   const physicalCeiling = Math.min(effectiveMaxRaid, maxTheoreticalDamage);
-  const bounded = Math.max(MIN_RAID_DAMAGE, Math.min(physicalCeiling, Math.round(rawClaimed)));
+  const baseBounded = Math.max(MIN_RAID_DAMAGE, Math.min(physicalCeiling, Math.round(rawClaimed)));
+  const totalWithStreakAndPre = Math.round(baseBounded * safeStreakMult) + safePreBonus;
+  const bounded = Math.max(MIN_RAID_DAMAGE, Math.min(ABSOLUTE_MAX_RAID_DAMAGE, totalWithStreakAndPre));
   if (!Number.isInteger(bounded)) {
     throw new Error('ANTI_CHEAT_NON_INTEGER_RESULT');
   }

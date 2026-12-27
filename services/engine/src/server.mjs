@@ -37,11 +37,32 @@ const TG_BOT_INTERNAL_URL = (
 ).replace(/\/$/, '');
 
 const PINNED_MAINNET_VAULT = '0xf4bff9de75feae581ff663883915ef3fcb079f5b';
+const PINNED_MAINNET_CHRONO_SONIC = '0xE497b03A3Bf2d8c461ceEFCe38da68d234318411';
+const PINNED_MAINNET_CHRONO_KAIA = '0x36429204832417a3558711Dc6054E10C16E3167a';
+const PINNED_MAINNET_PAIR_SONIC = '0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65';
+const PINNED_MAINNET_PAIR_KAIA = '0xb6411f6082c26893c4f48ab18e355d010ea4f6dd';
+const PINNED_MAINNET_DISPERSER_SONIC = '0x78642769ab8ad2cae177503d8c572d720516ef06';
+const PINNED_MAINNET_DISPERSER_KAIA = '0x20053eb9d614f758ca27202c7879838fa5b8d5a0';
 const PINNED_PASS_PRICE_WEI = 50_000_000_000_000_000n; // 0.05 KAIA or 0.05 S
+const WALLET_LOOKUP_MAX_REQ_PER_MIN = 30;
 const OFFICIAL_MAINNET_RPCS = Object.freeze({
   8217: ['https://public-en.node.kaia.io', 'https://kaia.blockpi.network/v1/rpc/public'],
   146: ['https://rpc.soniclabs.com', 'https://sonic-rpc.publicnode.com'],
 });
+
+function buildInternalRelayAuthHeaders(pathStr, rawBodyStr, sharedSecret) {
+  const tsVal = String(Math.floor(Date.now() / 1000));
+  const bodySha = crypto.createHash('sha256').update(Buffer.from(rawBodyStr, 'utf8')).digest('hex');
+  const sig = crypto
+    .createHmac('sha256', String(sharedSecret || ''))
+    .update(`${tsVal}.${pathStr}.${bodySha}`)
+    .digest('hex');
+  return {
+    'Content-Type': 'application/json',
+    'X-Internal-Relay-Ts': tsVal,
+    'X-Internal-Relay-Sig': sig,
+  };
+}
 
 const STREAK_MULTIPLIERS = Object.freeze([1.0, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 2.0]);
 
@@ -219,6 +240,26 @@ function applyHtmlCspHeader(res) {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https://chronoraid.com",
       "connect-src 'self' https://public-en.node.kaia.io https://rpc.soniclabs.com",
+      "font-src 'self'",
+      "object-src 'none'",
+      "base-uri 'none'",
+      "form-action 'self'",
+      "frame-ancestors 'self' https://web.telegram.org https://*.telegram.org",
+    ].join('; ')
+  );
+  return nonce;
+}
+
+function applySsrDocCspHeader(res) {
+  const nonce = crypto.randomBytes(16).toString('base64');
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      `script-src 'self' 'nonce-${nonce}'`,
+      `style-src 'self' 'nonce-${nonce}'`,
+      "img-src 'self' data: https://chronoraid.com",
+      "connect-src 'self'",
       "font-src 'self'",
       "object-src 'none'",
       "base-uri 'none'",
@@ -465,8 +506,10 @@ export function createEngineServer({ store = createGameStore() } = {}) {
   let cachedUiMtimeMs = 0;
   const staticAssetCache = new Map();
   const ipRateBuckets = new Map();
+  const walletLookupRateBuckets = new Map();
   const gaslessIpDailyCounts = new Map();
   const memGaslessPushedWallets = new Set();
+  const memGaslessPushedAccounts = new Set();
 
   function getCachedUiTemplate() {
     if (!fs.existsSync(UI_PATH)) return null;
@@ -506,6 +549,26 @@ export function createEngineServer({ store = createGameStore() } = {}) {
     }
     cur.count += 1;
     return cur.count <= RATE_LIMIT_MAX_REQ;
+  }
+
+  function checkWalletLookupRateLimit(req) {
+    if (!req.socket || !req.socket.remoteAddress) return true;
+    const xff = String(req.headers['x-forwarded-for'] || '');
+    const xffParts = xff.split(',').map((s) => s.trim()).filter(Boolean);
+    const clientIp = xffParts.length > 0 ? xffParts[xffParts.length - 1] : String(req.socket.remoteAddress);
+    const now = Date.now();
+    if (walletLookupRateBuckets.size > 4096) {
+      for (const [k, v] of walletLookupRateBuckets.entries()) {
+        if (now - v.windowStart > RATE_LIMIT_WINDOW_MS) walletLookupRateBuckets.delete(k);
+      }
+    }
+    const cur = walletLookupRateBuckets.get(clientIp);
+    if (!cur || now - cur.windowStart > RATE_LIMIT_WINDOW_MS) {
+      walletLookupRateBuckets.set(clientIp, { windowStart: now, count: 1 });
+      return true;
+    }
+    cur.count += 1;
+    return cur.count <= WALLET_LOOKUP_MAX_REQ_PER_MIN;
   }
 
   const server = http.createServer(async (req, res) => {
@@ -549,7 +612,7 @@ export function createEngineServer({ store = createGameStore() } = {}) {
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.writeHead(200, {
           'Content-Type': 'application/pdf',
-          'Content-Disposition': 'inline; filename="ChronoRaid-Arena-Dual-AI-Security-Audit-v043.pdf"',
+          'Content-Disposition': 'inline; filename="ChronoRaid-Arena-Dual-AI-Security-Audit-v052.pdf"',
           'Content-Length': pdfBuf.length,
           'Cache-Control': 'public, max-age=3600',
         });
@@ -559,19 +622,18 @@ export function createEngineServer({ store = createGameStore() } = {}) {
     }
 
     if (isRead && url.pathname === '/audit') {
-      applyHtmlCspHeader(res);
-      const liveContracts = await store.getContractsState();
-      const kaiaChrono = liveContracts.kaia_mainnet_chrono_address || '0x36429204832417a3558711Dc6054E10C16E3167a';
-      const sonicChrono = liveContracts.sonic_mainnet_chrono_address || '0xE497b03A3Bf2d8c461ceEFCe38da68d234318411';
+      const ssrNonce = applySsrDocCspHeader(res);
+      const kaiaChrono = PINNED_MAINNET_CHRONO_KAIA;
+      const sonicChrono = PINNED_MAINNET_CHRONO_SONIC;
       const auditHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChronoRaid Arena — Dual-AI (Qwen 4Max + Gemini) &amp; Foundry 10,000-Run Fuzz Security Audit</title>
-  <meta name="description" content="Public full-stack security audit report for ChronoRaid Arena ($CHRONO ChronoShard.sol, ArenaVault.sol, Anti-Cheat Engine &amp; Wallet Frontend). Independently audited by Alibaba Qwen 4Max, Google Gemini, and 10,000-run Foundry invariant fuzzing." />
+  <title>ChronoRaid Arena — Dual-AI (Qwen 4Max + Gemini) &amp; Foundry 10,000-Run Fuzz Security Audit (v052)</title>
+  <meta name="description" content="Public full-stack security audit report for ChronoRaid Arena ($CHRONO ChronoShard.sol, ChronoBatchDisperser.sol, ArenaVault.sol, Anti-Cheat Engine &amp; Wallet Frontend). Independently audited by Alibaba Qwen 4Max, Google Gemini, and 10,000-run Foundry invariant fuzzing." />
   <link rel="canonical" href="https://chronoraid.com/audit" />
-  <style>
+  <style nonce="${htmlEsc(ssrNonce)}">
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#070913;color:#eef1ff;margin:0;padding:24px;line-height:1.55}
     .wrap{max-width:900px;margin:0 auto}
     .card{background:#101528;border:1px solid rgba(32,227,149,0.38);border-radius:14px;padding:18px;margin-bottom:16px}
@@ -585,13 +647,14 @@ export function createEngineServer({ store = createGameStore() } = {}) {
     table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
     th,td{text-align:left;padding:8px;border-bottom:1px solid rgba(255,255,255,0.08)}
     th{color:#ffb830}
+    .subnote{margin-top:10px;font-size:12.5px;color:#c7d2f8}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
       <span class="badge">🛡️ DUAL-AI FULL-STACK SECURITY AUDIT • QWEN 4MAX + GEMINI + 10,000-RUN FOUNDRY FUZZ</span>
-      <h1>ChronoRaid Arena — Formal Smart Contract, Backend &amp; Wallet-UX Security Audit (v043)</h1>
+      <h1>ChronoRaid Arena — Formal Smart Contract, Backend, Relay &amp; Wallet-UX Security Audit (v052)</h1>
       <p>Zero CAPTCHA • 100% Public &amp; Independently Verifiable. ChronoRaid Arena's Solidity 0.8.24 Mainnet smart contracts, Node.js combat anti-cheat engine, isolated GCP EIP-712 voucher signer, and Web/Telegram Wallet UX were audited across two independent AI model families (<strong>Alibaba Qwen 4Max Deep-Reasoning Auditor</strong> + <strong>Google Gemini Security Auditor</strong>) alongside <strong>10,000-run Foundry invariant fuzzing</strong>, followed by a formal <strong>Qwen 4Max Post-Fix Re-Verification Pass</strong> confirming all remediations.</p>
       <a class="cta" href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Download Formal Audit PDF (security-audit.pdf) ↗</a>
       <a class="cta-sec" href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a>
@@ -617,18 +680,19 @@ export function createEngineServer({ store = createGameStore() } = {}) {
           <tr><td><code>ChronoShard.sol</code> (<code>$CHRONO</code>)</td><td>Kaia Mainnet (8217)</td><td><code>${htmlEsc(kaiaChrono)}</code> — <a href="https://repo.sourcify.dev/8217/${htmlEsc(kaiaChrono)}" target="_blank" rel="noopener noreferrer">Sourcify #63823655 ↗</a></td></tr>
           <tr><td><code>ArenaVault.sol</code></td><td>Sonic (146) &amp; Kaia (8217)</td><td><code>0xf4bff9de75feae581ff663883915ef3fcb079f5b</code> — <a href="https://repo.sourcify.dev/146/0xf4bff9de75feae581ff663883915ef3fcb079f5b" target="_blank" rel="noopener noreferrer">Sourcify #63526880 ↗</a></td></tr>
           <tr><td><code>RelicItems.sol</code></td><td>Sonic (146) &amp; Kaia (8217)</td><td><code>0x7e4acbb3a8b3e794054357f01c7a5e516106d040</code> — <a href="https://repo.sourcify.dev/8217/0x7e4acbb3a8b3e794054357f01c7a5e516106d040" target="_blank" rel="noopener noreferrer">Sourcify #63526883 ↗</a></td></tr>
+          <tr><td><code>ChronoBatchDisperser.sol</code></td><td>Sonic (146) &amp; Kaia (8217)</td><td>Sonic <code>${htmlEsc(PINNED_MAINNET_DISPERSER_SONIC)}</code> • Kaia <code>${htmlEsc(PINNED_MAINNET_DISPERSER_KAIA)}</code> (Sourcify Exact-Match)</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:10px;font-size:12.5px;color:#c7d2f8;"><strong>Custodial &amp; Signer Trust Boundary (Q4M-SC-02 / Q4M-SC-06 / Q4M-SC-27):</strong> User wallet balances and the <code>100,000,000 CHRONO</code> maximum supply cap are 100% non-custodial and immutable (zero post-deploy mint functions, zero admin transfer hooks on user balances). Unclaimed reward pools (<code>40,000,000 CHRONO</code> airdrop escrow in <code>ChronoShard.sol</code> and <code>activePrizePool</code> in <code>ArenaVault.sol</code>) are released via EIP-712 vouchers signed by ChronosLabs' IAM-isolated GCP settlement signer (<code>0xA88b…25B6</code>, isolated from the public game engine container), with transactional Firestore daily/referral caps and strict multi-RPC liveness verification. Note: Native <code>ArenaVault.withdraw(address(0))</code> transfers KAIA/S via standard EVM call — bind an EOA or payable smart wallet with a <code>receive()</code> fallback.</p>
+      <p class="subnote"><strong>Custodial &amp; Signer Trust Boundary (Q4M-SC-02 / Q4M-SC-06 / Q4M-SC-27):</strong> User wallet balances and the <code>100,000,000 CHRONO</code> maximum supply cap are 100% non-custodial and immutable (zero post-deploy mint functions, zero admin transfer hooks on user balances). Unclaimed reward pools (<code>40,000,000 CHRONO</code> airdrop escrow in <code>ChronoShard.sol</code> and <code>activePrizePool</code> in <code>ArenaVault.sol</code>) are released via EIP-712 vouchers signed by ChronosLabs' IAM-isolated GCP settlement signer (<code>0xA88b…25B6</code>, isolated from the public game engine container), with transactional Firestore daily/referral caps and strict multi-RPC liveness verification. Note: Native <code>ArenaVault.withdraw(address(0))</code> transfers KAIA/S via standard EVM call — bind an EOA or payable smart wallet with a <code>receive()</code> fallback.</p>
     </div>
 
     <div class="card">
-      <h2>3. Qwen 4Max Audit &amp; Post-Fix Re-Verification Summary (v043)</h2>
+      <h2>3. Qwen 4Max Audit &amp; Post-Fix Re-Verification Summary (v043 + v052 Delta • 107/107 Findings Verified)</h2>
       <ul>
-        <li><strong>Session &amp; Payout Binding Hardening (<code>Q4M-FE-01</code> — Remediated &amp; Verified):</strong> Replaced unauthenticated handle-derived session mutation with 256-bit cryptographic session tokens (<code>HttpOnly; Secure; SameSite=Lax</code> cookie + <code>X-Session-Token</code> SHA-256 verification), collision-safe random <code>accountId</code> isolation, and first-write-immutable <code>payout_wallet</code> locking.</li>
-        <li><strong>DOM XSS, SSR Injection &amp; Level-3 Nonce CSP (<code>Q4M-FE-02, 03, 06, 07, 11</code> — Remediated &amp; Verified):</strong> Eliminated 100% of <code>innerHTML</code> sinks and inline event handlers, switched SSR <code>String.replace</code> to safe callback closures, added strict HTTPS explorer/DEX hostname allowlists, and enforced per-request 128-bit nonce CSP + HSTS.</li>
-        <li><strong>Fail-Closed Combat Anti-Cheat &amp; Paid Pass Receipt Verification (<code>Q4M-SC-01, 03, 07..10</code>, <code>Q4M-FE-04</code> — Remediated &amp; Verified):</strong> Removed legacy ticketless combat fallback, enforced mandatory HMAC-SHA256 <code>raidTicket</code> + monotonic human-cadence <code>combatLog</code> + shared multi-replica Firestore nonce consumption, and required confirmed on-chain <code>purchaseSeasonPass</code> receipt verification.</li>
-        <li><strong>Transactional Air-Gapped Signer &amp; Canonical EIP-2 Low-<code>s</code> (<code>Q4M-SC-04, 05, 11..14, 19</code> — Remediated &amp; Verified):</strong> Enforced fail-closed multi-RPC quorum checks, <code>@firestore.transactional</code> First-Blood / Founding-100 / 25-referral caps with cycle &amp; contract-referrer rejection, and canonical EIP-2 low-<code>s</code> signatures with recovery self-tests.</li>
+        <li><strong>Session &amp; Payout Binding Hardening (<code>Q4M-FE-01</code>, <code>Q4M-DL-20, 21</code> — Remediated &amp; Verified):</strong> 256-bit cryptographic session tokens (<code>HttpOnly; Secure; SameSite=Lax</code> cookie + <code>X-Session-Token</code> SHA-256 verification), per-key async mutex + Firestore REST <code>updateTime</code> optimistic concurrency control, and first-write-immutable <code>payout_wallet</code> locking.</li>
+        <li><strong>DOM XSS, SSR Injection &amp; Level-3 Nonce CSP (<code>Q4M-FE-02, 03, 06, 07, 11</code>, <code>Q4M-DL-37, 42..44</code> — Remediated &amp; Verified):</strong> Zero <code>innerHTML</code> sinks, zero inline event handlers, throttled WebAudio voice/popup caps, strict HTTPS explorer/DEX hostname allowlists, and per-request 128-bit nonce CSP + HSTS.</li>
+        <li><strong>Fail-Closed Combat Anti-Cheat, Ticket-Snapshotted Armory &amp; Streak Clamp (<code>Q4M-SC-01..10</code>, <code>Q4M-DL-05, 06, 09..13</code> — Remediated &amp; Verified):</strong> Mandatory HMAC-SHA256 <code>raidTicket</code> snapshotting Vanguard Beacon aura at issue time, pinned multi-RPC quorum with bounded LRU cache, pure Co-Op squad aura check, and streak + pre-raid bonuses folded strictly inside <code>ABSOLUTE_MAX_RAID_DAMAGE</code>.</li>
+        <li><strong>Existence-Idempotent Top-3 Settler, HMAC-Gated Gasless Push Relay &amp; Zero-PII Public GitHub Export (<code>Q4M-DL-01..04, 07, 08, 14..19, 22..30</code> — Remediated &amp; Verified):</strong> Existence-based Top-3 voucher idempotency with atomic First-Blood folding, HMAC-SHA256 <code>/internal/*</code> relay auth, cross-chain push+pull double-dip prevention, SafeERC20 + 2-step <code>ChronoBatchDisperser.sol</code>, and allowlist-scanned Zero-PII public GitHub export.</li>
       </ul>
     </div>
   </div>
@@ -647,63 +711,59 @@ export function createEngineServer({ store = createGameStore() } = {}) {
     if (isRead && (url.pathname === '/chrono.tokenlist.json' || url.pathname === '/tokenlist.json')) {
       applyApiCspHeader(res);
       res.setHeader('Access-Control-Allow-Origin', '*');
-      const liveContracts = await store.getContractsState();
-      const sonicChrono =
-        liveContracts.sonic_mainnet_chrono_address ||
-        process.env.SONIC_MAINNET_CHRONO_ADDRESS ||
-        '0xe497b03a3bf2d8c461ceefce38da68d234318411';
-      const kaiaChrono =
-        liveContracts.kaia_mainnet_chrono_address ||
-        process.env.KAIA_MAINNET_CHRONO_ADDRESS ||
-        '0x36429204832417a3558711dc6054e10c16e3167a';
-      const sonicPair = liveContracts.sonic_mainnet_chrono_pair_address || '0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65';
-      const kaiaPair = liveContracts.kaia_mainnet_chrono_pair_address || '0xb6411f6082c26893c4f48ab18e355d010ea4f6dd';
+      // Q4M-DL-28 & Q4M-DL-47 Fix: Pin verified Mainnet addresses (never pull mutable unpinned addresses) + content-derived patch & live timestamp
+      const sonicChrono = PINNED_MAINNET_CHRONO_SONIC;
+      const kaiaChrono = PINNED_MAINNET_CHRONO_KAIA;
+      const sonicPair = PINNED_MAINNET_PAIR_SONIC;
+      const kaiaPair = PINNED_MAINNET_PAIR_KAIA;
+      const tokensArr = [
+        {
+          chainId: 146,
+          address: sonicChrono,
+          name: 'ChronoRaid Shard',
+          symbol: 'CHRONO',
+          decimals: 18,
+          logoURI: 'https://chronoraid.com/logo-200.png',
+          extensions: {
+            website: 'https://chronoraid.com/token',
+            github: 'https://github.com/chronoslabdev/chronoraidarena',
+            airdropPortal: 'https://chronoraid.com/airdrop',
+            securityAuditPdf: 'https://chronoraid.com/security-audit.pdf',
+            sourcifyVerification: `https://repo.sourcify.dev/146/${sonicChrono}`,
+            spookyswapV2Pair: sonicPair,
+            dexScreener: `https://dexscreener.com/sonic/${sonicPair}`,
+            geckoTerminal: `https://www.geckoterminal.com/sonic/pools/${sonicPair}`,
+            batchDisperser: PINNED_MAINNET_DISPERSER_SONIC,
+            sonicFeeMProjectId: 282,
+          },
+        },
+        {
+          chainId: 8217,
+          address: kaiaChrono,
+          name: 'ChronoRaid Shard',
+          symbol: 'CHRONO',
+          decimals: 18,
+          logoURI: 'https://chronoraid.com/logo-200.png',
+          extensions: {
+            website: 'https://chronoraid.com/token',
+            github: 'https://github.com/chronoslabdev/chronoraidarena',
+            airdropPortal: 'https://chronoraid.com/airdrop',
+            securityAuditPdf: 'https://chronoraid.com/security-audit.pdf',
+            sourcifyVerification: `https://repo.sourcify.dev/8217/${kaiaChrono}`,
+            dragonswapV2Pair: kaiaPair,
+            geckoTerminal: `https://www.geckoterminal.com/kaia/pools/${kaiaPair}`,
+            batchDisperser: PINNED_MAINNET_DISPERSER_KAIA,
+          },
+        },
+      ];
+      const contentPatch = parseInt(sha256Hex(JSON.stringify(tokensArr)).slice(0, 4), 16) % 1000;
       const tokenListDoc = {
         name: 'ChronoRaid Official Token List',
-        timestamp: '2026-12-27T21:00:00.000Z',
-        version: { major: 1, minor: 4, patch: 8 },
+        timestamp: new Date().toISOString(),
+        version: { major: 1, minor: 5, patch: contentPatch },
         logoURI: 'https://chronoraid.com/logo-200.png',
         keywords: ['chronoraid', 'gamefi', 'sonic', 'kaia', 'rpg', 'feem'],
-        tokens: [
-          {
-            chainId: 146,
-            address: sonicChrono,
-            name: 'ChronoRaid Shard',
-            symbol: 'CHRONO',
-            decimals: 18,
-            logoURI: 'https://chronoraid.com/logo-200.png',
-            extensions: {
-              website: 'https://chronoraid.com/token',
-              github: 'https://github.com/chronoslabdev/chronoraidarena',
-              airdropPortal: 'https://chronoraid.com/airdrop',
-              securityAuditPdf: 'https://chronoraid.com/security-audit.pdf',
-              sourcifyVerification: `https://repo.sourcify.dev/146/${sonicChrono}`,
-              spookyswapV2Pair: sonicPair,
-              dexScreener: `https://dexscreener.com/sonic/${sonicPair}`,
-              geckoTerminal: `https://www.geckoterminal.com/sonic/pools/${sonicPair}`,
-              batchDisperser: '0x78642769ab8ad2cae177503d8c572d720516ef06',
-              sonicFeeMProjectId: 282,
-            },
-          },
-          {
-            chainId: 8217,
-            address: kaiaChrono,
-            name: 'ChronoRaid Shard',
-            symbol: 'CHRONO',
-            decimals: 18,
-            logoURI: 'https://chronoraid.com/logo-200.png',
-            extensions: {
-              website: 'https://chronoraid.com/token',
-              github: 'https://github.com/chronoslabdev/chronoraidarena',
-              airdropPortal: 'https://chronoraid.com/airdrop',
-              securityAuditPdf: 'https://chronoraid.com/security-audit.pdf',
-              sourcifyVerification: `https://repo.sourcify.dev/8217/${kaiaChrono}`,
-              dragonswapV2Pair: kaiaPair,
-              geckoTerminal: `https://www.geckoterminal.com/kaia/pools/${kaiaPair}`,
-              batchDisperser: '0x20053eb9d614f758ca27202c7879838fa5b8d5a0',
-            },
-          },
-        ],
+        tokens: tokensArr,
       };
       const buf = Buffer.from(JSON.stringify(tokenListDoc, null, 2), 'utf8');
       res.writeHead(200, {
@@ -716,33 +776,26 @@ export function createEngineServer({ store = createGameStore() } = {}) {
     }
 
     if (isRead && (url.pathname === '/token' || url.pathname === '/chrono')) {
-      applyHtmlCspHeader(res);
-      const liveContracts = await store.getContractsState();
-      const sonicChrono =
-        liveContracts.sonic_mainnet_chrono_address ||
-        process.env.SONIC_MAINNET_CHRONO_ADDRESS ||
-        '0xe497b03a3bf2d8c461ceefce38da68d234318411';
-      const kaiaChrono =
-        liveContracts.kaia_mainnet_chrono_address ||
-        process.env.KAIA_MAINNET_CHRONO_ADDRESS ||
-        '0x36429204832417a3558711dc6054e10c16e3167a';
-      const sonicPair = liveContracts.sonic_mainnet_chrono_pair_address || '0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65';
-      const kaiaPair = liveContracts.kaia_mainnet_chrono_pair_address || '0xb6411f6082c26893c4f48ab18e355d010ea4f6dd';
-      const sonicDisperser = liveContracts.sonic_mainnet_batch_disperser_address || '0x78642769ab8ad2cae177503d8c572d720516ef06';
-      const kaiaDisperser = liveContracts.kaia_mainnet_batch_disperser_address || '0x20053eb9d614f758ca27202c7879838fa5b8d5a0';
+      const ssrNonce = applySsrDocCspHeader(res);
+      const sonicChrono = PINNED_MAINNET_CHRONO_SONIC;
+      const kaiaChrono = PINNED_MAINNET_CHRONO_KAIA;
+      const sonicPair = PINNED_MAINNET_PAIR_SONIC;
+      const kaiaPair = PINNED_MAINNET_PAIR_KAIA;
+      const sonicDisperser = PINNED_MAINNET_DISPERSER_SONIC;
+      const kaiaDisperser = PINNED_MAINNET_DISPERSER_KAIA;
       const tokenHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChronoRaid Shard ($CHRONO) — Verified Dual-Chain Token, 2,000+ Holders &amp; DEX Pools (Sonic 146 × Kaia 8217)</title>
-  <meta name="description" content="Official ChronoRaid Shard ($CHRONO) token hub: 100,000,000 fixed supply, 2,000+ verified on-chain Mainnet holders across Sonic (146) &amp; Kaia (8217), live SpookySwap &amp; DragonSwap V2 pools, Sourcify exact-match proofs, and 16-page Dual-AI Security Audit." />
+  <meta name="description" content="Official ChronoRaid Shard ($CHRONO) token hub: 100,000,000 fixed supply, 2,000+ verified on-chain Mainnet holders across Sonic (146) &amp; Kaia (8217), live SpookySwap &amp; DragonSwap V2 pools, Sourcify exact-match proofs, and Dual-AI Security Audit." />
   <link rel="canonical" href="https://chronoraid.com/token" />
   <meta property="og:title" content="ChronoRaid Shard ($CHRONO) — 2,000+ Verified Holders, DEX Pools &amp; Dual-AI Audit" />
   <meta property="og:description" content="Check 500 CHRONO Vanguard Beacon status (+10% Overdrive), claim 12,500 CHRONO (5x Founding 100, 0 approvals), or inspect live Sonic &amp; Kaia DEX pools." />
   <meta property="og:url" content="https://chronoraid.com/token" />
   <meta property="og:image" content="https://chronoraid.com/og/airdrop-card.png" />
-  <style>
+  <style nonce="${htmlEsc(ssrNonce)}">
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#070913;color:#eef1ff;margin:0;padding:22px;line-height:1.55}
     .wrap{max-width:880px;margin:0 auto}
     .card{background:#101528;border:1px solid rgba(24,224,217,0.32);border-radius:14px;padding:18px;margin-bottom:15px}
@@ -776,7 +829,7 @@ export function createEngineServer({ store = createGameStore() } = {}) {
       <div class="cta-row">
         <a class="cta" href="/airdrop">🪂 Check 0x Wallet &amp; Claim 12,500 CHRONO</a>
         <a class="cta alt" href="/">⚔️ Play 90s Boss Raid (0 Wallet Popups)</a>
-        <a class="cta alt" href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 16-Page Dual-AI Audit PDF ↗</a>
+        <a class="cta alt" href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 26-Page Dual-AI Audit PDF ↗</a>
         <a class="cta alt" href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a>
         <a class="cta alt" href="/chrono.tokenlist.json" target="_blank" rel="noopener noreferrer">📋 Uniswap TokenList JSON ↗</a>
       </div>
@@ -824,13 +877,13 @@ export function createEngineServer({ store = createGameStore() } = {}) {
     }
 
     if (isRead && url.pathname === '/contracts') {
-      applyHtmlCspHeader(res);
+      const ssrNonce = applySsrDocCspHeader(res);
       const liveContracts = await store.getContractsState();
       const onchain = await fetchLiveOnChainVaultState({ liveContracts });
-      const kaiaChrono = liveContracts.kaia_mainnet_chrono_address || process.env.KAIA_MAINNET_CHRONO_ADDRESS || '';
-      const sonicChrono = liveContracts.sonic_mainnet_chrono_address || process.env.SONIC_MAINNET_CHRONO_ADDRESS || '';
-      const sonicPair = liveContracts.sonic_mainnet_chrono_pair_address || '';
-      const kaiaPair = liveContracts.kaia_mainnet_chrono_pair_address || '';
+      const kaiaChrono = PINNED_MAINNET_CHRONO_KAIA;
+      const sonicChrono = PINNED_MAINNET_CHRONO_SONIC;
+      const sonicPair = PINNED_MAINNET_PAIR_SONIC;
+      const kaiaPair = PINNED_MAINNET_PAIR_KAIA;
       const chronoCardHtml = `<div class="card">
       <h2>3. ChronoShard.sol ($CHRONO) — <code>${htmlEsc(sonicChrono || kaiaChrono || 'Deployed')}</code></h2>
       <ul>
@@ -850,11 +903,11 @@ function burnForOverdrive(uint256 levels) external</pre>
   <title>ChronoRaid Arena — Sourcify Verified Mainnet Smart Contracts (Kaia 8217 × Sonic 146)</title>
   <meta name="description" content="Verified Mainnet Solidity 0.8.24 smart contracts for ChronoRaid Arena: ArenaVault.sol (0xf4bff9de75feae581ff663883915ef3fcb079f5b), RelicItems.sol, and ChronoShard.sol ($CHRONO)." />
   <link rel="canonical" href="https://chronoraid.com/contracts" />
-  <style>
+  <style nonce="${htmlEsc(ssrNonce)}">
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#070913;color:#eef1ff;margin:0;padding:24px;line-height:1.55}
     .wrap{max-width:860px;margin:0 auto}
     .card{background:#101528;border:1px solid rgba(124,92,255,0.35);border-radius:14px;padding:18px;margin-bottom:16px}
-    h1{font-size:22px;margin:0 0 8px;color:#18e0d9}
+    h1{font-size:22px;margin:10px 0 8px;color:#18e0d9}
     h2{font-size:16px;margin:0 0 10px;color:#ffb830}
     code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(0,0,0,0.45);padding:3px 6px;border-radius:6px;color:#20e395;font-size:12.5px}
     pre{padding:12px;overflow-x:auto}
@@ -866,7 +919,7 @@ function burnForOverdrive(uint256 levels) external</pre>
   <div class="wrap">
     <div class="card">
       <span class="badge">SOURCIFY EXACT_MATCH VERIFIED • DUAL-AI AUDITED (QWEN 4MAX + GEMINI) • 10,000-RUN FOUNDRY FUZZED</span>
-      <h1 style="margin-top:10px;">ChronoRaid Arena — Dual-Chain Mainnet Smart Contracts</h1>
+      <h1>ChronoRaid Arena — Dual-Chain Mainnet Smart Contracts</h1>
       <p>Deterministic verified bytecode deployed by ChronosLabs across <strong>Kaia Mainnet (Chain ID 8217)</strong> and <strong>Sonic Mainnet (Chain ID 146, Sonic 90% FeeM Project #282)</strong>. Pull-over-push solvency invariant (<code>activePrizePool + totalClaimable == totalEscrowedLiabilities</code>); reward &amp; airdrop pool releases authorized via ChronosLabs' IAM-isolated EIP-712 settlement signer.</p>
       <p><a href="/">⚔️ Launch Playable 90s Boss Raid</a> • <a href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a> • <a href="/audit">🛡️ Dual-AI Security Audit</a> • <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Download Audit PDF ↗</a> • <a href="/api/v1/bounty/ev-radar">📊 Live Bounty EV Radar JSON</a></p>
     </div>
@@ -1133,10 +1186,10 @@ function relicPower(address player, uint256 relicId) external view returns (uint
       <description>${xmlEsc((drop.posts && drop.posts.en) || '')}</description>
     </item>
     <item>
-      <title>ChronoRaid Arena — Formal 16-Page Dual-AI Security Audit Published (Alibaba Qwen 4Max + Google Gemini + 10,000-Run Foundry Fuzz)</title>
+      <title>ChronoRaid Arena — Formal 26-Page Dual-AI Security Audit Published (Alibaba Qwen 4Max + Google Gemini + 10,000-Run Foundry Fuzz)</title>
       <link>https://chronoraid.com/audit</link>
       <guid isPermaLink="true">https://chronoraid.com/security-audit.pdf</guid>
-      <description>Zero ERC-20 token approvals or permits in ChronoShard.claimGenesisDrop (0 wei value), zero signatures to check 0x Sonic (146) &amp; Kaia (8217) eligibility, 55/55 findings verified with 0 Critical/High remaining. Read full PDF: https://chronoraid.com/security-audit.pdf</description>
+      <description>Zero ERC-20 token approvals or permits in ChronoShard.claimGenesisDrop &amp; 0-Connect Gasless Push (0 wei value), zero signatures to check 0x Sonic (146) &amp; Kaia (8217) eligibility, 107/107 findings verified across 6 Qwen 4Max passes with 0 Critical/High remaining. Read full PDF: https://chronoraid.com/security-audit.pdf</description>
     </item>
   </channel>
 </rss>`;
@@ -1342,7 +1395,13 @@ function relicPower(address player, uint256 relicId) external view returns (uint
       }
 
       if (req.method === 'GET' && url.pathname === '/api/v1/bounty/claimable') {
+        if (!checkWalletLookupRateLimit(req)) {
+          throw new HttpError(429, 'WALLET_LOOKUP_RATE_LIMIT_EXCEEDED');
+        }
         const wallet = String(url.searchParams.get('wallet') || '').trim();
+        if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
+          throw new HttpError(400, 'INVALID_WALLET_ADDRESS');
+        }
         const vouchers = await store.getClaimableBountyVouchers(wallet);
         res.writeHead(200);
         res.end(JSON.stringify({ wallet, vouchers }));
@@ -1351,30 +1410,34 @@ function relicPower(address player, uint256 relicId) external view returns (uint
 
       if (isRead && url.pathname === '/api/v1/airdrop/check') {
         const rawWallet = String(url.searchParams.get('wallet') || '').trim();
-        const wallet = /^0x[0-9a-fA-F]{40}$/.test(rawWallet) ? rawWallet : '';
+        if (rawWallet && !/^0x[0-9a-fA-F]{40}$/.test(rawWallet)) {
+          throw new HttpError(400, 'INVALID_WALLET_ADDRESS');
+        }
+        const wallet = rawWallet;
+        if (wallet && !checkWalletLookupRateLimit(req)) {
+          throw new HttpError(429, 'WALLET_LOOKUP_RATE_LIMIT_EXCEEDED');
+        }
         const rawAccountId = String(url.searchParams.get('accountId') || '').trim();
-        const accountId = /^0x[0-9a-fA-F]{40}$/.test(rawAccountId) ? rawAccountId : '';
         const rawRef = String(url.searchParams.get('referrer') || '').trim();
         const referrer = /^0x[0-9a-fA-F]{40}$/.test(rawRef) ? rawRef : '';
 
-        // Q4M-FE-23: Only expose wildcard CORS on pure public wallet lookups; verify session auth before reading private accountId state
-        if (!accountId) {
+        // Q4M-FE-23 & Q4M-DL-40: Require valid session authentication whenever accountId is supplied; only expose wildcard CORS on pure public wallet lookups
+        let authedAccountId = '';
+        if (rawAccountId) {
+          await requireAuthenticatedSession(req, store, rawAccountId);
+          authedAccountId = rawAccountId;
+        } else {
           res.setHeader('Access-Control-Allow-Origin', '*');
         }
-        let authedAccountId = '';
-        if (accountId) {
-          const callerToken = extractSessionToken(req);
-          if (callerToken) {
-            const candSess = await store.getSession(accountId);
-            if (candSess && candSess.session_token_sha256 && timingSafeHexEq(sha256Hex(callerToken), candSess.session_token_sha256)) {
-              authedAccountId = accountId;
-            }
-          }
-        }
 
-        const [liveContracts, sess] = await Promise.all([
+        const [liveContracts, sess, gaslessClaimed] = await Promise.all([
           store.getContractsState(),
           store.findVerifiedSessionForAirdrop({ accountId: authedAccountId, wallet }),
+          wallet
+            ? (store.isFirestoreBacked
+                ? store.hasGaslessGenesisClaimMarker(wallet)
+                : Promise.resolve(memGaslessPushedWallets.has(wallet.toLowerCase())))
+            : Promise.resolve(false),
         ]);
         const hasRef =
           (Boolean(referrer) && referrer.toLowerCase() !== wallet.toLowerCase()) ||
@@ -1390,6 +1453,10 @@ function relicPower(address player, uint256 relicId) external view returns (uint
 
         for (const ck of ['kaia', 'sonic']) {
           const ch = eligibility.chains[ck];
+          if (gaslessClaimed) {
+            ch.hasClaimedGenesis = true;
+            ch.claimedViaGaslessPush = true;
+          }
           ch.raidVerified = raidVerified;
           ch.vanguardQuestDone = vanguardQuestDone;
           ch.readyToClaimNow = Boolean(
@@ -1449,6 +1516,9 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         const effectiveAccountId = sess.account_id || accountId;
 
         if (!store.isFirestoreBacked) {
+          if (memGaslessPushedWallets.has(payoutWallet.toLowerCase())) {
+            throw new HttpError(400, 'WALLET_ALREADY_RECEIVED_GASLESS_CHRONO_PUSH');
+          }
           res.writeHead(200);
           res.end(
             JSON.stringify({
@@ -1473,19 +1543,21 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           return;
         }
 
+        const relaySecret = await store.getOrInitSharedTicketSecret();
+        const signBody = JSON.stringify({
+          accountId: effectiveAccountId,
+          chain,
+          payoutWallet,
+          referrer,
+        });
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 7500);
         let signerJson = null;
         try {
           const signerRes = await fetch(`${TG_BOT_INTERNAL_URL}/internal/airdrop/sign`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              accountId: effectiveAccountId,
-              chain,
-              payoutWallet,
-              referrer,
-            }),
+            headers: buildInternalRelayAuthHeaders('/internal/airdrop/sign', signBody, relaySecret),
+            body: signBody,
             signal: ctrl.signal,
           });
           signerJson = await signerRes.json();
@@ -1522,7 +1594,7 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         if (!/^0x[0-9a-fA-F]{40}$/.test(accountId) || !/^0x[0-9a-fA-F]{40}$/.test(payoutWallet)) {
           throw new HttpError(400, 'INVALID_GASLESS_PUSH_REQUEST');
         }
-        await requireAuthenticatedSession(req, store, accountId);
+        const authedSess = await requireAuthenticatedSession(req, store, accountId);
 
         const sess = await store.findVerifiedSessionForAirdrop({ accountId, wallet: payoutWallet });
         if (!sess || sess.is_bot || Number(sess.physics_verified_raids || 0) < 1) {
@@ -1555,12 +1627,15 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         }
 
         if (!store.isFirestoreBacked) {
-          const memKey = `${chain}:${payoutWallet.toLowerCase()}`;
-          if (memGaslessPushedWallets.has(memKey)) {
+          // Q4M-DL-02 & Q4M-DL-03 Fix: Global wallet + account lifetime markers block dual-chain double-push & push+pull double-dip
+          const wLow = payoutWallet.toLowerCase();
+          const aLow = accountId.toLowerCase();
+          if (memGaslessPushedWallets.has(wLow) || memGaslessPushedAccounts.has(aLow)) {
             throw new HttpError(400, 'GASLESS_PUSH_ALREADY_CLAIMED');
           }
-          memGaslessPushedWallets.add(memKey);
-          const mockTx = '0x' + sha256Hex(`gasless:${memKey}`);
+          memGaslessPushedWallets.add(wLow);
+          memGaslessPushedAccounts.add(aLow);
+          const mockTx = '0x' + sha256Hex(`gasless:${chain}:${wLow}`);
           const expBase = chain === 'kaia' ? 'https://kaiascan.io' : 'https://sonicscan.org';
           res.writeHead(200);
           res.end(
@@ -1577,6 +1652,13 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           return;
         }
 
+        const relaySecret = await store.getOrInitSharedTicketSecret();
+        const pushBody = JSON.stringify({
+          accountId: sess.account_id || accountId,
+          chain,
+          payoutWallet,
+          sessionTokenSha256: authedSess.session_token_sha256 || '',
+        });
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 22_000);
         let pushJson = null;
@@ -1584,12 +1666,8 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         try {
           const pushRes = await fetch(`${TG_BOT_INTERNAL_URL}/internal/airdrop/gasless-push`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              accountId: sess.account_id || accountId,
-              chain,
-              payoutWallet,
-            }),
+            headers: buildInternalRelayAuthHeaders('/internal/airdrop/gasless-push', pushBody, relaySecret),
+            body: pushBody,
             signal: ctrl.signal,
           });
           pushOk = pushRes.ok;
@@ -1616,13 +1694,22 @@ function relicPower(address player, uint256 relicId) external view returns (uint
 
       if (req.method === 'GET' && url.pathname === '/api/v1/armory/status') {
         const rawW = String(url.searchParams.get('wallet') || '').trim();
-        const wallet = /^0x[0-9a-fA-F]{40}$/.test(rawW) ? rawW : '';
+        if (rawW && !/^0x[0-9a-fA-F]{40}$/.test(rawW)) {
+          throw new HttpError(400, 'INVALID_WALLET_ADDRESS');
+        }
+        const wallet = rawW;
+        if (wallet && !checkWalletLookupRateLimit(req)) {
+          throw new HttpError(429, 'WALLET_LOOKUP_RATE_LIMIT_EXCEEDED');
+        }
         const chain = url.searchParams.get('chain') === 'kaia' ? 'kaia' : 'sonic';
         const rawAcct = String(url.searchParams.get('accountId') || '').trim();
-        const [g, liveContracts, sess] = await Promise.all([
+        let sess = {};
+        if (rawAcct) {
+          sess = await requireAuthenticatedSession(req, store, rawAcct);
+        }
+        const [g, liveContracts] = await Promise.all([
           store.getGlobalState(),
           store.getContractsState(),
-          /^0x[0-9a-fA-F]{40}$/.test(rawAcct) ? store.getSession(rawAcct) : Promise.resolve({}),
         ]);
         const targetWallet = wallet || (sess && sess.payout_wallet) || '';
         const armory = await fetchPlayerRelicPower({
@@ -1841,18 +1928,20 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         let signedVoucher = null;
         let signerReason = '';
         if (store.isFirestoreBacked) {
+          const relaySecret = await store.getOrInitSharedTicketSecret();
+          const fbBody = JSON.stringify({
+            intentId: intent.intent_id,
+            accountId,
+            chain,
+            payoutWallet,
+          });
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 6500);
           try {
             const signerRes = await fetch(`${TG_BOT_INTERNAL_URL}/internal/first-blood/issue`, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                intentId: intent.intent_id,
-                accountId,
-                chain,
-                payoutWallet,
-              }),
+              headers: buildInternalRelayAuthHeaders('/internal/first-blood/issue', fbBody, relaySecret),
+              body: fbBody,
               signal: ctrl.signal,
             });
             const signerJson = await signerRes.json();
@@ -1892,28 +1981,31 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         if (!/^0x[0-9a-fA-F]{40}$/.test(accountId) || !Object.prototype.hasOwnProperty.call(QUEST_REWARDS, questId)) {
           throw new HttpError(400, 'INVALID_QUEST_CLAIM');
         }
-        const sess = await requireAuthenticatedSession(req, store, accountId);
-        const claimed = Array.isArray(sess.claimed_quests) ? [...sess.claimed_quests] : [];
-        let bonusMoves = Math.min(11, Number(sess.bonus_free_moves || 0));
-        if (!claimed.includes(questId)) {
-          claimed.push(questId);
-          bonusMoves = Math.min(11, bonusMoves + QUEST_REWARDS[questId]);
-          await store.saveSession(accountId, {
+        await requireAuthenticatedSession(req, store, accountId);
+        const updatedSess = await store.mutateSession(accountId, (sess) => {
+          const claimed = Array.isArray(sess.claimed_quests) ? [...sess.claimed_quests] : [];
+          let bonusMoves = Math.min(11, Number(sess.bonus_free_moves || 0));
+          if (!claimed.includes(questId)) {
+            claimed.push(questId);
+            bonusMoves = Math.min(11, bonusMoves + QUEST_REWARDS[questId]);
+          }
+          return {
             ...sess,
             claimed_quests: claimed,
             bonus_free_moves: bonusMoves,
-          });
-        }
-        const used = Number(sess.sponsored_moves_used || 0);
+          };
+        });
+        const used = Number(updatedSess.sponsored_moves_used || 0);
+        const bonusMoves = Number(updatedSess.bonus_free_moves || 0);
         res.writeHead(200);
         res.end(
           JSON.stringify({
             status: 'quest_claimed',
             questId,
-            claimedQuests: claimed,
+            claimedQuests: updatedSess.claimed_quests,
             bonusFreeMoves: bonusMoves,
             remainingFreeMoves: Math.max(0, MAX_FREE_MOVES + bonusMoves - used),
-            seasonPassActive: Boolean(sess.season_pass_active),
+            seasonPassActive: Boolean(updatedSess.season_pass_active),
           })
         );
         return;
@@ -1931,10 +2023,7 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           throw new HttpError(402, 'ONCHAIN_PASS_PURCHASE_TX_REQUIRED');
         }
 
-        const [g, liveContracts] = await Promise.all([
-          store.getGlobalState(),
-          store.getContractsState(),
-        ]);
+        const liveContracts = await store.getContractsState();
 
         let verifiedPayer = sess.payout_wallet || '';
         if (store.isFirestoreBacked) {
@@ -1955,14 +2044,17 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         }
 
         await store.consumeSeasonPassTxHash(txHash, accountId, chainId);
-        await store.saveSession(accountId, {
-          ...sess,
-          payout_wallet: sess.payout_wallet || verifiedPayer,
+        await store.mutateSession(accountId, (cur) => ({
+          ...cur,
+          payout_wallet: cur.payout_wallet || verifiedPayer,
           season_pass_active: true,
-        });
-        // Q4M-FE-04 Fix: Accurate USD accounting for 0.05 KAIA/S native pass (~$0.05 * 0.81 = $0.0405, never $3.99 * 0.81)
-        const nextPool = Number(g.active_prize_pool_usd || 148.5) + 0.05 * 0.81;
-        await store.updateGlobalState({ active_prize_pool_usd: Number(nextPool.toFixed(4)) });
+        }));
+        // Q4M-FE-04 Fix: Accurate USD accounting via atomic mutateGlobalState
+        const updatedGlobal = await store.mutateGlobalState((curG) => ({
+          ...curG,
+          active_prize_pool_usd: Number((Number(curG.active_prize_pool_usd || 148.5) + 0.05 * 0.81).toFixed(4)),
+        }));
+        const nextPool = Number(updatedGlobal.active_prize_pool_usd || 148.5);
 
         res.writeHead(200);
         res.end(
@@ -1981,15 +2073,32 @@ function relicPower(address player, uint256 relicId) external view returns (uint
       if (req.method === 'POST' && url.pathname === '/api/v1/raid/start') {
         const body = await readJsonBody(req);
         const accountId = String(body.accountId || '').trim();
+        const chain = body.chain === 'kaia' ? 'kaia' : 'sonic';
         if (!/^0x[0-9a-fA-F]{40}$/.test(accountId)) throw new HttpError(400, 'INVALID_ACCOUNT');
-        await requireAuthenticatedSession(req, store, accountId);
+        const sess = await requireAuthenticatedSession(req, store, accountId);
 
-        const [g, sharedSecret] = await Promise.all([
+        const [g, liveContracts, sharedSecret] = await Promise.all([
           store.getGlobalState(),
+          store.getContractsState(),
           store.getOrInitSharedTicketSecret(),
         ]);
         setSharedRaidTicketSecret(sharedSecret);
-        const ticket = issueRaidTicket({ accountId, dayIndex: Number(g.day_index || 1) });
+        // Q4M-DL-11 Fix: Snapshot Vanguard Beacon >=500 CHRONO aura at raid ticket issue time
+        let beaconEligible = false;
+        if (/^0x[0-9a-fA-F]{40}$/.test(String(sess.payout_wallet || ''))) {
+          const armoryAtStart = await fetchPlayerRelicPower({
+            liveContracts,
+            chainKey: chain,
+            player: sess.payout_wallet,
+            weakness: g.elemental_weakness,
+          });
+          beaconEligible = Boolean(armoryAtStart && armoryAtStart.beaconHolderActive);
+        }
+        const ticket = issueRaidTicket({
+          accountId,
+          dayIndex: Number(g.day_index || 1),
+          beaconEligible,
+        });
         res.writeHead(200);
         res.end(JSON.stringify(ticket));
         return;
@@ -2015,16 +2124,17 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           : '';
         // Respect immutable payout_wallet lock (Q4M-FE-01)
         const payoutWallet = sess.payout_wallet || candidateWallet;
+        // Q4M-DL-10 Fix: Pure Co-Op squad aura requires actual pact partner/inviter (never unlocked by solo social quests alone)
         const serverPactOverdrive = Boolean(sess.pact_inviter || Number(sess.pact_partners_count || 0) > 0);
-        const serverSquadAura = Boolean(
-          serverPactOverdrive || (Array.isArray(sess.claimed_quests) && sess.claimed_quests.length > 0)
-        );
+        const serverSquadAura = serverPactOverdrive;
         const relicState = await fetchPlayerRelicPower({
           liveContracts,
           chainKey: chain,
           player: payoutWallet,
           weakness: g.elemental_weakness,
         });
+        const previewStreak = computeRaidStreakState(sess, { advanceToday: !sess.is_bot });
+        const preRaidBonus = Math.max(0, Math.min(3500, Number(sess.pre_raid_bonus_dmg || 0)));
 
         const combatAttestation = verifyAndClampCombatSubmission({
           accountId,
@@ -2034,72 +2144,59 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           authoritativeSquadAura: serverSquadAura,
           authoritativePactOverdrive: serverPactOverdrive,
           authoritativeRelicBonusMult: relicState.bonusMult,
+          authoritativeStreakMult: previewStreak.raidStreakMult,
+          authoritativePreRaidBonus: preRaidBonus,
         });
         await store.consumeRaidTicketNonce(combatAttestation.ticketNonce, combatAttestation.ticketExpiresAtMs);
 
         const isPhysicsVerified = combatAttestation.attestationMode === 'hmac-ticket+combat-physics';
-        const streakState = computeRaidStreakState(sess, { advanceToday: isPhysicsVerified && !sess.is_bot });
-        const preRaidBonus = Math.max(0, Math.min(3500, Number(sess.pre_raid_bonus_dmg || 0)));
-        const streakBoostedDamage = Math.round(combatAttestation.verifiedDamage * streakState.raidStreakMult);
-        const rawDamage = streakBoostedDamage + preRaidBonus;
+        const rawDamage = combatAttestation.verifiedDamage;
 
-        const nextPhysicsRaids = Number(sess.physics_verified_raids || 0) + (isPhysicsVerified ? 1 : 0);
-        const awardInviteePactMoves = Boolean(sess.pact_inviter && !sess.pact_bonus_awarded && isPhysicsVerified && !sess.is_bot);
+        let quotaInfo = null;
+        let streakState = previewStreak;
+        let nextPhysicsRaids = 0;
+        let finalPayoutWallet = payoutWallet;
+        let capExceeded = false;
 
-        const used = Number(sess.sponsored_moves_used || 0);
-        const bonusMoves = Math.min(11, Number(sess.bonus_free_moves || 0) + (awardInviteePactMoves ? 5 : 0));
-        const effectiveCap = MAX_FREE_MOVES + bonusMoves;
-        const passActive = Boolean(sess.season_pass_active);
+        await store.mutateSession(accountId, (curSess) => {
+          streakState = computeRaidStreakState(curSess, { advanceToday: isPhysicsVerified && !curSess.is_bot });
+          nextPhysicsRaids = Number(curSess.physics_verified_raids || 0) + (isPhysicsVerified ? 1 : 0);
+          const awardInviteePactMoves = Boolean(
+            curSess.pact_inviter && !curSess.pact_bonus_awarded && isPhysicsVerified && !curSess.is_bot
+          );
+          const used = Number(curSess.sponsored_moves_used || 0);
+          const bonusMoves = Math.min(11, Number(curSess.bonus_free_moves || 0) + (awardInviteePactMoves ? 5 : 0));
+          const effectiveCap = MAX_FREE_MOVES + bonusMoves;
+          const passActive = Boolean(curSess.season_pass_active);
+          finalPayoutWallet = curSess.payout_wallet || payoutWallet;
 
-        let quotaInfo;
-        let nextPool = Number(g.active_prize_pool_usd || 148.5);
-
-        if (passActive) {
-          nextPool += 0.5 * 0.81;
-          await store.saveSession(accountId, {
-            ...sess,
-            handle,
-            chain,
-            payout_wallet: payoutWallet,
-            bonus_free_moves: bonusMoves,
-            pact_bonus_awarded: sess.pact_bonus_awarded || awardInviteePactMoves,
-            physics_verified_raids: nextPhysicsRaids,
-            raid_streak_days: streakState.raidStreakDays,
-            last_raid_utc_date: streakState.lastRaidUtcDate,
-            pre_raid_bonus_dmg: 0,
-          });
-          quotaInfo = {
-            accountId,
-            sponsoredMovesUsed: used,
-            bonusFreeMoves: bonusMoves,
-            remainingFreeMoves: Math.max(0, effectiveCap - used),
-            seasonPassActive: true,
-            gasMode: chain === 'sonic' ? 'self-funded-session-key (90% FeeM rebate)' : 'self-funded-kaia-session',
-          };
-        } else {
+          if (passActive) {
+            quotaInfo = {
+              accountId,
+              sponsoredMovesUsed: used,
+              bonusFreeMoves: bonusMoves,
+              remainingFreeMoves: Math.max(0, effectiveCap - used),
+              seasonPassActive: true,
+              gasMode: chain === 'sonic' ? 'self-funded-session-key (90% FeeM rebate)' : 'self-funded-kaia-session',
+            };
+            return {
+              ...curSess,
+              handle,
+              chain,
+              payout_wallet: finalPayoutWallet,
+              bonus_free_moves: bonusMoves,
+              pact_bonus_awarded: curSess.pact_bonus_awarded || awardInviteePactMoves,
+              physics_verified_raids: nextPhysicsRaids,
+              raid_streak_days: streakState.raidStreakDays,
+              last_raid_utc_date: streakState.lastRaidUtcDate,
+              pre_raid_bonus_dmg: 0,
+            };
+          }
           if (used >= effectiveCap) {
-            res.writeHead(402);
-            res.end(
-              JSON.stringify({
-                error: 'FREE_GAS_CAP_REACHED: Summon 1 Co-Op Wingman (+5 Moves), complete Quests (+6), or unlock Pass',
-              })
-            );
-            return;
+            capExceeded = true;
+            return curSess;
           }
           const nextUsed = used + 1;
-          await store.saveSession(accountId, {
-            ...sess,
-            handle,
-            chain,
-            payout_wallet: payoutWallet,
-            sponsored_moves_used: nextUsed,
-            bonus_free_moves: bonusMoves,
-            pact_bonus_awarded: sess.pact_bonus_awarded || awardInviteePactMoves,
-            physics_verified_raids: nextPhysicsRaids,
-            raid_streak_days: streakState.raidStreakDays,
-            last_raid_utc_date: streakState.lastRaidUtcDate,
-            pre_raid_bonus_dmg: 0,
-          });
           quotaInfo = {
             accountId,
             sponsoredMovesUsed: nextUsed,
@@ -2108,10 +2205,30 @@ function relicPower(address player, uint256 relicId) external view returns (uint
             seasonPassActive: false,
             gasMode: chain === 'kaia' ? 'kaia-fee-delegated-onboarding' : 'sonic-paymaster-onboarding',
           };
-        }
+          return {
+            ...curSess,
+            handle,
+            chain,
+            payout_wallet: finalPayoutWallet,
+            sponsored_moves_used: nextUsed,
+            bonus_free_moves: bonusMoves,
+            pact_bonus_awarded: curSess.pact_bonus_awarded || awardInviteePactMoves,
+            physics_verified_raids: nextPhysicsRaids,
+            raid_streak_days: streakState.raidStreakDays,
+            last_raid_utc_date: streakState.lastRaidUtcDate,
+            pre_raid_bonus_dmg: 0,
+          };
+        });
 
-        let nextHp = Math.max(0, Number(g.current_hp || 214850) - rawDamage);
-        if (nextHp === 0) nextHp = Number(g.max_hp || 250000);
+        if (capExceeded) {
+          res.writeHead(402);
+          res.end(
+            JSON.stringify({
+              error: 'FREE_GAS_CAP_REACHED: Summon 1 Co-Op Wingman (+5 Moves), complete Quests (+6), or unlock Pass',
+            })
+          );
+          return;
+        }
 
         let pactAssist = null;
         if (sess.pact_inviter && isPhysicsVerified && !sess.is_bot) {
@@ -2122,33 +2239,49 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           });
         }
 
-        await Promise.all([
-          store.updateGlobalState({
-            current_hp: nextHp,
-            active_prize_pool_usd: Number(nextPool.toFixed(4)),
+        const [updatedGlobal] = await Promise.all([
+          store.mutateGlobalState((curG) => {
+            const curMax = Number(curG.max_hp || 250000);
+            let hpAfter = Math.max(0, Number(curG.current_hp || 214850) - rawDamage);
+            if (hpAfter === 0) hpAfter = curMax;
+            const poolAdd = quotaInfo && quotaInfo.seasonPassActive ? 0.5 * 0.81 : 0;
+            return {
+              ...curG,
+              current_hp: hpAfter,
+              active_prize_pool_usd: Number((Number(curG.active_prize_pool_usd || 148.5) + poolAdd).toFixed(4)),
+            };
           }),
           store.recordDamage({
             accountId,
             handle,
             chain,
             damage: rawDamage,
-            payoutWallet,
+            payoutWallet: finalPayoutWallet,
             raidDay: Number(g.day_index || 1),
           }),
         ]);
+        const nextHp = Number(updatedGlobal.current_hp || 214850);
+        const nextPool = Number(updatedGlobal.active_prize_pool_usd || 148.5);
 
         const updatedLeaders = await store.getLeaderboard(50);
-        const rankIdx = updatedLeaders.findIndex((item) => item.handle === handle);
+        const rankIdx = updatedLeaders.findIndex(
+          (item) => (item.account_id && item.account_id === accountId) || item.handle === handle
+        );
         const playerRank = rankIdx >= 0 ? rankIdx + 1 : null;
         const podium = summarizeBountyPodium(updatedLeaders);
         const chainTop = chain === 'kaia' ? podium.kaia_top3 : podium.sonic_top3;
-        const bountyIdx = payoutWallet ? chainTop.findIndex((r) => r.handle === handle) : -1;
+        const maskedMine = finalPayoutWallet
+          ? `${finalPayoutWallet.slice(0, 6)}…${finalPayoutWallet.slice(-4)}`.toLowerCase()
+          : '';
+        const bountyIdx = finalPayoutWallet
+          ? chainTop.findIndex((r) => String(r.wallet_masked || '').toLowerCase() === maskedMine || r.handle === handle)
+          : -1;
         const bountyQualifiedRank = bountyIdx >= 0 ? bountyIdx + 1 : null;
 
         const rewardVoucher = buildRewardClaimVoucher({
           chainKey: chain,
           raidDay: Number(g.day_index || 1),
-          player: accountId,
+          player: finalPayoutWallet || accountId,
           amountWei: BigInt(rawDamage) * 1_000_000_000_000n,
           nonce: Number(quotaInfo.sponsoredMovesUsed || 0),
           liveContracts,

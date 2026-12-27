@@ -214,6 +214,49 @@ async function ethCallUint256(rpcUrl, to, data) {
   return ethRpcUint256(rpcUrl, 'eth_call', [{ to, data }, 'latest']);
 }
 
+const MAX_LRU_CACHE_ENTRIES = 2500;
+const PINNED_MAINNET_CONTRACTS = Object.freeze({
+  8217: Object.freeze({
+    relic: '0x7e4acbb3a8b3e794054357f01c7a5e516106d040',
+    chrono: '0x36429204832417a3558711dc6054e10c16e3167a',
+    rpcs: Object.freeze(['https://public-en.node.kaia.io', 'https://8217.rpc.thirdweb.com']),
+  }),
+  146: Object.freeze({
+    relic: '0x7e4acbb3a8b3e794054357f01c7a5e516106d040',
+    chrono: '0xe497b03a3bf2d8c461ceefce38da68d234318411',
+    rpcs: Object.freeze(['https://rpc.soniclabs.com', 'https://sonic-rpc.publicnode.com']),
+  }),
+});
+
+function boundedMapSet(mapObj, key, entryVal, ttlMs) {
+  const now = Date.now();
+  if (mapObj.has(key)) mapObj.delete(key);
+  if (mapObj.size >= MAX_LRU_CACHE_ENTRIES) {
+    for (const [k, v] of mapObj.entries()) {
+      if (!v || now - v.ts >= ttlMs) mapObj.delete(k);
+    }
+    while (mapObj.size >= MAX_LRU_CACHE_ENTRIES) {
+      const oldestKey = mapObj.keys().next().value;
+      if (oldestKey === undefined) break;
+      mapObj.delete(oldestKey);
+    }
+  }
+  mapObj.set(key, entryVal);
+}
+
+async function ethCallUint256Quorum(rpcUrls, to, data) {
+  const urls = Array.isArray(rpcUrls) ? rpcUrls.slice(0, 2) : [];
+  if (urls.length === 0) return 0n;
+  const settled = await Promise.allSettled(urls.map((u) => ethCallUint256(u, to, data)));
+  const vals = settled.filter((s) => s.status === 'fulfilled').map((s) => s.value);
+  if (vals.length === 0) throw new Error('QUORUM_RPC_UNAVAILABLE');
+  if (urls.length >= 2 && vals.length < 2) {
+    // Fail-closed conservative downgrade on single-RPC timeout; require min across responding nodes
+    return 0n;
+  }
+  return vals.reduce((acc, cur) => (cur < acc ? cur : acc), vals[0]);
+}
+
 const relicPowerCache = new Map();
 let cachedVaultOverview = null;
 let cachedVaultOverviewTs = 0;
@@ -225,12 +268,26 @@ export async function fetchPlayerRelicPower({
   weakness = 'void-lightning',
 } = {}) {
   if (!/^0x[0-9a-fA-F]{40}$/.test(String(player || ''))) {
-    return { relicId: resolveRelicIdForWeakness(weakness), power: 0, bonusMult: 1.0 };
+    return {
+      relicId: resolveRelicIdForWeakness(weakness),
+      power: 0,
+      chronoOverdriveLevel: 0,
+      beaconHolderActive: false,
+      chronoBalanceWhole: 0,
+      bonusMult: 1.0,
+    };
   }
   const relicId = resolveRelicIdForWeakness(weakness);
   const mode = resolveActiveNetworkMode(liveContracts);
   if (mode !== 'mainnet' && !process.env.CHRONORAID_ENABLE_TESTNET_RPC_IN_TESTS) {
-    return { relicId, power: 0, bonusMult: 1.0 };
+    return {
+      relicId,
+      power: 0,
+      chronoOverdriveLevel: 0,
+      beaconHolderActive: false,
+      chronoBalanceWhole: 0,
+      bonusMult: 1.0,
+    };
   }
   const nets = resolveNetworksWithLiveState(liveContracts);
   const net =
@@ -241,8 +298,19 @@ export async function fetchPlayerRelicPower({
       : chainKey === 'kaia'
         ? nets.kaia_testnet
         : nets.sonic_testnet;
-  if (!net || !net.relicAddress) {
-    return { relicId, power: 0, bonusMult: 1.0 };
+  const pinned = mode === 'mainnet' ? PINNED_MAINNET_CONTRACTS[net ? net.chainId : 146] : null;
+  const relicAddress = pinned ? pinned.relic : net && net.relicAddress;
+  const chronoAddress = pinned ? pinned.chrono : net && net.chronoAddress;
+  const rpcList = pinned ? pinned.rpcs : (net && net.rpcUrls) || [];
+  if (!net || !relicAddress) {
+    return {
+      relicId,
+      power: 0,
+      chronoOverdriveLevel: 0,
+      beaconHolderActive: false,
+      chronoBalanceWhole: 0,
+      bonusMult: 1.0,
+    };
   }
   const cacheKey = `${net.chainId}:${player.toLowerCase()}:${relicId}`;
   const now = Date.now();
@@ -252,24 +320,24 @@ export async function fetchPlayerRelicPower({
   try {
     const idWord = BigInt(relicId).toString(16).padStart(64, '0');
     const calls = [
-      ethCallUint256(
-        net.rpcUrls[0],
-        net.relicAddress,
+      ethCallUint256Quorum(
+        rpcList,
+        relicAddress,
         CONTRACT_SELECTORS.relicPower + padAddrWord(player) + idWord
       ),
     ];
-    if (net.chronoAddress) {
+    if (chronoAddress) {
       calls.push(
-        ethCallUint256(
-          net.rpcUrls[0],
-          net.chronoAddress,
+        ethCallUint256Quorum(
+          rpcList,
+          chronoAddress,
           CONTRACT_SELECTORS.overdriveLevel + padAddrWord(player)
-        ).catch(() => 0n),
-        ethCallUint256(
-          net.rpcUrls[0],
-          net.chronoAddress,
+        ),
+        ethCallUint256Quorum(
+          rpcList,
+          chronoAddress,
           CONTRACT_SELECTORS.chronoBalanceOf + padAddrWord(player)
-        ).catch(() => 0n)
+        )
       );
     }
     const [raw, rawOverdrive = 0n, rawChronoBal = 0n] = await Promise.all(calls);
@@ -285,7 +353,7 @@ export async function fetchPlayerRelicPower({
       chronoBalanceWhole: Number(rawChronoBal / 1_000_000_000_000_000_000n),
       bonusMult: Number((1 + 0.08 * clampedPower + 0.05 * clampedOverdrive + beaconBonus).toFixed(2)),
     };
-    relicPowerCache.set(cacheKey, { ts: now, val });
+    boundedMapSet(relicPowerCache, cacheKey, { ts: now, val }, 30_000);
     return val;
   } catch {
     return {

@@ -723,10 +723,95 @@ test('serves Mini-App UI, authenticated Kaia/Sonic session onboarding, hardened 
   const armRes = await invokeInMemory(testServer, {
     method: 'GET',
     url: `/api/v1/armory/status?accountId=${wingSess.accountId}&chain=sonic`,
+    headers: { 'x-session-token': wingSess.sessionToken },
   });
   assert.equal(armRes.statusCode, 200);
+  assert.match(armRes.headers['content-type'], /application\/json/);
   const armJson = JSON.parse(armRes.text);
   assert.equal(armJson.raidStreakDays, 1);
   assert.equal(armJson.raidStreakMult, 1.0);
   assert.equal(armJson.nextDayStreakMult, 1.1);
+
+  // 19. v052 Qwen 4Max Delta Remediations (Q4M-DL-02, 03, 20, 37, 38, 39, 40)
+  // 19a. Dual-chain gasless double-push (Sonic -> Kaia) MUST be blocked (Q4M-DL-03)
+  const crossChainGasless = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/airdrop/gasless-push',
+    headers: { 'x-session-token': wingSess.sessionToken },
+    body: { accountId: wingSess.accountId, chain: 'kaia', payoutWallet: sampleWallet },
+  });
+  assert.equal(crossChainGasless.statusCode, 400);
+  assert.match(crossChainGasless.text, /GASLESS_PUSH_ALREADY_CLAIMED/);
+
+  // 19b. Push + Self-Claim double-dip MUST be blocked once gasless-push succeeded, AND /api/v1/airdrop/check MUST reflect readyToClaimNow=false (Q4M-DL-02)
+  const postPushCheck = await invokeInMemory(testServer, {
+    method: 'GET',
+    url: `/api/v1/airdrop/check?wallet=${sampleWallet}&accountId=${wingSess.accountId}`,
+    headers: { 'x-session-token': wingSess.sessionToken },
+  });
+  assert.equal(postPushCheck.statusCode, 200);
+  const postPushCheckJson = JSON.parse(postPushCheck.text);
+  assert.equal(postPushCheckJson.chains.sonic.hasClaimedGenesis, true);
+  assert.equal(postPushCheckJson.chains.sonic.readyToClaimNow, false);
+  assert.equal(postPushCheckJson.chains.kaia.readyToClaimNow, false);
+
+  const postPushSelfClaim = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/airdrop/claim-voucher',
+    headers: { 'x-session-token': wingSess.sessionToken },
+    body: { accountId: wingSess.accountId, chain: 'sonic', payoutWallet: sampleWallet },
+  });
+  assert.equal(postPushSelfClaim.statusCode, 400);
+  assert.match(postPushSelfClaim.text, /WALLET_ALREADY_RECEIVED_GASLESS_CHRONO_PUSH/);
+
+  // 19c. Unauthenticated accountId probing on /api/v1/airdrop/check & /api/v1/armory/status MUST return 403 (Q4M-DL-40)
+  const unauthAcctAirdrop = await invokeInMemory(testServer, {
+    method: 'GET',
+    url: `/api/v1/airdrop/check?wallet=${sampleWallet}&accountId=${wingSess.accountId}`,
+  });
+  assert.equal(unauthAcctAirdrop.statusCode, 403);
+
+  const unauthAcctArmory = await invokeInMemory(testServer, {
+    method: 'GET',
+    url: `/api/v1/armory/status?accountId=${wingSess.accountId}&chain=sonic`,
+  });
+  assert.equal(unauthAcctArmory.statusCode, 403);
+
+  // 19d. Malformed wallet on /api/v1/bounty/claimable MUST return 400 (Q4M-DL-39)
+  const badClaimable = await invokeInMemory(testServer, {
+    method: 'GET',
+    url: '/api/v1/bounty/claimable?wallet=not-an-evm-wallet',
+  });
+  assert.equal(badClaimable.statusCode, 400);
+  assert.match(badClaimable.headers['content-type'], /application\/json/);
+
+  // 19e. Concurrent bindPayoutWallet race on same accountId MUST lock cleanly to first winner & reject second (Q4M-DL-20)
+  const raceOnboard = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/session/onboard',
+    body: { handle: 'RaceLockTester', locale: 'en-US' },
+  });
+  const raceSess = JSON.parse(raceOnboard.text);
+  const wA = '0x2222222222222222222222222222222222222222';
+  const wB = '0x3333333333333333333333333333333333333333';
+  const [race1, race2] = await Promise.all([
+    invokeInMemory(testServer, {
+      method: 'POST',
+      url: '/api/v1/session/bind-wallet',
+      headers: { 'x-session-token': raceSess.sessionToken },
+      body: { accountId: raceSess.accountId, chain: 'sonic', payoutWallet: wA },
+    }),
+    invokeInMemory(testServer, {
+      method: 'POST',
+      url: '/api/v1/session/bind-wallet',
+      headers: { 'x-session-token': raceSess.sessionToken },
+      body: { accountId: raceSess.accountId, chain: 'sonic', payoutWallet: wB },
+    }),
+  ]);
+  const statuses = [race1.statusCode, race2.statusCode].sort();
+  assert.deepEqual(statuses, [200, 400]);
+
+  // 19f. SSR pages (/audit, /token, /contracts) enforce strict style-src nonce without unsafe-inline (Q4M-DL-37)
+  assert.match(tokPage.headers['content-security-policy'], /style-src 'self' 'nonce-/);
+  assert.equal(tokPage.headers['content-security-policy'].includes("'unsafe-inline'"), false);
 });

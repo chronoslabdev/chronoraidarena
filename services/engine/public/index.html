@@ -792,6 +792,7 @@
         <span>⏱️ <strong id="timerVal">90.0s</strong></span>
         <span>🔥 <span id="lblBuffered">Raid Damage</span>: <strong id="bufferedDmg" style="color:var(--gold)">0</strong></span>
         <span>⚡ Combo: <strong id="comboMult" style="color:var(--cyan)">x1.0</strong></span>
+        <button type="button" class="mini-btn" id="btnToggleSfx" style="font-size:10px; padding:3px 7px; border-color:rgba(24,224,217,0.45);" title="Toggle Synth SFX &amp; Haptics">🔊 SFX</button>
       </div>
 
       <div class="skills-grid">
@@ -1604,29 +1605,38 @@
       setTimeout(() => triggerAttack('nova'), 240);
     }
 
+    function setTextSafe(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
     function updateQuotaBadge(q) {
-      const cap = 5 + Number((q && q.bonusFreeMoves != null) ? q.bonusFreeMoves : (session && session.bonusFreeMoves) || 0);
+      if (!q || typeof q !== 'object') return;
+      const cap = 5 + Number((q.bonusFreeMoves != null) ? q.bonusFreeMoves : (session && session.bonusFreeMoves) || 0);
       if (q.seasonPassActive) {
-        document.getElementById('valMoves').textContent = '∞ PASS';
-        document.getElementById('btnPass').textContent = '✓ Active';
-        document.getElementById('btnPass').disabled = true;
+        setTextSafe('valMoves', '∞ PASS');
+        const btnP = document.getElementById('btnPass');
+        if (btnP) {
+          btnP.textContent = '✓ Active';
+          btnP.disabled = true;
+        }
       } else {
-        document.getElementById('valMoves').textContent = q.remainingFreeMoves + ' / ' + cap;
+        setTextSafe('valMoves', Number(q.remainingFreeMoves || 0) + ' / ' + cap);
       }
       if (Array.isArray(q.claimedQuests)) {
         if (q.claimedQuests.includes('tg_channel')) {
-          document.getElementById('tagQuestTg').textContent = '✓ Claimed';
-          document.getElementById('topPillTg').textContent = '✓ Telegram (+3)';
+          setTextSafe('tagQuestTg', '✓ Claimed');
+          setTextSafe('topPillTg', '✓ Telegram (+3)');
         }
         if (q.claimedQuests.includes('x_follow')) {
-          document.getElementById('tagQuestX').textContent = '✓ Claimed';
-          document.getElementById('topPillX').textContent = '✓ X Followed (+3)';
+          setTextSafe('tagQuestX', '✓ Claimed');
+          setTextSafe('topPillX', '✓ X Followed (+3)');
         }
-        if (q.claimedQuests.includes('x_repost_ref')) document.getElementById('tagQuestShare').textContent = '✓ Active';
-        document.getElementById('questProgressTag').textContent = `${q.claimedQuests.length} / 3 Completed`;
+        if (q.claimedQuests.includes('x_repost_ref')) setTextSafe('tagQuestShare', '✓ Active');
+        setTextSafe('questProgressTag', `${q.claimedQuests.length} / 3 Completed`);
       }
       syncAirdropQuickStepPills();
-      if (q && (q.raidStreakDays != null || q.raidStreakMult != null)) {
+      if (q.raidStreakDays != null || q.raidStreakMult != null) {
         renderStreakPill(q.raidStreakDays, q.raidStreakMult);
       }
       refreshArmoryAndStreakHud();
@@ -1884,9 +1894,8 @@
       document.getElementById('bufferedDmg').textContent = bufferedDamage.toLocaleString();
       document.getElementById('comboMult').textContent = 'x' + combo.toFixed(1);
 
-      if (isInsideTelegramMiniApp && tgWebApp.HapticFeedback && tgWebApp.HapticFeedback.impactOccurred) {
-        try { tgWebApp.HapticFeedback.impactOccurred('light'); } catch (_) {}
-      }
+      playRaidSynthSfx(kind);
+      triggerTactileHaptic(kind === 'nova' ? 'heavy' : kind === 'lightning' ? 'medium' : 'light');
       spawnPopup('+' + hit.toLocaleString());
 
       const isFirstSortie = session && Number(session.sponsoredMovesUsed || 0) === 0;
@@ -1902,8 +1911,133 @@
       }
     }
 
+    let raidAudioCtx = null;
+    let sfxMuted = false;
+    let lastSfxAtMs = 0;
+    let lastHapticAtMs = 0;
+    let activeSfxVoices = 0;
+    try { sfxMuted = localStorage.getItem('chronoraid_sfx_muted') === '1'; } catch (_) {}
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && raidAudioCtx && raidAudioCtx.state === 'running') {
+        raidAudioCtx.suspend().catch(() => {});
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (raidAudioCtx && raidAudioCtx.state === 'running') {
+        raidAudioCtx.suspend().catch(() => {});
+      }
+    });
+
+    function syncSfxButtonUi() {
+      const btn = document.getElementById('btnToggleSfx');
+      if (btn) btn.textContent = sfxMuted ? '🔇 Mute' : '🔊 SFX';
+    }
+
+    function toggleRaidSfx() {
+      sfxMuted = !sfxMuted;
+      try { localStorage.setItem('chronoraid_sfx_muted', sfxMuted ? '1' : '0'); } catch (_) {}
+      syncSfxButtonUi();
+      if (!sfxMuted) playRaidSynthSfx('blade');
+    }
+
+    function triggerTactileHaptic(weight = 'light') {
+      const nowMs = Date.now();
+      if (weight !== 'victory' && nowMs - lastHapticAtMs < 55) return;
+      lastHapticAtMs = nowMs;
+      if (isInsideTelegramMiniApp && tgWebApp && tgWebApp.HapticFeedback) {
+        try {
+          if (weight === 'victory' && tgWebApp.HapticFeedback.notificationOccurred) {
+            tgWebApp.HapticFeedback.notificationOccurred('success');
+            return;
+          }
+          if (tgWebApp.HapticFeedback.impactOccurred) {
+            tgWebApp.HapticFeedback.impactOccurred(weight === 'heavy' ? 'heavy' : weight === 'medium' ? 'medium' : 'light');
+            return;
+          }
+        } catch (_) {}
+      }
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(weight === 'heavy' ? 22 : weight === 'victory' ? [14, 30, 20] : 10); } catch (_) {}
+      }
+    }
+
+    function playRaidSynthSfx(kind) {
+      if (sfxMuted) return;
+      const nowMs = Date.now();
+      if (kind !== 'victory' && (nowMs - lastSfxAtMs < 55 || activeSfxVoices >= 6)) return;
+      lastSfxAtMs = nowMs;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!raidAudioCtx) raidAudioCtx = new Ctx();
+        if (raidAudioCtx.state === 'suspended') raidAudioCtx.resume().catch(() => {});
+        const now = raidAudioCtx.currentTime;
+        const bindCleanDisconnect = (oscNode, gainNode) => {
+          activeSfxVoices += 1;
+          oscNode.onended = () => {
+            activeSfxVoices = Math.max(0, activeSfxVoices - 1);
+            try { oscNode.disconnect(); gainNode.disconnect(); } catch (_) {}
+          };
+        };
+        if (kind === 'victory') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = raidAudioCtx.createOscillator();
+            const g = raidAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            g.gain.setValueAtTime(0.06, now + i * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.055 + 0.16);
+            osc.connect(g);
+            g.connect(raidAudioCtx.destination);
+            bindCleanDisconnect(osc, g);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.17);
+          });
+          return;
+        }
+        const osc = raidAudioCtx.createOscillator();
+        const gain = raidAudioCtx.createGain();
+        bindCleanDisconnect(osc, gain);
+        if (kind === 'nova') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.15);
+          gain.gain.setValueAtTime(0.085, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+          osc.connect(gain);
+          gain.connect(raidAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.165);
+        } else if (kind === 'blade') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1320, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.065);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
+          osc.connect(gain);
+          gain.connect(raidAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(185, now + 0.085);
+          gain.gain.setValueAtTime(0.065, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+          osc.connect(gain);
+          gain.connect(raidAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+        }
+      } catch (_) {}
+    }
+
     function spawnPopup(text) {
       const stage = document.getElementById('bossStage');
+      if (!stage) return;
+      const existing = stage.querySelectorAll('.dmg-pop');
+      if (existing.length >= 12 && existing[0]) existing[0].remove();
       const el = document.createElement('div');
       el.className = 'dmg-pop';
       el.textContent = text;
@@ -1923,8 +2057,17 @@
       if (autoSettleTimer) { clearTimeout(autoSettleTimer); autoSettleTimer = null; }
       isSettlingRaid = true;
 
+      try {
+        if (!activeRaidTicket) {
+          await fetchRaidTicket();
+        }
+      } catch (_) {
+        isSettlingRaid = false;
+        return;
+      }
       if (!activeRaidTicket) {
-        await fetchRaidTicket();
+        isSettlingRaid = false;
+        return;
       }
       const dmg = bufferedDamage > 0 ? bufferedDamage : 860;
       const snapshotLog = [...combatLog];
@@ -2011,6 +2154,8 @@
       const pactNote = data.pactAssist ? ` • +${data.pactAssist.assistDamageMirrored} Co-Op Assist Mirrored!` : '';
       toast.style.color = 'var(--success)';
       toast.textContent = `✓ Settled ${data.damageDealt.toLocaleString()} DMG${rankLabel}${pactNote}`;
+      playRaidSynthSfx('victory');
+      triggerTactileHaptic('victory');
       const podiumNote = data.bountyQualifiedRank
         ? ` — BOUNTY PODIUM #${data.bountyQualifiedRank} (${data.projectedDailyPayout})!`
         : (data.playerRank ? ` — GLOBAL RANK #${data.playerRank}!` : '!');
@@ -2679,12 +2824,12 @@
         const data = await res.json();
         if (data && data.dexPools) renderDexPoolPills(data.dexPools);
         if (data && data.chains) {
-          const sSpots = data.chains.sonic ? data.chains.sonic.foundingSpotsRemaining : 100;
-          const kSpots = data.chains.kaia ? data.chains.kaia.foundingSpotsRemaining : 100;
-          document.getElementById('valSonicFoundingSpots').textContent = `${sSpots} / 100 Left`;
-          document.getElementById('valKaiaFoundingSpots').textContent = `${kSpots} / 100 Left`;
-          document.getElementById('topFoundingSpotsPill').textContent = `🔥 Sonic ${sSpots}/100 • Kaia ${kSpots}/100`;
-          document.getElementById('airdropSpotsBadge').textContent = `5x Founding (${sSpots + kSpots}/200 Left)`;
+          const sSpots = Math.max(0, Number(data.chains.sonic ? data.chains.sonic.foundingSpotsRemaining : 100) || 0);
+          const kSpots = Math.max(0, Number(data.chains.kaia ? data.chains.kaia.foundingSpotsRemaining : 100) || 0);
+          setTextSafe('valSonicFoundingSpots', `${sSpots} / 100 Left`);
+          setTextSafe('valKaiaFoundingSpots', `${kSpots} / 100 Left`);
+          setTextSafe('topFoundingSpotsPill', `🔥 Sonic ${sSpots}/100 • Kaia ${kSpots}/100`);
+          setTextSafe('airdropSpotsBadge', `5x Founding (${sSpots + kSpots}/200 Left)`);
         }
       } catch (_) {}
     }
@@ -2762,7 +2907,7 @@
           })
         });
         const data = await res.json();
-        if (!res.ok || !data.tx_hash) {
+        if (!res.ok || !data.tx_hash || !/^0x[0-9a-fA-F]{64}$/.test(String(data.tx_hash))) {
           box.style.color = 'var(--gold)';
           box.textContent = '⚠️ ' + ((data && data.error) || 'Complete Step 1 (1-Tap Boss Strike) & Step 2 (1-Tap Join TG) below first!');
           return;
@@ -2771,9 +2916,9 @@
         box.style.color = 'var(--success)';
         renderConfirmedTxNotice(
           box,
-          `🎉 Sent ${String(data.amount_human || '2,500 CHRONO')} Gas-Free to ${w.slice(0, 6)}…${w.slice(-4)} (0 Wallet Connect)!`,
+          `🎉 Sent 2,500 CHRONO Gas-Free to ${w.slice(0, 6)}…${w.slice(-4)} (0 Wallet Connect)!`,
           explorerBase,
-          data.tx_hash
+          String(data.tx_hash)
         );
       } catch (err) {
         box.style.color = 'var(--danger)';
@@ -2925,6 +3070,8 @@
       on('btnSkillLightning', 'click', () => triggerAttack('lightning'));
       on('btnSkillBlade', 'click', () => triggerAttack('blade'));
       on('btnSkillNova', 'click', () => triggerAttack('nova'));
+      on('btnToggleSfx', 'click', () => toggleRaidSfx());
+      syncSfxButtonUi();
       on('btnSettle', 'click', () => settleRaidBurst(false));
       on('btnArenaBurnOverdrive', 'click', () => txBurnChronoForOverdrive());
       on('btnArenaForgeRelic', 'click', () => txForgeRelicOnChain());

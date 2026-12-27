@@ -1,8 +1,13 @@
-# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.50`)
+# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.52`)
 
 All production smart contracts, game engine releases, security audit remediations, and dual-chain Mainnet operations by **ChronosLabs** (`chronoslabs.ops@proton.me`).
 
 ---
+
+## `v0.52.0` — `Qwen 4Max` Delta Security Audit (`107 / 107` Verified), WebAudio Synth SFX & Mobile Haptics (2026-12-27)
+- Completed full-stack **Alibaba `qwen4-max` Delta Security Audit & Post-Fix Re-Verification** (`chatcmpl-b544dec2-6b95-9288-b26a-9241adcbded4` -> `chatcmpl-347469e6-a4f3-96dc-8351-76e386cb6214`, `115,543` delta reasoning chars; **`345,107` total `qwen4-max` reasoning chars across `6` passes, `107 / 107` findings verified, `0` Critical / `0` High remaining**) covering `ChronoBatchDisperser.sol` (`v2`), `0-Connect` Gasless Push Relay, Top-3 Settler existence idempotency, Armory/Streak/Token/TokenList hardening, and allowlist-based Zero-PII public GitHub export.
+- Added **Zero-Asset WebAudio Synth Combat SFX & Telegram Mobile Haptics** (`HapticFeedback.impactOccurred` / `notificationOccurred` + persistent `🔊 SFX` toggle) with `55ms` trigger throttling, `6`-voice polyphony cap, and `visibilitychange` / `pagehide` lifecycle cleanup (`0` extra network bytes).
+- Published updated **26-Page Formal Dual-AI Security Audit PDF** (`SHA-256: 1629325491cc2d2d74673f7c3a73b319804886b8157536412bb33bbd19509710`) across https://chronoraid.com/security-audit.pdf, https://chronoraid.com/audit, and `docs/ChronoRaid-Arena-Dual-AI-Security-Audit.pdf`.
 
 ## `v0.50.0` — Public Open-Source GitHub Launch & Continuous 10k Fuzz CI (2026-12-27)
 - Open-sourced the complete **ChronoRaid Arena** smart contract suite (`ArenaVault.sol`, `RelicItems.sol`, `ChronoShard.sol`, `ChronoBatchDisperser.sol`), 10,000-run Foundry fuzz tests, zero-dependency Node.js 22 combat/anti-cheat engine, Web/Telegram Mini-App frontend, and formal 16-page Dual-AI Security Audit at https://github.com/chronoslabdev/chronoraidarena.

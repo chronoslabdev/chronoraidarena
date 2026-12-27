@@ -75,6 +75,81 @@ export function fromFirestoreDoc(doc) {
   return out;
 }
 
+function safeInt(val, minVal, maxVal, fallback = 0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(minVal, Math.min(maxVal, Math.trunc(n)));
+}
+
+function sanitizeStoredHandle(raw) {
+  const cleaned = String(raw || '')
+    .replace(/[\u0000-\u001F\u007F<>'"`$\\]/g, '')
+    .trim()
+    .slice(0, 28);
+  return cleaned;
+}
+
+const activeKeyLocks = new Map();
+async function withKeyLock(lockKey, fn) {
+  const prev = activeKeyLocks.get(lockKey) || Promise.resolve();
+  let release;
+  const gate = new Promise((r) => {
+    release = r;
+  });
+  const chained = prev.then(() => gate);
+  activeKeyLocks.set(lockKey, chained);
+  await prev;
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (activeKeyLocks.get(lockKey) === chained) {
+      activeKeyLocks.delete(lockKey);
+    }
+  }
+}
+
+async function fsGetWithMeta(docPath) {
+  const token = await getMetadataAccessToken();
+  const res = await fetch(`${FIRESTORE_BASE}/${docPath}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.status === 404) return { exists: false, data: null, updateTime: '' };
+  if (!res.ok) throw new Error(`FIRESTORE_GET_${res.status}`);
+  const rawDoc = await res.json();
+  return {
+    exists: true,
+    data: fromFirestoreDoc(rawDoc),
+    updateTime: String(rawDoc.updateTime || ''),
+  };
+}
+
+async function fsSetWithPrecondition(docPath, obj, { exists = null, updateTime = '' } = {}) {
+  const token = await getMetadataAccessToken();
+  const qs = new URLSearchParams();
+  if (updateTime) {
+    qs.set('currentDocument.updateTime', updateTime);
+  } else if (exists === false) {
+    qs.set('currentDocument.exists', 'false');
+  }
+  const suffix = qs.toString() ? `?${qs.toString()}` : '';
+  const res = await fetch(`${FIRESTORE_BASE}/${docPath}${suffix}`, {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(toFirestoreFields(obj)),
+  });
+  if (res.status === 400 || res.status === 409 || res.status === 412) {
+    const err = new Error('FIRESTORE_CONCURRENCY_PRECONDITION_FAILED');
+    err.isPrecondition = true;
+    throw err;
+  }
+  if (!res.ok) throw new Error(`FIRESTORE_SET_${res.status}`);
+  return fromFirestoreDoc(await res.json());
+}
+
 async function fsGet(docPath) {
   const token = await getMetadataAccessToken();
   const res = await fetch(`${FIRESTORE_BASE}/${docPath}`, {
@@ -248,15 +323,50 @@ export function createGameStore({ forceMemory = false } = {}) {
     },
 
     async updateGlobalState(patch) {
-      if (useCloud) {
-        await ensureCloudSeeded();
-        const curr = (await fsGet('state/global')) || memGlobal;
-        const merged = { ...curr, ...patch };
-        await fsSet('state/global', merged);
-        return merged;
-      }
-      memGlobal = { ...memGlobal, ...patch };
-      return memGlobal;
+      return this.mutateGlobalState((curr) => ({ ...curr, ...patch }));
+    },
+
+    async mutateGlobalState(mutatorFn) {
+      return withKeyLock('global:state', async () => {
+        if (useCloud) {
+          await ensureCloudSeeded();
+          for (let attempt = 0; attempt < 4; attempt++) {
+            const meta = await fsGetWithMeta('state/global');
+            const curr = meta.exists && meta.data ? meta.data : memGlobal;
+            const nextRaw = await mutatorFn(curr);
+            const nextState = {
+              ...curr,
+              ...nextRaw,
+              current_hp: safeInt(nextRaw.current_hp, 0, 10_000_000, safeInt(curr.current_hp, 0, 10_000_000, 214850)),
+              max_hp: safeInt(nextRaw.max_hp, 1_000, 10_000_000, safeInt(curr.max_hp, 1_000, 10_000_000, 250000)),
+              active_prize_pool_usd: Number.isFinite(Number(nextRaw.active_prize_pool_usd))
+                ? Number(Number(nextRaw.active_prize_pool_usd).toFixed(4))
+                : Number(curr.active_prize_pool_usd || 148.5),
+            };
+            try {
+              const saved = await fsSetWithPrecondition('state/global', nextState, {
+                exists: meta.exists,
+                updateTime: meta.updateTime,
+              });
+              memGlobal = saved || nextState;
+              return memGlobal;
+            } catch (err) {
+              if (err && err.isPrecondition && attempt < 3) continue;
+              throw err;
+            }
+          }
+        }
+        const nextLocal = await mutatorFn(memGlobal);
+        memGlobal = {
+          ...memGlobal,
+          ...nextLocal,
+          current_hp: safeInt(nextLocal.current_hp, 0, 10_000_000, memGlobal.current_hp),
+          active_prize_pool_usd: Number.isFinite(Number(nextLocal.active_prize_pool_usd))
+            ? Number(Number(nextLocal.active_prize_pool_usd).toFixed(4))
+            : memGlobal.active_prize_pool_usd,
+        };
+        return memGlobal;
+      });
     },
 
     async getSession(accountId) {
@@ -293,64 +403,127 @@ export function createGameStore({ forceMemory = false } = {}) {
       );
     },
 
-    async saveSession(accountId, sessionObj) {
-      const claimedArr = Array.isArray(sessionObj.claimed_quests) ? sessionObj.claimed_quests : [];
+    async saveSession(accountId, sessionObj, _precond = null) {
+      const claimedArr = Array.isArray(sessionObj.claimed_quests)
+        ? sessionObj.claimed_quests.filter((q) => typeof q === 'string').slice(0, 10)
+        : [];
       const nowIso = new Date().toISOString();
-      const usedMoves = Number(sessionObj.sponsored_moves_used || 0);
+      const usedMoves = safeInt(sessionObj.sponsored_moves_used, 0, 1_000_000, 0);
       const passActive = Boolean(sessionObj.season_pass_active);
       const firstRaidAt =
         sessionObj.first_raid_at || (usedMoves > 0 || passActive ? nowIso : '');
       const clean = {
         account_id: accountId,
         session_token_sha256: String(sessionObj.session_token_sha256 || ''),
-        handle: String(sessionObj.handle || ''),
-        chain: String(sessionObj.chain || ''),
-        surface: String(sessionObj.surface || 'web'),
+        handle: sanitizeStoredHandle(sessionObj.handle),
+        chain: sessionObj.chain === 'kaia' ? 'kaia' : (sessionObj.chain === 'sonic' ? 'sonic' : ''),
+        surface: sessionObj.surface === 'telegram_miniapp' ? 'telegram_miniapp' : 'web',
         is_bot: Boolean(sessionObj.is_bot),
         sponsored_moves_used: usedMoves,
-        bonus_free_moves: Math.min(11, Number(sessionObj.bonus_free_moves || 0)),
+        bonus_free_moves: safeInt(sessionObj.bonus_free_moves, 0, 11, 0),
         claimed_quests_json: JSON.stringify(claimedArr),
         season_pass_active: passActive,
         pact_inviter: /^0x[0-9a-fA-F]{40}$/.test(String(sessionObj.pact_inviter || ''))
           ? String(sessionObj.pact_inviter).toLowerCase()
           : '',
-        pact_partners_count: Math.max(0, Number(sessionObj.pact_partners_count || 0)),
+        pact_partners_count: safeInt(sessionObj.pact_partners_count, 0, 1000, 0),
         pact_bonus_awarded: Boolean(sessionObj.pact_bonus_awarded),
         payout_wallet: /^0x[0-9a-fA-F]{40}$/.test(String(sessionObj.payout_wallet || ''))
           ? String(sessionObj.payout_wallet)
           : '',
-        physics_verified_raids: Math.max(0, Number(sessionObj.physics_verified_raids || 0)),
-        raid_streak_days: Math.max(0, Math.min(365, Number(sessionObj.raid_streak_days || 0))),
+        physics_verified_raids: safeInt(sessionObj.physics_verified_raids, 0, 1_000_000, 0),
+        raid_streak_days: safeInt(sessionObj.raid_streak_days, 0, 365, 0),
         last_raid_utc_date: /^\d{4}-\d{2}-\d{2}$/.test(String(sessionObj.last_raid_utc_date || ''))
           ? String(sessionObj.last_raid_utc_date)
           : '',
-        pre_raid_bonus_dmg: Math.max(0, Math.min(3500, Number(sessionObj.pre_raid_bonus_dmg || 0))),
+        pre_raid_bonus_dmg: safeInt(sessionObj.pre_raid_bonus_dmg, 0, 3500, 0),
         onboarded_at: String(sessionObj.onboarded_at || sessionObj.updated_at || nowIso),
         first_raid_at: String(firstRaidAt),
         updated_at: nowIso,
       };
-      memSessions.set(accountId, { ...clean, claimed_quests: claimedArr });
       if (useCloud) {
         await ensureCloudSeeded();
-        await fsSet(`sessions/${accountId}`, clean);
+        if (_precond) {
+          await fsSetWithPrecondition(`sessions/${accountId}`, clean, _precond);
+        } else {
+          await fsSet(`sessions/${accountId}`, clean);
+        }
       }
+      memSessions.set(accountId, { ...clean, claimed_quests: claimedArr });
       return { ...clean, claimed_quests: claimedArr };
+    },
+
+    async mutateSession(accountId, mutatorFn) {
+      return withKeyLock(`sess:${String(accountId).toLowerCase()}`, async () => {
+        if (useCloud) {
+          await ensureCloudSeeded();
+          for (let attempt = 0; attempt < 4; attempt++) {
+            const meta = await fsGetWithMeta(`sessions/${accountId}`);
+            let curr;
+            if (meta.exists && meta.data) {
+              let claimed_quests = [];
+              try {
+                if (meta.data.claimed_quests_json) claimed_quests = JSON.parse(meta.data.claimed_quests_json);
+              } catch {
+                claimed_quests = [];
+              }
+              curr = { ...meta.data, claimed_quests };
+            } else {
+              curr = await this.getSession(accountId);
+            }
+            const nextObj = await mutatorFn(curr);
+            if (
+              curr.payout_wallet &&
+              nextObj.payout_wallet &&
+              String(curr.payout_wallet).toLowerCase() !== String(nextObj.payout_wallet).toLowerCase()
+            ) {
+              throw new Error('PAYOUT_WALLET_ALREADY_LOCKED');
+            }
+            try {
+              const saved = await this.saveSession(
+                accountId,
+                { ...nextObj, payout_wallet: curr.payout_wallet || nextObj.payout_wallet || '' },
+                { exists: meta.exists, updateTime: meta.updateTime }
+              );
+              return saved;
+            } catch (err) {
+              if (err && err.isPrecondition && attempt < 3) continue;
+              throw err;
+            }
+          }
+        }
+        const currMem = await this.getSession(accountId);
+        const nextMem = await mutatorFn(currMem);
+        if (
+          currMem.payout_wallet &&
+          nextMem.payout_wallet &&
+          String(currMem.payout_wallet).toLowerCase() !== String(nextMem.payout_wallet).toLowerCase()
+        ) {
+          throw new Error('PAYOUT_WALLET_ALREADY_LOCKED');
+        }
+        return this.saveSession(accountId, {
+          ...nextMem,
+          payout_wallet: currMem.payout_wallet || nextMem.payout_wallet || '',
+        });
+      });
     },
 
     async bindPayoutWallet({ accountId, handle, chain = 'sonic', payoutWallet }) {
       const validWallet = /^0x[0-9a-fA-F]{40}$/.test(String(payoutWallet || '')) ? String(payoutWallet) : '';
       if (!validWallet) throw new Error('INVALID_EVM_PAYOUT_WALLET');
-      const sess = await this.getSession(accountId);
-      if (sess.payout_wallet && String(sess.payout_wallet).toLowerCase() !== validWallet.toLowerCase()) {
-        throw new Error('PAYOUT_WALLET_ALREADY_LOCKED');
-      }
-      const effHandle = String(handle || sess.handle || 'Raider').slice(0, 28);
-      const effChain = chain === 'kaia' ? 'kaia' : (sess.chain === 'kaia' ? 'kaia' : 'sonic');
-      const updatedSess = await this.saveSession(accountId, {
-        ...sess,
-        handle: effHandle,
-        chain: effChain,
-        payout_wallet: validWallet,
+      let effHandle = 'Raider';
+      const updatedSess = await this.mutateSession(accountId, (sess) => {
+        if (sess.payout_wallet && String(sess.payout_wallet).toLowerCase() !== validWallet.toLowerCase()) {
+          throw new Error('PAYOUT_WALLET_ALREADY_LOCKED');
+        }
+        effHandle = sanitizeStoredHandle(handle || sess.handle) || 'Raider';
+        const effChain = chain === 'kaia' ? 'kaia' : (sess.chain === 'kaia' ? 'kaia' : 'sonic');
+        return {
+          ...sess,
+          handle: effHandle,
+          chain: effChain,
+          payout_wallet: validWallet,
+        };
       });
 
       // Q4M-FE-01 Fix: Key leaderboard rows by authenticated accountId (and verify account_id ownership + first-write-immutable payout_wallet on legacy handle rows!)
@@ -668,6 +841,17 @@ export function createGameStore({ forceMemory = false } = {}) {
         if (doc) return doc;
       }
       return {};
+    },
+
+    async hasGaslessGenesisClaimMarker(wallet = '') {
+      const clean = String(wallet || '').trim().toLowerCase();
+      if (!/^0x[0-9a-f]{40}$/.test(clean)) return false;
+      if (!useCloud) return false;
+      const [gcDoc, gpDoc] = await Promise.all([
+        fsGet(`genesis_claims/${clean}`).catch(() => null),
+        fsGet(`gasless_chrono_pushes/${clean}`).catch(() => null),
+      ]);
+      return Boolean((gcDoc && gcDoc.tx_hash) || (gpDoc && gpDoc.tx_hash));
     },
 
     async getClaimableBountyVouchers(wallet = '') {

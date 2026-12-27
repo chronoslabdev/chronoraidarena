@@ -37,9 +37,9 @@ Players jump straight into 90-second tactical Boss Raids on Web or inside the na
 
 ## Independent Dual-AI Security Audit & 10,000-Run Foundry Fuzzing
 
-ChronoRaid Arena's smart contracts, backend combat/voucher verifier, and frontend wallet UX underwent formal multi-model security auditing across **Alibaba `Qwen 4Max`** (`229,564` deep-reasoning characters, `55 / 55` findings verified post-fix, **`0` Critical / `0` High remaining**) and **Google Gemini Security Auditor**, alongside **10,000-run Foundry invariant fuzzing**:
+ChronoRaid Arena's smart contracts, backend combat/voucher verifier, `0-Connect` gasless push relay, Armory/Streak/WebAudio UI, and public GitHub export pipeline underwent formal multi-model security auditing across **Alibaba `Qwen 4Max`** (`345,107` deep-reasoning characters across `6` DashScope passes, `107 / 107` findings verified post-fix, **`0` Critical / `0` High remaining**) and **Google Gemini Security Auditor**, alongside **10,000-run Foundry invariant fuzzing (`11 / 11` passing)**:
 
-- **Public 16-Page Signed Audit PDF (`0` CAPTCHA):** https://chronoraid.com/security-audit.pdf
+- **Public 26-Page Signed Audit PDF (`0` CAPTCHA):** https://chronoraid.com/security-audit.pdf ([docs/ChronoRaid-Arena-Dual-AI-Security-Audit.pdf](./docs/ChronoRaid-Arena-Dual-AI-Security-Audit.pdf))
 - **Interactive Audit & Solvency Report:** https://chronoraid.com/audit
 - **Key Player Safety Guarantees:**
   - **Zero ERC-20 Approvals to Claim:** `ChronoShard.claimGenesisDrop(...)` and our `0-Connect` `2,500 $CHRONO` Gasless Push require **zero** `approve()`, `permit()`, or `setApprovalForAll()` permissions.
