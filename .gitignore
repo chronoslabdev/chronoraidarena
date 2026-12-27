@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Foundry / Contracts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Python / GCP Agent Runner
+services/agents-gcp/.venv/
+__pycache__/
+*.pyc
+
+# Environment & Secrets (NEVER COMMIT KEYS)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build & OS
+dist/
+.next/
+.DS_Store

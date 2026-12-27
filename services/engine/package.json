@@ -1,0 +1,11 @@
+{
+  "name": "@chronoraid/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unified GCP Boss Raid combat resolver, dual-chain event indexer, and fee-delegation circuit breaker",
+  "scripts": {
+    "dev": "node --watch src/server.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --test src/server.test.mjs"
+  }
+}

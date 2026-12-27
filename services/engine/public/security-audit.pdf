@@ -1,0 +1,1217 @@
+%PDF-1.4
+%ту╧╙
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R] /Count 16 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 7476 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+0.06 0.09 0.18 rg 44 668.0 524 76 re f
+0.12 0.89 0.58 RG 1.2 w 44 668.0 524 76 re S
+BT /F2 14 Tf 0.12 0.89 0.58 rg 56 722.0 Td (CHRONORAID ARENA -- DUAL-AI FULL-STACK SECURITY AUDIT) Tj ET
+BT /F2 9.5 Tf 0.95 0.97 1.0 rg 56 704.0 Td (Independent Adversarial Review & Post-Fix Verification: Smart Contracts, Anti-Cheat, Signer & Wallet UX) Tj ET
+BT /F3 7.3 Tf 0.70 0.86 0.98 rg 56 686.0 Td (Release: v043  |  Verified UTC: 2026-12-26T21:47:00Z  |  Auditors: Alibaba Qwen 4Max + Google Gemini + Foundry 10k Fuzz) Tj ET
+0.08 0.10 0.16 rg
+0.93 0.96 0.99 rg 44 648.0 524 20 re f
+0.07 0.45 0.62 rg 44 648.0 4 20 re f
+BT /F2 10.5 Tf 0.05 0.14 0.28 rg 54 654.0 Td (1. EXECUTIVE SECURITY ATTESTATION & WALLET SAFETY VERDICT) Tj ET
+0.08 0.10 0.16 rg
+BT /F1 9.0 Tf 0.10 0.12 0.18 rg 44 632.0 Td (ChronoRaid Arena \(https://chronoraid.com/ and Telegram Mini App @ChronoRaidArenaBot\) underwent a) Tj ET
+BT /F1 9.0 Tf 0.10 0.12 0.18 rg 44 619.6 Td (full-stack multi-model adversarial security audit covering its Solidity 0.8.24 Mainnet smart) Tj ET
+BT /F1 9.0 Tf 0.10 0.12 0.18 rg 44 607.2 Td (contracts \(ChronoShard.sol, ArenaVault.sol, RelicItems.sol\), Node.js 90-second combat physics) Tj ET
+BT /F1 9.0 Tf 0.10 0.12 0.18 rg 44 594.8 Td (anti-cheat engine, IAM-isolated GCP EIP-712 voucher signer, HTTP/SSR server, and) Tj ET
+BT /F1 9.0 Tf 0.10 0.12 0.18 rg 44 582.4 Td (EIP-1193/EIP-6963 browser wallet frontend.) Tj ET
+BT /F2 9.0 Tf 0.10 0.12 0.18 rg 44 566.0 Td (* Post-Fix Smart Contract & Backend Verdict \(Qwen 4Max\): PASS_WITH_NOTES \(Unmitigated) Tj ET
+BT /F2 9.0 Tf 0.10 0.12 0.18 rg 44 553.6 Td (Critical/High Remaining: 0\)) Tj ET
+BT /F2 9.0 Tf 0.10 0.12 0.18 rg 44 541.2 Td (* Post-Fix Frontend, Wallet-UX & SSR Verdict \(Qwen 4Max\): PASS_WITH_NOTES \(Unmitigated) Tj ET
+BT /F2 9.0 Tf 0.10 0.12 0.18 rg 44 528.8 Td (Critical/High Remaining: 0 | 0 innerHTML Sinks | 0 Inline Event Handlers | Per-Request 128-bit) Tj ET
+BT /F2 9.0 Tf 0.10 0.12 0.18 rg 44 516.4 Td (Nonce CSP\)) Tj ET
+BT /F2 9.0 Tf 0.05 0.36 0.22 rg 44 504.0 Td (* Zero-Drainer / Zero-Approval Wallet Safety Proof: Verified across both Qwen 4Max and Google) Tj ET
+BT /F2 9.0 Tf 0.05 0.36 0.22 rg 44 491.6 Td (Gemini audits -- ChronoShard.claimGenesisDrop\(...\) executes with value = 0 wei and zero ERC-20) Tj ET
+BT /F2 9.0 Tf 0.05 0.36 0.22 rg 44 479.2 Td (approve\(\), permit\(\), or setApprovalForAll\(\) calls. Both 90-second Boss Raid gameplay and the) Tj ET
+BT /F2 9.0 Tf 0.05 0.36 0.22 rg 44 466.8 Td (/airdrop 0x wallet checker require zero signatures.) Tj ET
+BT /F2 8.8 Tf 0.10 0.12 0.18 rg 44 449.4 Td (Qwen 4Max Backend & Contract Post-Fix Sign-Off:) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 437.2 Td (Qwen 4Max formal post-fix re-verification of ChronoRaid Arena v043 confirms both HIGH findings) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 425.2 Td (are closed: combat settlement is now fail-closed \(mandatory HMAC raidTicket + validated) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 413.2 Td (combatLog, legacy-clamped branch deleted, server-derived multipliers, Top-3 liveness gating\),) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 401.2 Td (and the custodial prize-pool/airdrop-signer trust boundary is now accurately disclosed in) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 389.2 Td (ArenaVault/ChronoShard NatSpec, /audit and llms.txt instead of being presented as rug-resistant.) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 377.2 Td (The IAM-isolated EIP-712 voucher signing tier \(logically air-gapped from the 100% keyless public) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 365.2 Td (engine, explicitly not a hardware enclave\) now enforces fail-closed multi-provider RPC reads,) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 353.2 Td (@firestore.transactional First-Blood/Founding-100/25-referral caps, 30-minute airdrop voucher) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 341.2 Td (expiry and canonical EIP-2 low-s signatures with per-signature ecrecover self-tests. Eight) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 329.2 Td (MEDIUM/LOW/INFO items remain open \(settlement-day scoping of the cumulative leaderboard,) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 317.2 Td (non-expiring RewardClaim vouchers, RelicItems push-payment NatSpec inaccuracy, FeeM registerMe) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 305.2 Td (vacuity, missing signer-rotation event monitoring, referrer/native-withdraw edge cases and) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 293.2 Td (handle-based QA exclusion\); none is critical/high, no user balance or supply can be touched by) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 281.2 Td (any admin path, and wallet safety \(zero approvals/permits in claimGenesisDrop, pull-over-push) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 269.2 Td (withdrawals\) is reconfirmed.) Tj ET
+BT /F2 8.8 Tf 0.10 0.12 0.18 rg 44 254.2 Td (Qwen 4Max Frontend, Wallet-UX & SSR Post-Fix Sign-Off:) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 242.0 Td (Qwen 4Max has completed a full post-fix re-verification of all 23 frontend, wallet-UX and SSR) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 230.0 Td (findings against the patched v043 index.html \(b2a90e37...158b\), server.mjs \(2324a918...9b86\),) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 218.0 Td (contracts.mjs and store.mjs, and confirms that every CRITICAL and HIGH issue -- unauthenticated) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 206.0 Td (payout rebinding, explorer/DEX/leaderboard DOM-XSS, SSR $-pattern escaping bypass, unpaid Season) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 194.0 Td (Pass activation and server-supplied EIP-712 domains -- is closed by session-token authentication) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 182.0 Td (with first-write-immutable payout locking, 100% textContent/createElement rendering,) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 170.0 Td (callback-form String.replace hydration, on-chain receipt verification and a frozen per-chainId) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 158.0 Td (contract/selector/RPC registry. The bundle now contains zero innerHTML sinks, zero inline event) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 146.0 Td (handlers, a per-request 128-bit nonce CSP with HSTS/COOP/Referrer-Policy/Permissions-Policy, and) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 134.0 Td (no approve/permit/setApprovalForAll or to-less deployment calldata of any kind. Sign-off is) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 122.0 Td (granted as PASS WITH NOTES: no unmitigated critical/high risk remains, but six lower-severity) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 110.0 Td (hardening residuals \(server-side social-membership attestation, Telegram auth_date freshness and) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 98.0 Td (identity binding, Telegram SDK SRI / X-Frame-Options, swallowed selector-drift error,) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 86.0 Td (handler-scope exception guarding, and per-request statSync\) are formally tracked for the next) Tj ET
+BT /F1 8.6 Tf 0.10 0.12 0.18 rg 54 74.0 Td (maintenance release.) Tj ET
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 1 of 16) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 7629 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+0.93 0.96 0.99 rg 44 730.0 524 20 re f
+0.07 0.45 0.62 rg 44 730.0 4 20 re f
+BT /F2 10.5 Tf 0.05 0.14 0.28 rg 54 736.0 Td (2. VERIFIABLE AUDIT COMPLETION IDS & FOUNDRY INVARIANT FUZZING) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 714.0 Td (Qwen 4Max Initial Contract/Backend ID:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 714.0 Td (chatcmpl-e6f24ae1-bdc9-9624-9632-629b9ebb80ec) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 701.2 Td (Qwen 4Max Initial Frontend/SSR ID:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 701.2 Td (chatcmpl-d8afa59d-7144-9127-8433-d3a6560c410e) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 688.4 Td (Qwen 4Max Post-Fix Backend Re-Verify ID:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 688.4 Td (chatcmpl-3292fd10-28e9-9dd5-9f89-5fdbdc66949d) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 675.6 Td (Qwen 4Max Post-Fix Frontend Re-Verify ID:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 675.6 Td (chatcmpl-6007eb1e-98f2-910a-bf1a-525d2435f570) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 662.8 Td (Total Qwen 4Max Deep-Reasoning Trace:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 662.8 Td (229,564 reasoning chars across 4 live DashScope passes) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 650.0 Td (Foundry Invariant & Fuzz Test Suite:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 650.0 Td (10,000 runs per property \(ChronoShard.t.sol &) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 638.4 Td (ArenaVault.t.sol -- 0 failures\)) Tj ET
+0.93 0.96 0.99 rg 44 613.6 524 20 re f
+0.07 0.45 0.62 rg 44 613.6 4 20 re f
+BT /F2 10.5 Tf 0.05 0.14 0.28 rg 54 619.6 Td (3. SOURCIFY VERIFIED MAINNET CONTRACTS, DEX POOLS & TRUST BOUNDARY) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 597.6 Td (ChronoShard.sol \($CHRONO Sonic 146\):) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 597.6 Td (0xE497b03A3Bf2d8c461ceEFCe38da68d234318411 \(Sourcify) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 586.0 Td (#63823662, FeeM #282\)) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 573.2 Td (ChronoShard.sol \($CHRONO Kaia 8217\):) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 573.2 Td (0x36429204832417a3558711Dc6054E10C16E3167a \(Sourcify) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 561.6 Td (#63823655\)) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 548.8 Td (ArenaVault.sol \(Sonic 146 & Kaia 8217\):) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 548.8 Td (0xf4bff9de75feae581ff663883915ef3fcb079f5b \(Sourcify) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 537.2 Td (#63526880 / #63526884\)) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 524.4 Td (RelicItems.sol \(Sonic 146 & Kaia 8217\):) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 524.4 Td (0x7e4acbb3a8b3e794054357f01c7a5e516106d040 \(Sourcify) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 512.8 Td (#63526883\)) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 500.0 Td (Sonic SpookySwap V2 CHRONO/wS Pool:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 500.0 Td (0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65 \(DexScreener &) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 488.4 Td (GeckoTerminal\)) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 475.6 Td (Kaia DragonSwap V2 CHRONO/WKAIA Pool:) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 475.6 Td (0xb6411f6082c26893c4f48ab18e355d010ea4f6dd \(GeckoTerminal\)) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 459.8 Td (Explicit Custodial & Signer Trust-Boundary Disclosure \(Q4M-SC-02 / Q4M-SC-06\): Deployed Mainnet) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 448.0 Td (bytecode matches Sourcify exact_match records #63823662 / #63823655 / #63526880 / #63526884.) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 436.2 Td (User wallet token balances, pull-credited ArenaVault claimable[player] balances, and the) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 424.4 Td (100,000,000 CHRONO supply cap are 100% non-custodial and immutable. Unclaimed pool reserves) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 412.6 Td (\(40,000,000 CHRONO airdrop escrow and ArenaVault activePrizePool\) are authorized for release via) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 400.8 Td (EIP-712 vouchers signed by ChronosLabs' IAM-isolated GCP settlementSigner \(0xA88b...25B6,) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 389.0 Td (isolated from the public engine container\), guarded by transactional Firestore caps, 30-minute) Tj ET
+BT /F1 8.4 Tf 0.10 0.12 0.18 rg 44 377.2 Td (voucher expiry, and multi-RPC quorum checks.) Tj ET
+0.93 0.96 0.99 rg 44 353.4 524 20 re f
+0.07 0.45 0.62 rg 44 353.4 4 20 re f
+BT /F2 10.5 Tf 0.05 0.14 0.28 rg 54 359.4 Td (4. AUDITED SOURCE FILE SHA-256 INTEGRITY HASHES \(PRE-FIX -> POST-FIX v043\)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 337.4 Td (contracts/src/ArenaVault.sol) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 337.4 Td (pre:7867ac2c2d463168bf30... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 325.8 Td (post:59d1983fc7da4266301ef61090bf...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 313.0 Td (contracts/src/ChronoShard.sol) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 313.0 Td (pre:a3f2818ac306ed5e327d... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 301.4 Td (post:e132f97e0270db224aa9e358ad1c...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 288.6 Td (contracts/src/RelicItems.sol) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 288.6 Td (pre:6308932fc9f43f197ce3... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 277.0 Td (post:ec4ead57e721a2fc527db026375c...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 264.2 Td (services/agents-gcp/bounty_settler.py) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 264.2 Td (pre:9f4b50128fc61f07ba77... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 252.6 Td (post:cafcb8d5dc254941e066763f4e35...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 239.8 Td (services/engine/public/index.html) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 239.8 Td (pre:143d592be5cd77ea5ac1... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 228.2 Td (post:b2a90e3714c947b60469a50a40af...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 215.4 Td (services/engine/public/llms.txt) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 215.4 Td (pre:\(newly included\)... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 203.8 Td (post:24a75a61e30292b8461d9a977602...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 191.0 Td (services/engine/src/combatVerifier.mjs) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 191.0 Td (pre:9c01c9784f96455c5a94... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 179.4 Td (post:56e331eb0cf62a84442ba90f0973...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 166.6 Td (services/engine/src/contracts.mjs) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 166.6 Td (pre:\(newly included\)... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 155.0 Td (post:b68e44f4f900d089ecc0324bbe8e...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 142.2 Td (services/engine/src/server.mjs) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 142.2 Td (pre:6d73d4f6b4e94d89ae88... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 130.6 Td (post:2324a918efc44c10725b76e56708...) Tj ET
+BT /F2 8.1 Tf 0.07 0.20 0.38 rg 48 117.8 Td (services/engine/src/store.mjs) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 117.8 Td (pre:\(newly included\)... ->) Tj ET
+BT /F3 7.7 Tf 0.12 0.16 0.22 rg 250 106.2 Td (post:99e76225bd8ebfc9f4a0aaceb59d...) Tj ET
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 2 of 16) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 7279 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+0.93 0.96 0.99 rg 44 730.0 524 20 re f
+0.07 0.45 0.62 rg 44 730.0 4 20 re f
+BT /F2 10.5 Tf 0.05 0.14 0.28 rg 54 736.0 Td (5. FRONTEND, WALLET-UX & SSR REMEDIATION LOG \(QWEN 4MAX RE-VERIFIED\)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 714.0 Td ([Q4M-FE-01] \(CRITICAL\) Payout wallet rebinding without ownership proof on a publicly) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 702.2 Td (derivable accountId enables bounty redirection  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.4 Td (Qwen 4Max Verification: server.mjs now gates /api/v1/session/bind-wallet, /bounty/first-blood,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 679.6 Td (/raid/submit, /quests/claim, /session/activate-pass and /airdrop/claim-voucher behind) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 668.8 Td (requireAuthenticatedSession\(\), which calls extractSessionToken\(\) \(X-Session-Token header or) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.0 Td (chronoraid_st cookie, /^[0-9a-fA-F]{64}$/\) and compares timingSafeHexEq\(sha256Hex\(callerToken\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.2 Td (sess.session_token_sha256\), throwing 403 SESSION_AUTH_REQUIRED otherwise. /session/onboard) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.4 Td (mints crypto.randomBytes\(32\).toString\('hex'\) and emits Set-Cookie: chronoraid_st=...; Path=/;) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 625.6 Td (Max-Age=2592000; HttpOnly; Secure; SameSite=Lax \(Lax + JSON body blocks cross-site CSRF\). The) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 614.8 Td (derivable sha256\(handle+':'+chain\) accountId is no longer addressable: on token mismatch or on) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 604.0 Td (a legacy tokenless-but-active session, onboard isolates BOTH accountId \(crypto.randomBytes\(20\)\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 593.2 Td (and the public handle \(`${handle.slice\(0,22\)}-${randHex}`\). store.bindPayoutWallet\(\) and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 582.4 Td (recordDamage\(\) enforce first-write immutability \(PAYOUT_WALLET_ALREADY_LOCKED on any differing) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 571.6 Td (address, including legacy leaderboard rows\) and key rows by docIdForAccount\(accountId\) with an) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 560.8 Td (account_id ownership check on legacy handle rows; /raid/submit uses `const payoutWallet =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 550.0 Td (sess.payout_wallet || candidateWallet`, so a client-supplied address can never overwrite a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 539.2 Td (bound one. Residual note \(non-exploitable\): no EIP-4361 ownership signature is requested, so) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 528.4 Td (binding is authenticated-but-unproven and irreversible -- an operator recovery path is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 517.6 Td (recommended.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 510.8 568 510.8 l S
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 501.8 Td ([Q4M-FE-02] \(HIGH\) DOM XSS via unescaped provider/API-controlled explorer URL injected into) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 490.0 Td (innerHTML href  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 478.2 Td (Qwen 4Max Verification: Both sinks are replaced by renderConfirmedTxNotice\(targetBox,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 467.4 Td (prefixText, explorerBase, txHash\), which calls targetBox.replaceChildren\(\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 456.6 Td (document.createElement\('strong'/'a'\), a.textContent and only assigns a.href after) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 445.8 Td (safeHttpsUrl\(`${explorerBase}/tx/${txHash}`\) returns non-empty. safeHttpsUrl\(\) does `new) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 435.0 Td (URL\(String\(rawUrl||''\)\)`, rejects any protocol !== 'https:' and any hostname not in the frozen) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 424.2 Td (ALLOWED_EXTERNAL_HOSTS set \(kaiascan.io, kairos.kaiascan.io, sonicscan.org,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 413.4 Td (testnet.sonicscan.org, ...\), so javascript: and attribute-breakout payloads are structurally) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 402.6 Td (impossible. txHash is validated twice: sendContractTx throws INVALID_TX_HASH_FROM_PROVIDER) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 391.8 Td (unless /^0x[0-9a-fA-F]{64}$/ matches the raw provider return, and renderConfirmedTxNotice) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 381.0 Td (re-tests the same regex. explorerBase is net.blockExplorerUrls[0] from the Object.freeze'd) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 370.2 Td (PINNED_CHAIN_CONFIG[cid], never from /api/v1/contracts/meta. A full scan of the patched bundle) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 359.4 Td (confirms zero innerHTML/outerHTML/insertAdjacentHTML/document.write occurrences.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 352.6 568 352.6 l S
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 343.6 Td ([Q4M-FE-03] \(HIGH\) SSR OpenGraph/Twitter meta HTML injection via String.replace special) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 331.8 Td (replacement patterns \($`, $', $&\)  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 320.0 Td (Qwen 4Max Verification: Every hydration in the createEngineServer\(\) SSR block now passes a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 309.2 Td (function replacer -- e.g. `.replace\(/<meta property="og:title" content="[^"]*" \\/>/, \(\) =>) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 298.4 Td (`<meta property="og:title" content="${htmlEsc\(dynTitle\)}" />`\)` -- for) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 287.6 Td (og:url/og:title/og:description/og:image/twitter:title/twitter:description/twitter:image and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 276.8 Td (SEO title/description/canonical/html-lang swaps, so $&, $` and $' are emitted literally and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 266.0 Td (never expanded. Defence-in-depth: raiderQ is stripped with /[^A-Za-z0-9 _#.-]/g \(removes '$') Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 255.2 Td (and backtick\) then sliced to 24; dmgQ/rkQ use Number.isFinite plus Math.floor and clamps to [0,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 244.4 Td (10_000_000] / [0, 100_000]; shiftQ uses /[^A-Za-z0-9_-]/g. dynUrl is htmlEsc'd, dynImg is built) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 233.6 Td (from encodeURIComponent/URLSearchParams. The only string-replacer remaining is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 222.8 Td (htmlStr.replaceAll\('__CSP_NONCE__', cspNonce\), whose base64 alphabet \(A-Z a-z 0-9 + / =\) cannot) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 212.0 Td (contain '$', so no replacement-pattern expansion is reachable there either.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 205.2 568 205.2 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 3 of 16) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 8657 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 736.0 Td ([Q4M-FE-04] \(HIGH\) Paid Season Raider Pass granted with zero payment via activatePass\(\) /) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (/api/v1/session/activate-pass  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: #btnPass is now wired to txPurchasePassOnChain\(\) \(0.05 native, selector) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (0x631da18a\) and activatePass\(txHash, chainId\) is only invoked from sendContractTx's onConfirmed) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (after a status===1 receipt, with a client-side /^0x[0-9a-fA-F]{64}$/ guard. Server-side,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (/api/v1/session/activate-pass requires requireAuthenticatedSession\(\), rejects a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (missing/malformed hash with 402 ONCHAIN_PASS_PURCHASE_TX_REQUIRED, then calls) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (verifyOnChainSeasonPassReceipt\(\), which fetches eth_getTransactionReceipt AND) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (eth_getTransactionByHash from the frozen OFFICIAL_MAINNET_RPCS \(5s AbortController\) and asserts) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (status===1, tx.to === pinned vault, tx.input.startsWith\('0x631da18a'\), tx.from ===) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (expectedSender \(403 PASS_TX_SENDER_MISMATCH\) and BigInt\(tx.value\) >= PINNED_PASS_PRICE_WEI) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (\(5e16\). store.consumeSeasonPassTxHash\(\) enforces single-use across replicas) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 604.4 Td (\(PASS_TX_ALREADY_CONSUMED\). Pool accounting is corrected to `+ 0.05 * 0.81` instead of the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 593.6 Td (fictitious 3.99*0.81. Note: the RPC receipt check is bypassed only in the non-Firestore) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 582.8 Td (in-memory test harness; production Cloud Run \(K_SERVICE\) is Firestore-backed and always) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 572.0 Td (verifies.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 565.2 568 565.2 l S
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 556.2 Td ([Q4M-FE-05] \(HIGH\) eth_signTypedData_v4 signs a fully server-supplied EIP-712 domain and) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 544.4 Td (type array with no verifyingContract/chainId pinning  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (Qwen 4Max Verification: signLatestVoucher\(\) no longer reads latestVoucher.domain or) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (latestVoucher.types. It constructs the EIP712Domain and RewardClaim field arrays inline as) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (literals and builds domain = { name:'ChronoRaidArena', version:'1', chainId: net.chainId,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (verifyingContract: net.vaultAddress } where net = PINNED_CHAIN_CONFIG[parseInt\(await) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 489.4 Td (prov.request\({method:'eth_chainId'}\),16\)]; it aborts with a visible message if net is undefined) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 478.6 Td (or net.vaultAddress is empty \(testnet entries are ''\), so the signature is always bound to) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 467.8 Td (0xf4bff9de75feae581ff663883915ef3fcb079f5b on the wallet's live chain. primaryType stays) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 457.0 Td ('RewardClaim'; message.player is forced to connectedEvmAccount, message.token to address\(0\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 446.2 Td (and raidDay/amount/nonce are coerced through BigInt\(\) \(throwing on malformed input\). These) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 435.4 Td (constants match buildRewardClaimVoucher\(\)'s domain/types in contracts.mjs, so no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 424.6 Td (server-controlled struct, verifyingContract or cross-chain replay can be presented to the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 413.8 Td (signer.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 407.0 568 407.0 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 398.0 Td ([Q4M-FE-06] \(MEDIUM\) Content-Security-Policy is framing-only; missing HSTS, Referrer-Policy,) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 386.2 Td (Permissions-Policy, COOP and X-Frame-Options  -->  [MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (Qwen 4Max Verification: applyBaseSecurityHeaders\(res\) is invoked as the first statement of the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (request handler and emits Strict-Transport-Security: max-age=63072000; includeSubDomains;) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (preload, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (Permissions-Policy: camera=\(\), microphone=\(\), geolocation=\(\), payment=\(\) and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 331.2 Td (Cross-Origin-Opener-Policy: same-origin-allow-popups. applyHtmlCspHeader\(res\) mints a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 320.4 Td (per-response 128-bit nonce \(crypto.randomBytes\(16\).toString\('base64'\)\) and emits default-src) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 309.6 Td ('self'; script-src 'self' 'nonce-...' https://telegram.org; style-src 'self' 'unsafe-inline';) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 298.8 Td (img-src 'self' data: https://chronoraid.com; connect-src 'self' + official Kaia/Sonic RPC;) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 288.0 Td (font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self') Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 277.2 Td (https://web.telegram.org https://*.telegram.org. The nonce is substituted into all three) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 266.4 Td (<script> tags via replaceAll\('__CSP_NONCE__', cspNonce\); API/PNG/redirect responses get) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 255.6 Td (applyApiCspHeader\(\) \(default-src 'none'\). Residuals keeping this at MITIGATED: the Telegram SDK) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 244.8 Td (tag still has no SRI \(host-allowlisted instead\), style-src 'unsafe-inline' is retained for the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 234.0 Td (inline <style> block and style attributes, and no X-Frame-Options legacy fallback is emitted) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 223.2 Td (for engines that ignore frame-ancestors.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 216.4 568 216.4 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 207.4 Td ([Q4M-FE-07] \(MEDIUM\) javascript: URI injection through renderDexPoolPills -- entity escaping) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 195.6 Td (is not a scheme allowlist  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 183.8 Td (Qwen 4Max Verification: renderDexPoolPills\(dexPools\) now calls bar.replaceChildren\(\) and, for) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 173.0 Td (each of the five specs, `const cleanHref = safeHttpsUrl\(sp.url\); if \(!cleanHref\) return;` -- the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 162.2 Td (pill is dropped entirely on failure. safeHttpsUrl\(\) parses with `new URL\(String\(rawUrl||''\)\)`) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 151.4 Td (\(no base, so relative/opaque payloads throw and return ''\), enforces u.protocol === 'https:') Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 140.6 Td (and exact-hostname membership in ALLOWED_EXTERNAL_HOSTS \(dexscreener.com,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 129.8 Td (www.geckoterminal.com, spooky.fi, dgswap.io, kaiascan.io, sonicscan.org, ...\), defeating both) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 119.0 Td (javascript: schemes and look-alike subdomains. The anchor is built with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 108.2 Td (document.createElement\('a'\), a.textContent = sp.label, a.target='_blank', a.rel='noopener) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 97.4 Td (noreferrer' -- no innerHTML and no escapeHtml-as-sanitiser anywhere in the path.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 90.6 568 90.6 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 4 of 16) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 7423 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 736.0 Td ([Q4M-FE-08] \(MEDIUM\) Signer desynchronisation: signLatestVoucher and deployVaultFromBrowser) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (bypass the EIP-6963 selected provider  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: Every sensitive RPC path now resolves the EIP-6963-selected provider) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (through getProvider\(\) \(activeEvmProvider || window.ethereum\): signLatestVoucher, sendContractTx) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (\(activeProv\), txClaimDailyBountyOnChain, txClaimChronoGenesisOnChain, switchPinnedNetwork and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (connectExternalWallet. deployVaultFromBrowser\(\) has been deleted outright.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (selectEip6963Wallet\(idx\) sets activeEvmProvider = entry.provider before connecting, and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (attachProviderEvents\(prov\) registers accountsChanged \(re-assigns connectedEvmAccount and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (repaints #btnConnectWeb3\) and chainChanged \(re-syncs vault state\) on the selected provider,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (guarded by boundProviderListeners === prov. signLatestVoucher additionally re-reads eth_chainId) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (from that same provider and forces message.player = connectedEvmAccount, so a stale account can) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (never be signed for. Minor hygiene residuals: no removeListener on a previously bound provider) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 604.4 Td (and latestVoucher is not nulled on accountsChanged \(harmless because player is overwritten at) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 593.6 Td (sign time\).) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 586.8 568 586.8 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 577.8 Td ([Q4M-FE-09] \(MEDIUM\) deployVaultFromBrowser broadcasts a to-less contract creation with) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 566.0 Td (remote-supplied bytecode  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (Qwen 4Max Verification: deployVaultFromBrowser is absent from the patched index.html -- no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (function declaration, no window property, no event wiring. contractsMeta.arenaVault.bytecode is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (never referenced client-side. The single eth_sendTransaction call site is sendContractTx\(\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (which always supplies a `to` field derived from resolvePinnedNetwork\(cid\) \(`net.relicAddress |) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (net.chronoAddress | net.vaultAddress`\), validates it against /^0x[0-9a-fA-F]{40}$/, and aborts) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (with a visible message when the pinned address is empty. There is therefore no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 489.4 Td (contract-creation \(to-less\) transaction path and no runtime-fetched initcode reachable from any) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 478.6 Td (script context.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 471.8 568 471.8 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 462.8 Td ([Q4M-FE-10] \(MEDIUM\) Transaction `to` addresses and wallet_addEthereumChain RPC URLs are) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 451.0 Td (trusted from the meta API without pinning  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 439.2 Td (Qwen 4Max Verification: PINNED_CHAIN_CONFIG is Object.freeze'd \(including nested) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 428.4 Td (nativeCurrency/rpcUrls/blockExplorerUrls\) for 8217/146/1001/14601 with vault) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (0xf4bff9de75feae581ff663883915ef3fcb079f5b, relic 0x7e4acbb3a8b3e794054357f01c7a5e516106d040) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (and the published ChronoShard addresses. resolvePinnedNetwork\(chainIdNum\) returns null unless) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (the frozen entry exists AND has a non-empty vaultAddress; sendContractTx re-reads eth_chainId) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (from the active provider, resolves net exclusively from that map and regex-validates `to`.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (switchPinnedNetwork\(\) forwards only [...net.rpcUrls] / [...net.blockExplorerUrls]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (\(https://public-en.node.kaia.io, https://rpc.soniclabs.com, https://kaiascan.io,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (https://sonicscan.org\) to wallet_addEthereumChain. contractsMeta is now used solely for) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (networkMode/labels and the selector cross-check; a spoofed 'testnet' mode resolves to entries) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 331.2 Td (with empty addresses, which aborts every value-bearing call. loadContractsMeta also renders the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 320.4 Td (pinned vault address into #vaultSubtitle/#web3Inspector via createElement/textContent.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 313.6 568 313.6 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 304.6 Td ([Q4M-FE-11] \(MEDIUM\) Unescaped numeric interpolation in leaderboard innerHTML --) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 292.8 Td (String.prototype.toLocaleString type-confusion XSS  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 281.0 Td (Qwen 4Max Verification: loadLeaderboard\(\) now does box.replaceChildren\(\) and builds each row) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 270.2 Td (with document.createElement\('div'/'strong'/'span'\); the damage cell is `right.textContent =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 259.4 Td (`${Number\(item.damage || 0\).toLocaleString\(\)} DMG`` and the handle is `strong.textContent =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (`#${idx+1} ${String\(item.handle || 'Raider'\).slice\(0,28\)}``. Because the sink is textContent, a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (stored string such as '<img src=x onerror=...>' is rendered inert \(Number\(\) yields NaN\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 227.0 Td (eliminating the type-confusion XSS regardless of Firestore type drift. The chain badge and '?) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 216.2 Td (Bounty Verified' pill are likewise createElement/textContent. Note: /api/v1/leaderboard still) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 205.4 Td (forwards `leaders: allLeaders.slice\(0,12\)` without server-side Number\(\) coercion, but no markup) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 194.6 Td (sink consumes it any more.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 187.8 568 187.8 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 5 of 16) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 9048 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 736.0 Td ([Q4M-FE-12] \(MEDIUM\) padWordHex performs no hex or word-length validation, permitting ABI) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (word misalignment in claim calldata  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: padWordHex is gone, replaced by strict encoders: encUint256 \(BigInt) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (coercion, rejects n<0n or n>MAX_UINT256=\(1n<<256n\)-1n, returns exactly 64 nibbles\), encUint8) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (\(Number.isInteger and 0..255\), encAddress \(/^0x[0-9a-fA-F]{40}$/ then lowercase padStart\(64\)\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (encBytes32 \(/^0x[0-9a-fA-F]{64}$/\). Every builder wraps its concatenation in) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (assertCalldataWords\(dataHex, n\), which enforces /^0x[0-9a-f]{8,}$/ and dataHex.length === 10 +) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (n*64, throwing ABI_CALLDATA_LENGTH_MISMATCH before any wallet call. Word counts match the ABI) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (exactly: purchaseSeasonPass 3, enterBossRaid 4, forgeRelic 1, claimRaidReward 6 \(raid_day,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (token, amount_wei, v, r, s\), withdraw 1, claimGenesisDrop 6 \(base_amount_wei, referrer,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (deadline, v, r, s\), burnForOverdrive 1 -- so no over-length or non-hex voucher field can shift a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (positional word. Minor residuals: encUint8 permits 0..255 rather than {27,28} \(the vault's) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 604.4 Td (ecrecover rejects invalid v\), and txPurchasePass/txEnterRaid/txForge/txWithdraw/burn have no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 593.6 Td (local try/catch, so an encoder throw surfaces as an unhandled rejection instead of a UI error --) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 582.8 Td (still fail-closed pre-broadcast.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 576.0 568 576.0 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 567.0 Td ([Q4M-FE-13] \(MEDIUM\) Telegram Mini-App identity is client-asserted; initData HMAC is never) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 555.2 Td (transmitted or verified  -->  [MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (Qwen 4Max Verification: initSession\(\) now posts `tgInitData: String\(tgWebApp.initData\)`) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (verbatim, and server.mjs adds verifyTelegramWebAppInitData\(\): length cap 4096, hash regex) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (/^[0-9a-f]{64}$/, sorted `k=v` data_check_string excluding hash, secretKey =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (HMAC_SHA256\('WebAppData', TELEGRAM_BOT_TOKEN\), computedHash = HMAC_SHA256\(secretKey,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (dataCheckString\), compared with timingSafeHexEq; it returns null when the bot token is unset) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 489.4 Td (\(fail-closed\). In Firestore mode `surface` is 'telegram_miniapp' only when verifiedTg is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 478.6 Td (truthy, so the client boolean can no longer assert the Telegram surface. Residuals preventing) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 467.8 Td (full remediation: the auth_date freshness window is ▒86_400s rather than the recommended 300s) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 457.0 Td (\(24h replay tolerance\); the handle/accountId binding still derives from client-supplied) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 446.2 Td (body.handle via sanitizeHandle\(\) rather than the verified user.id; and no getChatMember call) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 435.4 Td (exists, so the tg_channel quest gate remains a client claim \(see Q4M-FE-18\).) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 428.6 568 428.6 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 419.6 Td ([Q4M-FE-14] \(MEDIUM\) Body-limit rejection destroys the socket then writes a 400 response,) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 407.8 Td (risking an unhandled stream error and process crash  -->  [MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (Qwen 4Max Verification: readJsonBody\(\) no longer calls req.destroy\(\): it accumulates Buffer) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (chunks, counts `totalBytes += buf.byteLength` \(true bytes, not UTF-16 units\), and on exceeding) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (MAX_JSON_BODY_BYTES \(32_768\) sets settled=true, calls req.pause\(\) and rejects new) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (HttpError\(413,'PAYLOAD_TOO_LARGE'\); it also registers req.on\('error'\) and rejects non-object) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (JSON with 400 INVALID_JSON_OBJECT. The handler attaches `req.on\('error',\(\)=>{}\)` and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (`res.on\('error',\(\)=>{}\)` as its first statements, and the outer catch is guarded by `if) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 331.2 Td (\(!res.headersSent\) { res.writeHead\(code\); res.end\(...\) }`, so the write-after-destroy) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 320.4 Td (uncaught-exception path is closed. server.headersTimeout=15_000, requestTimeout=20_000,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 309.6 Td (keepAliveTimeout=5_000, plus checkRateLimit\(\) \(180 req / 60_000ms per IP, 4096-bucket eviction,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 298.8 Td (429 + Retry-After\). Residuals: `new URL\(req.url ?? '/', 'http://localhost'\)` and the pre-try) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 288.0 Td (SSR/static branches execute outside the try/catch and there is no process-level) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 277.2 Td (unhandledRejection/uncaughtException guard, so a malformed authority-only request target \(e.g.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 266.4 Td (`GET //`\) can still throw outside the guarded region; recommend wrapping the entire handler and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 255.6 Td (adding res.destroyed/writableEnded checks.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 248.8 568 248.8 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 239.8 Td ([Q4M-FE-15] \(MEDIUM\) Unauthenticated OG-image and eligibility endpoints perform live multi-) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 228.0 Td (chain RPC per request with unvalidated wallet input  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 216.2 Td (Qwen 4Max Verification: /og/airdrop-card.png now applies /^0x[0-9a-fA-F]{40}$/ to the wallet) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 205.4 Td (param and passes '' on failure, which routes fetchChronoAirdropEligibility into the 30s) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 194.6 Td (cachedAirdropGlobal path instead of per-request RPC. /api/v1/airdrop/check regex-validates) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 183.8 Td (wallet, accountId and referrer, and emits Access-Control-Allow-Origin: * only `if) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 173.0 Td (\(!accountId\)`; when accountId is present it is honoured only after extractSessionToken +) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 162.2 Td (timingSafeHexEq\(sha256Hex\(token\), candSess.session_token_sha256\), so private quest/raid state) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 151.4 Td (is no longer cross-origin readable via a derivable id. /og/live-card.png strips raider with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 140.6 Td (/[^A-Za-z0-9 _#.-]/g \(no <, >, quotes or ampersand can reach any SVG template\) and clamps) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 129.8 Td (dmg/rk with Number.isFinite + Math.floor to [0,1e7]/[0,1e5]. contracts.mjs adds) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 119.0 Td (walletAirdropCache \(20s TTL, 512-entry eviction, keyed wallet:hasReferrer\), cachedAirdropGlobal) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 108.2 Td (\(30s\), relicPowerCache \(30s\) and cachedVaultOverview \(45s\); OG responses carry Cache-Control:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 97.4 Td (public, max-age=180 and all routes pass checkRateLimit\(\). Note: liveCardPng.mjs was again not) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 86.6 Td (supplied, so the renderer internals remain unverified -- the boundary allowlist removes all) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 75.8 Td (markup metacharacters.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 69.0 568 69.0 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 6 of 16) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 7383 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 736.0 Td ([Q4M-FE-16] \(LOW\) registerReferral writes an unescaped server-supplied founderWallet into) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (innerHTML  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: registerReferral\(\) now gates rendering on `res.ok &&) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (/^0x[0-9a-fA-F]{40}$/.test\(String\(data.founderWallet || ''\)\)`, builds `link =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (window.location.origin + '/?ref=' + data.founderWallet` from the validated hex only, and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (renders with box.replaceChildren\(\) + createElement\('strong'/'br'/'span'\) + textContent -- the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (innerHTML assignment is gone. The copy affordance is a delegated addEventListener\('click'\) on) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (#refBox registered in wireDomEvents\(\) that writes the stored currentRefCopyUrl \(same validated) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (origin+hex string\) to navigator.clipboard with a .catch\(\(\)=>{}\) guard, and the waitlist counter) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (is set via textContent.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 630.0 568 630.0 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 621.0 Td ([Q4M-FE-17] \(LOW\) target="_blank" without rel="noopener" on /contracts, /terms and /privacy) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 609.2 Td (anchors  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 597.4 Td (Qwen 4Max Verification: The .preview-switch block now reads `<a href="/contracts") Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 586.6 Td (target="_blank" rel="noopener noreferrer">`, `<a href="/terms" ... rel="noopener noreferrer">`) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 575.8 Td (and `<a href="/privacy" ... rel="noopener noreferrer">`, matching the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 565.0 Td (x.com/t.me/security-audit.pdf anchors. Every other target=_blank anchor in the markup carries) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (rel="noopener noreferrer", and all dynamically created anchors \(renderWalletPills MetaMask/OKX) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (deep links, renderConfirmedTxNotice explorer link, renderDexPoolPills, loadContractsMeta) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (KaiaScan/SonicScan links\) explicitly set a.rel='noopener noreferrer'. All window.open call) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (sites pass 'noopener,noreferrer' as the features string, and COOP same-origin-allow-popups) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (additionally severs the browsing-context group.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 504.2 568 504.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 495.2 Td ([Q4M-FE-18] \(LOW\) Vanguard quest rewards are self-attested by the client with no membership) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 483.4 Td (verification  -->  [MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 471.6 Td (Qwen 4Max Verification: POST /api/v1/quests/claim now calls requireAuthenticatedSession\(req,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 460.8 Td (store, accountId\) before crediting, validates questId with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 450.0 Td (Object.prototype.hasOwnProperty.call\(QUEST_REWARDS, questId\), de-duplicates claimed_quests and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 439.2 Td (hard-caps bonus_free_moves at Math.min\(11, ...\); combined with the onboard collision-isolation) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 428.4 Td (logic, an attacker can no longer credit quests onto a victim's publicly derivable accountId.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (The airdrop gate additionally requires physics_verified_raids >= 1 \(HMAC raidTicket +) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (verifyAndClampCombatSubmission + consumeRaidTicketNonce\) and !sess.is_bot, with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (Founding-100/referral caps enforced in the isolated signer. RESIDUAL -- NOT REMEDIATED:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (server.mjs contains no getChatMember call and no X OAuth/attestation check, so) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (completeVanguardQuest\(\) still POSTs immediately after window.open and membership remains) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (self-attested; a freshly onboarded \(non-derivable\) session can still satisfy STEP_2 with one) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (authenticated request. Server-side Telegram getChatMember over the verified initData user.id) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (and an OAuth-bound X handle remain outstanding follow-up work.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 335.2 568 335.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 326.2 Td ([Q4M-FE-19] \(LOW\) Bot classification relies solely on a spoofable User-Agent regex  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 314.4 Td ([MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 302.6 Td (Qwen 4Max Verification: isCrawlerUserAgent\(\) is unchanged, but its blast radius is materially) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 291.8 Td (reduced: the handle-collision isolation in /session/onboard means an attacker who pre-onboards) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 281.0 Td (a known handle with UA 'curl/8' now occupies only the deterministic accountId -- the legitimate) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 270.2 Td (visitor is isolated to a fresh crypto.randomBytes\(20\) accountId with is_bot derived from their) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 259.4 Td (own UA, so the permanent-griefing vector against a known handle is closed. Sponsored gas and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (reward eligibility no longer rest on the UA verdict: /raid/submit requires a shared-secret HMAC) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (raidTicket \(getOrInitSharedTicketSecret + issueRaidTicket\), verifyAndClampCombatSubmission with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 227.0 Td (authoritative squad/pact/relic multipliers, and consumeRaidTicketNonce replay protection;) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 216.2 Td (first-blood and airdrop additionally require physics_verified_raids >= 1, and checkRateLimit\(\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 205.4 Td (bounds per-IP volume. Residuals: is_bot is still written once from a single spoofable header at) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 194.6 Td (first onboarding and never re-evaluated or cleared, and no behavioural/rate scoring feeds the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 183.8 Td (flag.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 177.0 568 177.0 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 7 of 16) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 8362 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 736.0 Td ([Q4M-FE-20] \(LOW\) Unsolicited eth_requestAccounts popups triggered by invalid text input) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (contradict the '0 popups' guarantee  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: bindPayoutAndClaimFirstBlood\(\) now returns immediately on regex failure) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (with an inline statusEl.textContent error \('Paste a valid 42-char 0x EVM address...'\) and never) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (calls connectExternalWallet\(\); checkChronoAirdropEligibility\(\) likewise sets box.textContent) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (guidance and `return null` on an invalid/empty field. A grep of the patched bundle confirms) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (eth_requestAccounts is issued only inside connectExternalWallet\(\), which is reachable) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (exclusively from explicit user actions: #btnConnectWeb3, an EIP-6963 wallet pill) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (\(selectEip6963Wallet\), or an explicit transaction button \(sendContractTx /) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (txClaimChronoGenesisOnChain / txBurnChronoForOverdrive\). Residual UX note:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (connectExternalWallet still auto-POSTs /session/bind-wallet when session.payoutWallet is empty) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (-- now session-authenticated and first-write-immutable, but without a separate consent dialog or) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 604.4 Td (ownership signature.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 597.6 568 597.6 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 588.6 Td ([Q4M-FE-21] \(INFORMATIONAL\) Host-header-driven 301 reflects raw req.url and is emitted) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 576.8 Td (before security headers  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 565.0 Td (Qwen 4Max Verification: applyBaseSecurityHeaders\(res\) is now the first statement of the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (handler, so HSTS, nosniff, Referrer-Policy, Permissions-Policy and COOP precede every branch) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (including the redirect. isAllowedHostHeader\(hostNoPort\) enforces an explicit allowlist) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (\(chronoraid.com, www.chronoraid.com, localhost, 127.0.0.1, [::1], and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (/^[a-z0-9-]+\(\\.[a-z0-9-]+\)*\\.run\\.app$/\) and returns 400 invalid_host_header otherwise, closing) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (the arbitrary-Host cache-poisoning surface. The canonicalisation branch calls) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (applyApiCspHeader\(res\) and only emits `Location: https://chronoraid.com${safePath}` where) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 489.4 Td (safePath = req.url when it startsWith\('/'\) else '/', keeping the authority fixed \(a '//host') Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 478.6 Td (target still resolves to a chronoraid.com path\). Residuals: Location is still built from raw) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 467.8 Td (req.url rather than url.pathname+url.search \(not exploitable as an open redirect\), and an empty) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 457.0 Td (Host header is accepted for HTTP/1.0 compatibility.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 450.2 568 450.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 441.2 Td ([Q4M-FE-22] \(INFORMATIONAL\) Selector constants are duplicated as magic literals and never) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 429.4 Td (cross-checked against CONTRACT_SELECTORS  -->  [MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (Qwen 4Max Verification: The client now declares an Object.freeze'd PINNED_SELECTORS map and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (loadContractsMeta\(\) performs a runtime cross-check: `for \(const [selName, pinnedHex] of) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (Object.entries\(PINNED_SELECTORS\)\) if \(contractsMeta.selectors[selName] &&) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (contractsMeta.selectors[selName] !== pinnedHex\) throw new Error\('ABI_SELECTOR_DRIFT_DETECTED:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (...'\)`. With contracts.mjs now supplied, all seven literals are byte-identical to the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (authoritative CONTRACT_SELECTORS \(purchaseSeasonPass 0x631da18a, enterBossRaid 0xb7fbbb96,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (claimRaidReward 0x72bfa770, withdraw 0x51cff8d9, forgeRelic 0x5c09fd7f, claimGenesisDrop) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (0x8a77d118, burnForOverdrive 0x7b360272\), and every builder consumes PINNED_SELECTORS rather) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 331.2 Td (than inline magic values. Residuals: the drift throw is swallowed by the enclosing `catch \(_\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 320.4 Td ({}` in loadContractsMeta, so it neither surfaces a visible error nor blocks a subsequent) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 309.6 Td (eth_sendTransaction; the comparison is skipped entirely if the server omits `selectors`; and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 298.8 Td (CONTRACT_SELECTORS is itself still hand-written literals with no build-time keccak/ABI-derived) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 288.0 Td (assertion.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 281.2 568 281.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 272.2 Td ([Q4M-FE-23] \(INFORMATIONAL\) Inline event handlers, href-less anchors and per-request) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 260.4 Td (synchronous filesystem reads  -->  [MITIGATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (Qwen 4Max Verification: The markup contains zero on* attributes; the wireDomEvents\(\) IIFE binds) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (every control through addEventListener \(with an `on\(id, evName, fn\)` helper and a delegated) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 227.0 Td (.lang-btn loop\), which is what makes the nonce-based script-src enforceable. The Rail switcher) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 216.2 Td (anchors now have real hrefs \(/kaia-game, /sonic-game\) that are server-rendered via) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 205.4 Td (SEO_LANDING_PROFILES for no-JS/keyboard users, with e.preventDefault\(\) +) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 194.6 Td (initSession\('kaia'|'sonic'\) as progressive enhancement. Server-side, getCachedUiTemplate\(\) and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 183.8 Td (getCachedStaticBuffer\(\) memoize file contents in memory keyed by st.mtimeMs \(cachedUiHtml /) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 173.0 Td (staticAssetCache Map\), so the per-request readFileSync of index.html and static assets is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 162.2 Td (eliminated. Residuals: fs.existsSync + fs.statSync still run synchronously on every) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 151.4 Td (landing/asset request \(cheap but still event-loop syscalls\), and the application script remains) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 140.6 Td (a single inline <script> authorized by the per-request nonce rather than an external hashed) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 129.8 Td (file.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 123.0 568 123.0 l S
+0.93 0.96 0.99 rg 44 102.0 524 20 re f
+0.07 0.45 0.62 rg 44 102.0 4 20 re f
+BT /F2 10.5 Tf 0.05 0.14 0.28 rg 54 108.0 Td (6. SMART CONTRACT, ANTI-CHEAT & SIGNER REMEDIATION LOG \(QWEN 4MAX RE-VERIFIED\)) Tj ET
+0.08 0.10 0.16 rg
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 8 of 16) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 8068 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 736.0 Td ([Q4M-SC-01] \(HIGH\) Combat attestation is fully optional - omitting raidTicket and combatLog) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (yields maximum verified damage with zero proof  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: combatVerifier.mjs now throws ANTI_CHEAT_MISSING_RAID_TICKET,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (ANTI_CHEAT_INVALID_TICKET_FORMAT, ANTI_CHEAT_INVALID_TICKET_NONCE and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (ANTI_CHEAT_INVALID_TICKET_SIGNATURE \(crypto.timingSafeEqual over the recomputed HMAC plus) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (tAccount === accountId.toLowerCase\(\)\) before any damage math, and throws) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (ANTI_CHEAT_MISSING_COMBAT_LOG / ANTI_CHEAT_EXCESSIVE_STRIKE_COUNT for absent or >260-strike) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (logs. The 'legacy-clamped' fallback is deleted; the single return path hard-codes) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (attestationMode='hmac-ticket+combat-physics'. server.mjs /api/v1/raid/submit calls) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (requireAuthenticatedSession\(\) first and only increments physics_verified_raids when) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (isPhysicsVerified is true, and settle_daily_top3_mainnet_bounties now applies) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (_check_onchain_wallet_liveness\(\) to every Top-3 candidate before top3.append\(\), closing the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 604.4 Td (unauthenticated 9500-damage rank-1 extraction path.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 597.6 568 597.6 l S
+BT /F2 8.6 Tf 0.68 0.10 0.18 rg 46 588.6 Td ([Q4M-SC-02] \(HIGH\) Unbounded, untimelocked owner/settlementSigner can drain 100% of the) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 576.8 Td (prize pool; the advertised 10% daily unlock is not consensus-enforced  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 565.0 Td ([TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 553.2 Td (Qwen 4Max Verification: Bytecode is unchanged \(claimRaidReward still checks only amount!=0 and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 542.4 Td (activePrizePool[token]>=amount; no epoch accumulator\), so the mitigation is disclosure plus) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 531.6 Td (off-chain budget enforcement. ArenaVault NatSpec now carries an explicit 'Trust Boundary) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 520.8 Td (Disclosure' stating activePrizePool moves only via EIP-712 RewardClaim vouchers signed by the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 510.0 Td (IAM-isolated settlementSigner and that owner may rotate that signer; the same boundary is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 499.2 Td (published on /audit \(з2 'Custodial & Signer Trust Boundary'\) and in llms.txt, and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 488.4 Td (misleading 'Immutable = rug-resistant' framing is gone. Off-chain, bounty_settler enforces) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 477.6 Td (DAILY_POOL_UNLOCK_BPS=1000 with RANK_SHARES_BPS \(5000/3000/2000\), clamps every reward to) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 466.8 Td (remaining_pool_budget, raises SETTLE_DAY_MISMATCH on operator day overrides, keys vouchers by) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 456.0 Td (\(chain, raid_day, wallet\) and transactionally caps First-Blood at 10/day/chain. Residual) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 445.2 Td (\(disclosed, not code-fixed\): owner remains a single untimelocked key with no on-chain payout) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 434.4 Td (budget; the recommended signer-rotation state-diff monitor is still absent \(see Q4M-SC-24\).) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 427.6 568 427.6 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 418.6 Td ([Q4M-SC-03] \(MEDIUM\) Season passes and raid entries have no on-chain price floor - 1 wei) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 406.8 Td (buys and indefinitely extends a 30-day pass  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 395.0 Td (Qwen 4Max Verification: The entitlement path no longer trusts chain state or client claims:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 384.2 Td (server.mjs /api/v1/session/activate-pass requires a 32-byte txHash and calls) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 373.4 Td (verifyOnChainSeasonPassReceipt\(\), which pins the vault address \(PINNED_MAINNET_VAULT / live) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 362.6 Td (state\), requires receipt.status==1, tx.to==vault, calldata prefix 0x631da18a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 351.8 Td (\(purchaseSeasonPass\) and tx.value >= PINNED_PASS_PRICE_WEI = 50_000_000_000_000_000 \(0.05\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 341.0 Td (with dual-RPC failover and hard PASS_TX_* errors. store.consumeSeasonPassTxHash\(\) enforces) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 330.2 Td (global single-use via consumed_pass_txs/{txHash} before season_pass_active is set, and no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 319.4 Td (engine code reads seasonPassExpiry as an entitlement oracle. Residual hardening note: the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 308.6 Td (receipt is not bound to the caller \(tx.from is never compared to sess.payout_wallet\), so a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 297.8 Td (watcher could consume another player's pass receipt first; on-chain 1-wei purchases still emit) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 287.0 Td (events but now grant nothing off-chain.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 280.2 568 280.2 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 271.2 Td ([Q4M-SC-04] \(MEDIUM\) Two-sided referral bonus pays unqualified, uncapped referrers - 3x) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 259.4 Td (sybil amplification of the 40M CHRONO pool  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 247.6 Td (Qwen 4Max Verification: issue_chrono_genesis_airdrop_voucher now resolves resolved_ref only) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 236.8 Td (after: \(a\) blocked_addrs rejection \(chrono/vault/relic/zero\), \(b\) self-referral rejection, \(c\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 226.0 Td (A<->B cycle detection by reading airdrop_vouchers/{chain}_chrono_genesis_{candidate} and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 215.2 Td (comparing its referrer to the claimant, \(d\) a qualification gate requiring) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 204.4 Td (hasClaimedGenesis\(candidate\)!=0 via fail-closed eth_call 0xa230f640 OR) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 193.6 Td (_check_onchain_wallet_liveness\(candidate\), and \(e\) an @firestore.transactional reservation on) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 182.8 Td (state/airdrop_referral_caps field {chain}_{referrer} bounded by) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 172.0 Td (MAX_REFERRALS_PER_INVITER_PER_CHAIN=25. The 3x unqualified amplification is therefore capped at) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 161.2 Td (25 qualified, non-cyclic referrals per inviter per chain. Residual notes: on-chain) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 150.4 Td (referralCount remains uncapped \(immutable\), longer A->B->C->A cycles are not detected, and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 139.6 Td (QA exemption tests the claimant's handle rather than the referrer's.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 132.8 568 132.8 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 9 of 16) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 7846 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 736.0 Td ([Q4M-SC-05] \(MEDIUM\) Founding-100 5x Vanguard tier is advisory only; MAX_SINGLE_BASE_CLAIM) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (and a 7-day voucher window allow unbounded over-issuance  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: Tier selection is now an atomic read-plus-reserve:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (_reserve_founding_tier is decorated @firestore.transactional and reads) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (state/founding_100_reservations, computing reserved = max\(on-chain totalGenesisClaimants,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (stored counter\) and only granting founding tier while reserved < 100, incrementing inside the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (same transaction. total_claimants is read through _rpc_eth_call_uint256 which now hard-aborts) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (on revert/empty \(Q4M-SC-11\), eliminating the fail-open 'everyone is founding' path.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (CHRONO_VOUCHER_TTL_SECONDS=1800 replaces the 7-day window and is enforced on-chain by) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (claimGenesisDrop's block.timestamp > deadline check. Residual: MAX_SINGLE_BASE_CLAIM stays) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (25_000e18 on the immutable token \(signer-trust bound\), and reservations are never released for) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (expired unclaimed vouchers, which can only under-issue founding spots, never over-issue.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 608.4 568 608.4 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 599.4 Td ([Q4M-SC-06] \(MEDIUM\) Owner-controlled airdropSigner permits full extraction of the) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 587.6 Td (40,000,000 CHRONO airdrop pool, contradicting the 'zero admin pool drain' NatSpec  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 575.8 Td ([TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 564.0 Td (Qwen 4Max Verification: The false 'zero admin pool drain' clause is removed from the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 553.2 Td (ChronoShard header; the NatSpec now states explicitly that 40,000,000 CHRONO \(40%\) is escrowed) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 542.4 Td (in address\(this\) and released via EIP-712 AirdropClaim vouchers signed by the IAM-isolated) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 531.6 Td (airdropSigner, that owner may rotate it via setAirdropSigner, and that only user wallet) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 520.8 Td (balances are non-custodial. The same statement is mirrored on /audit з2, /contracts and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 510.0 Td (llms.txt. setAirdropSigner remains onlyOwner and untimelocked \(immutable bytecode\) but emits) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 499.2 Td (AirdropSignerUpdated for observability, and off-chain issuance is bounded by the transactional) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 488.4 Td (Founding-100 reservation, 25-referral cap, liveness gate and 30-minute deadline. INV-01 \(no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 477.6 Td (mint, no admin access to holder balances\) re-confirmed by inspection of) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 466.8 Td (claimGenesisDrop/burnForOverdrive/_transfer.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 460.0 568 460.0 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 451.0 Td ([Q4M-SC-07] \(MEDIUM\) Replay protection is process-local and evictable; HMAC secret silently) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 439.2 Td (randomizes per instance  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 427.4 Td (Qwen 4Max Verification: Insertion-order eviction is gone: consumedTicketExpiries is a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 416.6 Td (Map<nonce, expiresAtMs> and purgeExpiredTickets\(\) deletes only entries with expMs <= nowMs;) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 405.8 Td (capacity pressure now throws ANTI_CHEAT_TICKET_CAPACITY_EXCEEDED at) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 395.0 Td (MAX_ACTIVE_LIVE_TICKETS=25_000 instead of evicting live entries, and expiry is issuedMs +) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 384.2 Td (MAX_TICKET_AGE_MS + 30_000 \(strictly greater than the 120s acceptance window\), so the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 373.4 Td (flood-and-replay attack is closed. The secret is shared: store.getOrInitSharedTicketSecret\(\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 362.6 Td (persists internal_engine_secrets/raid_ticket_hmac in Firestore \(env RAID_TICKET_HMAC_SECRET) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 351.8 Td (takes precedence\) and server.mjs calls setSharedRaidTicketSecret\(\) on both /raid/start and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 341.0 Td (/raid/submit; store.consumeRaidTicketNonce\(\) adds a cross-replica consumed_raid_tickets/{nonce}) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 330.2 Td (check. Residual hardening notes: the Firestore consumption is get-then-set rather than an) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 319.4 Td (atomic create/transaction, secret first-init is likewise racy, and the module-level) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 308.6 Td (sha256\('chronoraid-ticket-v043:<project>'\) fallback is publicly derivable and must never be the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 297.8 Td (production secret \(it is overridden on every authenticated raid path\).) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 291.0 568 291.0 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 282.0 Td ([Q4M-SC-08] \(MEDIUM\) Damage multipliers are caller-supplied and never bound to on-chain) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 270.2 Td (overdriveLevel or relicPower, bypassing the CHRONO burn sink  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 258.4 Td (Qwen 4Max Verification: verifyAndClampCombatSubmission now accepts only authoritativeSquadAura) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 247.6 Td (/ authoritativePactOverdrive / authoritativeRelicBonusMult, and server.mjs derives them) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 236.8 Td (server-side: serverPactOverdrive from sess.pact_inviter/pact_partners_count, serverSquadAura) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 226.0 Td (from session state/claimed_quests, and relicState.bonusMult from fetchPlayerRelicPower\(\), which) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 215.2 Td (eth_calls RelicItems.relicPower\(address,uint256\) \(0x15e25892\) and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 204.4 Td (ChronoShard.overdriveLevel\(address\) \(0xddeb5e5d\), clamps power<=5 and overdrive<=5 and computes) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 193.6 Td (1 + 0.08*power + 0.05*overdrive \(max 1.65\). No body field can raise baseRollCeil or) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 182.8 Td (safeRelicMult any more, restoring the burn/forge economic sink. Notes: RPC failure fails) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 172.0 Td (downward to bonusMult 1.0 \(safe direction\), and the 1.56 pact ceiling remains an off-chain) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 161.2 Td (co-op predicate rather than an on-chain burn proof.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 154.4 568 154.4 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 10 of 16) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 7601 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 736.0 Td ([Q4M-SC-09] \(MEDIUM\) Non-finite numeric inputs propagate NaN into verifiedDamage and) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (silently defeat timestamp and cadence validation  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: Number.isFinite is asserted on rawClaimed, rawRelicMult and nowMs) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (\(ANTI_CHEAT_NON_FINITE_INPUT\), on the ticket's issuedMs \(ANTI_CHEAT_INVALID_TICKET_TIMESTAMP\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (on every ev.tMs before the bounds comparison \(ANTI_CHEAT_OUT_OF_BOUNDS_TIMESTAMP\), and on) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (avgInterval before the MIN_AVG_TAP_INTERVAL_MS test. The final result is validated with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (Number.isInteger\(bounded\) \(ANTI_CHEAT_NON_INTEGER_RESULT\), so NaN can no longer reach) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (leaderboard.damage; store.recordDamage writes an integer and bounty_settler._safe_int_dmg\(\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (coerces defensively with int\(\)/max\(0,...\). The legacy NaN path no longer exists.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 640.8 568 640.8 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 631.8 Td ([Q4M-SC-10] \(MEDIUM\) Cadence anti-macro check is an average over client-authored timestamps) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 620.0 Td (with no monotonicity, per-strike spacing, or ticket-time binding  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 608.2 Td (Qwen 4Max Verification: The strike loop now enforces: skill allowlist via) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 597.4 Td (Object.prototype.hasOwnProperty.call\(SKILL_BASE_DAMAGE, ev.skill\) \(ANTI_CHEAT_INVALID_SKILL, no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 586.6 Td (silent 'lightning' default\), monotonicity \(tMs < prevT -> ANTI_CHEAT_NON_MONOTONIC_TIMESTAMPS\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 575.8 Td (per-consecutive spacing MIN_CONSECUTIVE_TAP_MS=40 \(ANTI_CHEAT_SPEEDHACK_MACRO_DETECTED\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 565.0 Td (wall-clock binding tMs <= elapsedSinceIssueMs + MAX_CLOCK_SKEW_MS) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (\(ANTI_CHEAT_FUTURE_STRIKE_TIMESTAMP\) plus the ticket-age window ANTI_CHEAT_RAID_WINDOW_EXPIRED,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (and the >=55ms mean check retained. Zero-wall-clock fabrication of 260 strikes is no longer) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (possible because the log must fit inside real elapsed time since the server-issued ticket.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (Residual \(defense-in-depth, not implemented\): the log is still client-serialized rather than a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (server-observed arrival stream, 40ms consecutive spacing is laxer than the 55ms mean, and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (blade combo ratchet has no decay.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 493.4 568 493.4 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 484.4 Td ([Q4M-SC-11] \(MEDIUM\) RPC layer silently converts every JSON-RPC error to zero, causing fail-) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 472.6 Td (open tier selection and permanently unclaimable nonce-0 vouchers  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 460.8 Td (Qwen 4Max Verification: _rpc_json_call_strict raises JSONRPC_ERROR on body['error'],) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 450.0 Td (JSONRPC_MISSING_RESULT on absent/null result, JSONRPC_MALFORMED_HEX on non-0x payloads and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 439.2 Td (ALL_RPCS_FAILED_<method> after exhausting the independent provider list \(Kaia:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 428.4 Td (public-en.node.kaia.io + kaia.blockpi.network; Sonic: rpc.soniclabs.com +) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (sonic-rpc.publicnode.com\). _rpc_eth_call_uint256 additionally raises ETH_CALL_EMPTY_OR_REVERTED) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (when res=='0x' or len\(res\)<66, so a wrong selector, EOA address or reverted view can never be) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (mistaken for a genuine zero -- nonce, hasClaimedGenesis and totalGenesisClaimants decisions now) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (hard-abort instead of failing open. Residual notes: this is sequential failover, not a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (>=2-provider quorum, reads are still pinned to 'latest' rather than a finalized block,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (selectors remain literals \(now detectable via the empty-return guard\) with no ABI-derived) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (startup self-test, and the engine-side contracts.mjs ethRpcUint256 still coerces failures to 0n) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (-- acceptable only because it feeds display data and downward-clamped multipliers, never) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 331.2 Td (signature authorization.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 324.4 568 324.4 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 315.4 Td ([Q4M-SC-12] \(MEDIUM\) Top-3 winner selection uses an unordered Firestore limit\(50\) and is not) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 303.6 Td (scoped to the settlement day  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 291.8 Td (Qwen 4Max Verification: Partially remediated only. Fixed: the primary query is now) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 281.0 Td (db.collection\('leaderboard'\).order_by\('damage',) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 270.2 Td (direction=firestore.Query.DESCENDING\).limit\(60\); raid_day is derived from) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 259.4 Td (state/global.day_index and an operator override raises ValueError\('SETTLE_DAY_MISMATCH'\);) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (voucher IDs are \(chain, day, wallet\); liveness gating was added. Still open: neither the query) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (nor the 'eligible' comprehension filters on raid_day/settle_day, and store.recordDamage\(\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 227.0 Td (writes cumulative damage with no raid_day field at all, so the same three cumulative leaders) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 216.2 Td (can be paid 5%/3%/2% every day regardless of that day's performance -- exactly the repeat-payout) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 205.4 Td (path described in the original finding. The except-branch also silently reverts to an unordered) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 194.6 Td (.limit\(200\) sample. Required: write per-day damage documents \(or a raid_day field\) and query) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 183.8 Td (.where\('raid_day','==',raid_day\).order_by\('damage',DESC\), and remove the unordered fallback.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 177.0 568 177.0 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 11 of 16) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 8217 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 736.0 Td ([Q4M-SC-13] \(MEDIUM\) Non-atomic Firestore read-modify-write on counters and vouchers permits) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (daily-cap bypass, lost updates, and duplicate/racing voucher issuance  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 712.4 Td ([REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 700.6 Td (Qwen 4Max Verification: The First-Blood cap is now reserved inside @firestore.transactional) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 689.8 Td (_reserve_daily_slot\(\), which reads and writes state/first_blood_counters atomically with a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 679.0 Td (per-chain day_key \('day_{raid_day}_{chain}'\), eliminating both the >10 bypass and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 668.2 Td (Sonic/Kaia lost-update. The Top-3 fold-in runs inside @firestore.transactional) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 657.4 Td (_fold_unclaimed_first_blood\(\), marks the First-Blood doc superseded_by_top3 in the same) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 646.6 Td (transaction and clamps to min\(remaining_pool_budget, base+fb\), preventing the >10% over-pay and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 635.8 Td (the InsufficientPool revert. First-Blood doc IDs are lifetime-scoped) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 625.0 Td (\({chain}_firstblood_{wallet}\) and return already_settled for status in {superseded_by_top3,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 614.2 Td (claimed}, closing the later-day re-issue. Concurrent same-wallet issuance now produces an) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 603.4 Td (identical \(wallet, nonce, amount\) document, so it is not double-redeemable. Residual regression) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 592.6 Td (to fix: Top-3 v_ref.set\(\) is still get-then-set and the Top-3 record has no claim/status field,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 581.8 Td (so a same-day re-run after a winner has claimed \(nonce advanced\) re-signs a fresh full reward --) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 571.0 Td (add a claimed-status/RewardSettled check plus create-if-not-exists.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 564.2 568 564.2 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 555.2 Td ([Q4M-SC-14] \(MEDIUM\) Plaintext secp256k1 signing key in a GCS JSON blob; 'air-gapped' and) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 543.4 Td ('deleted from memory' guarantees are not implemented  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 531.6 Td ([TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 519.8 Td (Qwen 4Max Verification: The docstring no longer claims an air gap: it explicitly states) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 509.0 Td (settlement_signer is 'an IAM-isolated cloud hot signer in private GCS, not a hardware air-gap',) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 498.2 Td (running only under sa-chronoraid-agents while chronoraid-engine stays keyless; /audit з2) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 487.4 Td (publishes the same boundary and the signer address. Memory handling is improved:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 476.6 Td (_load_signer_and_sign downloads into a bytearray, zeroes it in a finally loop and calls) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 465.8 Td (vault_json.clear\(\), and sign_eip712_voucher_digest zeroes its pk bytearray in finally, so) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 455.0 Td (exceptions no longer skip cleanup. Residual \(disclosed rather than eliminated\): json.loads) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 444.2 Td (still materializes an immutable hex str that CPython cannot zero, and no KMS/HSM asymmetric) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 433.4 Td (signing is used; the words 'air-gapped' also persist in ChronoShard.claimGenesisDrop NatSpec) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 422.6 Td (and the /audit з3 heading and should be aligned with the corrected docstring.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 415.8 568 415.8 l S
+BT /F2 8.6 Tf 0.58 0.36 0.02 rg 46 406.8 Td ([Q4M-SC-15] \(MEDIUM\) No SafeERC20 and no balance-delta accounting: fee-on-transfer or non-) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 395.0 Td (standard-return whitelisted tokens cause insolvency or permanent withdrawal DoS  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 383.2 Td ([TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 371.4 Td (Qwen 4Max Verification: Bytecode is unchanged \(IERC20Minimal still declares bool returns,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 360.6 Td (_collectAndSplit still credits the nominal amount, no SafeERC20/balance-delta\), so the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 349.8 Td (mitigation is an explicit token-policy disclosure: ArenaVault NatSpec now states 'whitelisted) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 339.0 Td (stablecoins \(USDT / USDC; standard non-fee-on-transfer tokens only\)', and llms.txt, /contracts) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 328.2 Td (and the ev-radar manifest pin exactly two whitelisted assets \(Kaia native USDT) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 317.4 Td (0xd077a400968890eacc75cdc901f0356c943e4fdb, Sonic native USDC) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 306.6 Td (0x29219dd400f2Bf60E5a23d13Be72B486D4038894\), both standard-return non-FOT tokens. withdraw\(\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 295.8 Td (correctly still ignores allowedTokens, so de-listing cannot freeze credited balances. Notes:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 285.0 Td (the NatSpec cross-reference is mislabelled 'Q4M-SC-28' instead of Q4M-SC-15, setAllowedToken) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 274.2 Td (remains an unprobed, event-less owner toggle, and no whitelist state-diff monitor is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 263.4 Td (implemented \(see Q4M-SC-24\).) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 256.6 568 256.6 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 247.6 Td ([Q4M-SC-16] \(LOW\) RewardClaim typehash contains no deadline - signed vouchers never expire) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 235.8 Td (-->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 224.0 Td (Qwen 4Max Verification: CLAIM_TYPEHASH is still keccak256\('RewardClaim\(uint256 raidDay,address) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 213.2 Td (player,address token,uint256 amount,uint256 nonce\)'\) and claimRaidReward performs no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 202.4 Td (block.timestamp check, which is expected for immutable bytecode -- but neither of the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 191.6 Td (recommended compensating controls was implemented: there is no published settlementSigner) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 180.8 Td (rotation schedule/automation anywhere in v043, and voucher documents are not access-controlled) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 170.0 Td (\(GET /api/v1/bounty/claimable?wallet=0x... returns full v/r/s records with no session) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 159.2 Td (authentication\). Impact remains bounded because a leaked voucher can only credit) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 148.4 Td (claimable[token][player] for the named player, so there is no third-party theft; still,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 137.6 Td (expiry/revocation is unmitigated and undisclosed. Note the airdrop side did receive a real) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 126.8 Td (30-minute deadline \(CHRONO_VOUCHER_TTL_SECONDS + on-chain ClaimExpired\). Recommend) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 116.0 Td (signer-rotation cadence disclosure and session-gating voucher reads.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 109.2 568 109.2 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 12 of 16) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 8445 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 736.0 Td ([Q4M-SC-17] \(LOW\) Strictly sequential per-player nonces make concurrent vouchers mutually) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (exclusive and can permanently orphan a First-Blood payout  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: issue_instant_first_blood_voucher no longer dead-ends on nonce drift:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (when existing_v exists with status not in {superseded_by_top3, claimed} and its nonce !=) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (live_nonce, it sets need_cap_reservation=False and re-signs the same 0.05 entitlement at the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (freshly read live nonce without double-counting the daily cap, so the payout is no longer) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (permanently orphaned. settle_daily_top3 likewise re-signs on nonce drift, and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (_fold_unclaimed_first_blood clamps the aggregate to min\(remaining_pool_budget, base+fb\) with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (remaining_pool_budget seeded from the same-block activePrizePool read, preventing the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (InsufficientPool block. Residual \(tracked under Q4M-SC-13\): the Top-3 re-sign path cannot) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (distinguish 'nonce drifted from another claim' from 'this voucher was already claimed', so a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 615.2 Td (claimed-status guard is still required.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 608.4 568 608.4 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 599.4 Td ([Q4M-SC-18] \(LOW\) DOMAIN_SEPARATOR cached immutably at construction with no block.chainid) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 587.6 Td (re-check enables cross-fork voucher replay  -->  [ACCEPTED_DESIGN_TRADEOFF]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 575.8 Td (Qwen 4Max Verification: Both constructors still compute DOMAIN_SEPARATOR once with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 565.0 Td (block.chainid and store it immutable, and verification uses the cached value -- unchanged and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (unchangeable on the live deployments. Damage remains structurally bounded by) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (hasClaimedGenesis[msg.sender] \(one-shot\) and nonces[msg.sender]++ plus distinct domain) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (names/chainIds/verifyingContract in compute_arena_vault_eip712_digest and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (compute_chrono_shard_eip712_digest, so a fork could yield at most one extra claim per player) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (per fork. No fork-monitoring/signer-rotation automation was added in v043; this is accepted as) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (an immutable-deployment hardening gap, with the OZ recomputing-separator pattern recommended) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 489.4 Td (for any future redeploy.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 482.6 568 482.6 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 473.6 Td ([Q4M-SC-19] \(LOW\) ecrecover results are not hardened against signature malleability or) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 461.8 Td (invalid v values  -->  [TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 450.0 Td (Qwen 4Max Verification: On-chain checks remain 'recovered == address\(0\) || recovered != signer') Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 439.2 Td (\(immutable\), but the signing tier now guarantees canonical signatures:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 428.4 Td (sign_eip712_voucher_digest explicitly enforces s <= SECP256K1_HALF_N \(flipping v_raw when it) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (canonicalizes\), emits v in {27,28}, and performs a per-signature) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (recover_public_key_from_msg_hash self-test raising SIGNER_SELF_TEST_RECOVERY_MISMATCH.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (Idempotency is keyed on \(chain, raid_day, wallet\) / \(chain, wallet\) plus on-chain nonces and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (hasClaimedGenesis -- never on signature bytes -- so malleability cannot produce a double spend.) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (The engine's preview voucherId=digest in contracts.mjs is malleability-invariant \(the digest) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (does not depend on s\) and is not used for settlement idempotency.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 356.8 568 356.8 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 347.8 Td ([Q4M-SC-20] \(LOW\) ChronoShard.approve lacks the standard allowance-race mitigations and) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 336.0 Td (spender zero-check  -->  [ACCEPTED_DESIGN_TRADEOFF]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 324.2 Td (Qwen 4Max Verification: approve/transferFrom are unchanged on the immutable token \(no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 313.4 Td (increaseAllowance/decreaseAllowance, no spender zero-check, no permit\), and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 302.6 Td (infinite-allowance skip \(allowed != type\(uint256\).max\) remains correctly implemented. The) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 291.8 Td (protocol's own highest-value flow requires no allowance at all: claimGenesisDrop debits) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 281.0 Td (balanceOf[address\(this\)] and credits msg.sender with zero approve/permit/transferFrom from the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 270.2 Td (user, which is asserted in the /audit wallet-safety section and llms.txt \('0 token approvals) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 259.4 Td (required to claim'\). The classic approve race therefore only applies to voluntary third-party) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (DEX/entry approvals; accepted as standard ERC-20 semantics on an immutable deployment, with) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (exact-amount/never-max approval guidance still to be published in the front-end \(index.html not) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 227.0 Td (in the supplied re-verification scope\).) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 220.2 568 220.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 211.2 Td ([Q4M-SC-21] \(LOW\) CHRONO transferred to the token contract \(including via a referrer equal) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 199.4 Td (to the token address\) is permanently unrecoverable  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 187.6 Td (Qwen 4Max Verification: The protocol-reachable trap is closed off-chain:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 176.8 Td (issue_chrono_genesis_airdrop_voucher builds blocked_addrs = {chrono_addr, vault_addr,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 166.0 Td (relic_addr, 0x0} and rejects the claimant with CONTRACT_ADDRESS_PROHIBITED, and the referrer) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 155.2 Td (resolver requires cand_lower not in blocked_addrs before any bonus is signed;) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 144.4 Td (issue_instant_first_blood_voucher applies the same vault/relic blocklist and settle_daily_top3) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 133.6 Td (skips w_low == vault_addr. A voucher can therefore no longer route REFERRAL_BONUS into) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 122.8 Td (address\(ChronoShard\). Residual \(immutable\): _transfer still permits to == address\(this\) for) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 112.0 Td (direct user transfers, and no indexer reports balanceOf[address\(this\)] - airdropPoolRemaining) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 101.2 Td (as stranded supply.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 94.4 568 94.4 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 13 of 16) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 8471 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 736.0 Td ([Q4M-SC-22] \(LOW\) RelicItems uses push-payment to an immutable treasury, contradicting the) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (protocol's pull-over-push doctrine, and does not refund overpayment  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: forgeRelic is unchanged: it still executes \(bool ok,\) =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (treasury.call{value: msg.value}\(''\) and reverts on failure, accepts msg.value > forgeFeeWei) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (with no refund and no upper bound, and the constructor still only checks _treasury !=) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (address\(0\) \(address\(this\) permitted\). Critically, the patched NatSpec now asserts '100% of) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (native crafting micro-fees accrue to pull-claimable treasury balance', which is factually false) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (for this bytecode -- RelicItems contains no claimable mapping and no withdraw function, so the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (disclosure is inaccurate rather than remedial. Required: correct the NatSpec to describe the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (actual push-payment liveness dependency \(or deploy a pull-payment successor\), document) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 626.0 Td (exact-fee payment in the UI, and validate the treasury address class at the front-end.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 619.2 568 619.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 610.2 Td ([Q4M-SC-23] \(LOW\) registerMe low-level call succeeds vacuously on Kaia and never validates) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 598.4 Td (returndata  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 586.6 Td (Qwen 4Max Verification: All three contracts still hardcode SONIC_FEEM_REGISTRY =) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 575.8 Td (0xDC2B0D2Dd2b7759D97D50db4eabDC36973110830 and execute) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 565.0 Td (.call\(abi.encodeWithSignature\('selfRegister\(uint256\)', feeMProjectId\)\) with only require\(ok\) --) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (no block.chainid == 146 guard, no .code.length check, no returndata decode and no) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (FeeMRegistered event. Nothing in v043 discloses that the Kaia \(8217\) invocation is a vacuous) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (success, while llms.txt and /audit continue to assert 'Sonic 90% FeeM Registered Project ID) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (#282' as a verified fact; getContractsMetadata only surfaces the registration tx hashes) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (\(sonicFeeMTransactions\) without any independent status verification. No funds are at risk) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 500.2 Td (\(owner-only, no value transfer\), but the rebate economics remain unverified and the Kaia no-op) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 489.4 Td (undisclosed.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 482.6 568 482.6 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 473.6 Td ([Q4M-SC-24] \(LOW\) Highest-privilege ArenaVault mutations emit no events, defeating off-chain) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 461.8 Td (monitoring of the exact rug vector in Q4M-SC-02  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 450.0 Td (Qwen 4Max Verification: setAllowedToken\(address,bool\) and setSettlementSigner\(address\) remain) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 439.2 Td (event-less in the patched ArenaVault source \(only the zero-address check on the signer\), so the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 428.4 Td (immutable bytecode cannot emit SettlementSignerUpdated/AllowedTokenUpdated. The recommended) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (compensating control -- a state-diff watcher polling settlementSigner\(\) and allowedTokens\(t\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (each block and paging on change -- is not present anywhere in the supplied v043 engine, store or) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (agents code. This is the specific detection gap that underpins the Q4M-SC-02 trust disclosure) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (and the Q4M-SC-15 token-policy disclosure, and it should be implemented as an external monitor) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (before those disclosures can be considered fully compensated.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 367.6 568 367.6 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 358.6 Td ([Q4M-SC-25] \(LOW\) referrerOf is an unvalidated permanent first-touch binding; self-rebate) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 346.8 Td (via alt wallets and unreachable claimable credits are possible  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 335.0 Td (Qwen 4Max Verification: _collectAndSplit still binds on the unchanged condition) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 324.2 Td (referrerOf[msg.sender]==address\(0\) && candidateReferrer!=address\(0\) &&) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 313.4 Td (candidateReferrer!=msg.sender, still accepts candidateReferrer == address\(this\) \(crediting an) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 302.6 Td (unreachable claimable bucket that remains counted in totalEscrowedLiabilities\), and the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 291.8 Td (constructor still permits _treasury == address\(this\). No v043 server code validates the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 281.0 Td (on-chain referrer calldata parameter \(the /waitlist/register and /session/onboard validators) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 270.2 Td (only cover the off-chain pact_inviter\), no blocklist for the vault/token address as an on-chain) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 259.4 Td (referrer is present in the supplied sources, and no monitor of claimable[token][vaultAddress]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (was added. Front-run diversion of a victim's 15% and self-rebate remain possible; front-end) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (validation plus a stranded-credit monitor are still required.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 231.0 568 231.0 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 222.0 Td ([Q4M-SC-26] \(LOW\) Raid ticket is consumed before combat validation, and MIN_RAID_DAMAGE) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 210.2 Td (grants a free score floor to every submission  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 198.4 Td (Qwen 4Max Verification: consumedTicketExpiries.set\(tNonce, expiryMs\) now executes only after) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 187.6 Td (every ticket, strike-count, skill, timestamp, monotonicity, cadence and damage check has passed) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 176.8 Td (\(step 3 in the patched module\), and server.mjs calls store.consumeRaidTicketNonce\(\) only after) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 166.0 Td (verifyAndClampCombatSubmission returns -- a malformed log no longer burns the ticket. The) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 155.2 Td (free-floor path is closed by 'if \(maxTheoreticalDamage < MIN_RAID_DAMAGE || rawClaimed <= 0\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 144.4 Td (throw ANTI_CHEAT_INSUFFICIENT_VERIFIED_DAMAGE', so claimedDamage=0 or an unsubstantiated log is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 133.6 Td (rejected outright. Residual notes: the nonce is still consumed before the Firestore settlement) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 122.8 Td (write commits \(a downstream store failure burns the ticket\), and Math.max\(MIN_RAID_DAMAGE, ...\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 112.0 Td (still floors a trivial-but-physics-substantiated claim to 100.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 105.2 568 105.2 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 14 of 16) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 8753 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 736.0 Td ([Q4M-SC-27] \(LOW\) Native withdrawals have no alternate path for contract wallets lacking) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (receive\(\)/fallback\(\)  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 712.4 Td (Qwen 4Max Verification: withdraw\(token==address\(0\)\) is unchanged: claimable is zeroed,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 701.6 Td (totalEscrowedLiabilities decremented, then msg.sender.call{value: amount}\(''\) with revert) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 690.8 Td (TransferFailed on failure and no withdrawTo\(address\), no WETH exit and no receive\(\) on the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 680.0 Td (vault. The pull pattern still correctly preserves the balance on revert \(no third-party DoS\),) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 669.2 Td (but the liveness escape hatch for non-receiving contract wallets is absent and no UI warning) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 658.4 Td (about claiming from EOAs/payable wallets appears in the supplied server-rendered pages,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 647.6 Td (llms.txt or /audit content. Recommend an explicit contract-wallet disclosure now and a) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 636.8 Td (withdrawTo recipient parameter in any successor deployment.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 630.0 568 630.0 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 621.0 Td ([Q4M-SC-28] \(INFORMATIONAL\) 60% of supply is allocated to a single immutable treasury) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 609.2 Td (address with no vesting or timelock  -->  [TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 597.4 Td (Qwen 4Max Verification: The ChronoShard NatSpec now explicitly discloses that 60,000,000 CHRONO) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 586.6 Td (\(60%\) is held by the immutable treasury for DEX liquidity, Season Raid Mining and ChronosLabs) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 575.8 Td (Protocol Reserve, alongside the 40% signer-custodial escrow statement, and the concrete) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 565.0 Td (treasury address is publicly exposed via getContractsMetadata\(\).mainnetTreasuryAddress \(served) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 554.2 Td (by GET /api/v1/contracts/meta from state/contracts\). No vesting cliff or timelock exists and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 543.4 Td (none is claimed; the concentration is disclosed rather than eliminated. INV-01 re-confirmed:) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 532.6 Td (the constructor mints only INITIAL_SUPPLY and no admin path can move any other holder's) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 521.8 Td (balance. Recommendation retained: publish the treasury signer set / multisig posture next to) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 511.0 Td (the address.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 504.2 568 504.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 495.2 Td ([Q4M-SC-29] \(INFORMATIONAL\) A single settlement_signer key authorizes both prize pools and) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 483.4 Td (both airdrop pools across two chains  -->  [TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 471.6 Td (Qwen 4Max Verification: All three issuance functions still load) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 460.8 Td (vault_json['settlement_signer']['private_key_hex'], so the blast radius is unchanged, but it is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 450.0 Td (now explicitly disclosed in the module docstring \(single IAM-isolated cloud hot signer, not an) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 439.2 Td (air gap\) and on /audit з2, and provenance is publicly verifiable: every voucher record carries) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 428.4 Td ('signer', issued_summary.settlement_signer is published to state/latest_bounty_payouts, and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 417.6 Td (mainnet_settlement_signer_address is exposed via /api/v1/contracts/meta. Domain separation is) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 406.8 Td (re-verified in compute_arena_vault_eip712_digest \('ChronoRaidArena'\) and) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 396.0 Td (compute_chrono_shard_eip712_digest \('ChronoRaidShard'\) with distinct chainId/verifyingContract,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 385.2 Td (so cross-protocol/cross-chain replay remains impossible. Residual hardening: contracts.mjs) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 374.4 Td (buildRewardClaimVoucher still contains an env-gated signing path \(RAID_SETTLEMENT_SIGNER_KEY /) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 363.6 Td (signerPrivateKey\) inside the public engine bundle and is invoked on every /raid/submit -- it) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 352.8 Td (must remain unset by IAM and should be removed from the keyless tier; per-protocol/per-chain) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 342.0 Td (KMS keys are still recommended.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 335.2 568 335.2 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 326.2 Td ([Q4M-SC-30] \(INFORMATIONAL\) Leaderboard ranking uses float coercion and handle-string QA) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 314.4 Td (exclusion, both of which are fragile and spoofable  -->  [OPEN]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 302.6 Td (Qwen 4Max Verification: The numeric half is fixed: _safe_int_dmg\(\) uses int\(\) with max\(0, ...\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 291.8 Td (and exception fallback, the Firestore query orders by damage DESC, and the engine persists) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 281.0 Td (integer damage, so float precision loss and NaN/None comparator poisoning are gone. The) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 270.2 Td (spoofable-exclusion half is not fixed: settle_daily_top3 still filters str\(row.get\('handle'\)\)) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 259.4 Td (not in QA_PROBE_HANDLES \(and server.mjs summarizeBountyPodium does the same\), so a genuine) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 248.6 Td (player choosing 'AuditProbe' is still silently disqualified while a probe under any other) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 237.8 Td (handle is still paid. The added not row.get\('is_probe'\) predicate is inert because) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 227.0 Td (store.saveSession\(\) never writes an is_probe field \(its clean object persists is_bot only\), so) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 216.2 Td (no server-set, user-uninfluenceable probe marker actually exists end-to-end.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 209.4 568 209.4 l S
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 200.4 Td ([Q4M-SC-31] \(INFORMATIONAL\) Signing relies on deprecated/private eth_account APIs with an) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 188.6 Td (unversioned fallback and no low-s assertion  -->  [REMEDIATED_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 176.8 Td (Qwen 4Max Verification: sign_eip712_voucher_digest no longer touches) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 166.0 Td (eth_account.unsafe_sign_hash or Account._sign_hash: it uses eth_keys.keys.PrivateKey directly,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 155.2 Td (validates the 32-byte digest length, explicitly canonicalizes s against SECP256K1_HALF_N) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 144.4 Td (\(flipping v_raw accordingly\), constructs keys.Signature\(vrs=\(v_raw, r, s\)\) and asserts) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 133.6 Td (recover_public_key_from_msg_hash\(...\).to_checksum_address\(\) equals the expected signer, raising) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 122.8 Td (SIGNER_SELF_TEST_RECOVERY_MISMATCH otherwise -- a per-signature self-test stronger than the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 112.0 Td (recommended startup-only test. v is normalized to 27/28 and the private-key bytearray is zeroed) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 101.2 Td (in finally. Residual note: exact-version pinning of eth_keys/eth_account in a lockfile is not) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 90.4 Td (part of the supplied source set and should be confirmed in the deployment manifest.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 83.6 568 83.6 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 15 of 16) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 37 0 R >>
+endobj
+37 0 obj
+<< /Length 2503 >>
+stream
+0.04 0.06 0.13 rg 0 756 612 36 re f
+0.12 0.89 0.58 rg 0 754 612 2 re f
+BT /F2 9 Tf 0.88 0.94 1.0 rg 44 770 Td (CHRONORAID ARENA  |  FORMAL DUAL-AI & FOUNDRY 10,000-RUN FUZZ SECURITY AUDIT REPORT (v043)) Tj ET
+0.08 0.10 0.16 rg
+BT /F2 8.6 Tf 0.14 0.35 0.55 rg 46 736.0 Td ([Q4M-SC-32] \(INFORMATIONAL\) All gameplay entitlements and fairness guarantees live off-) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 724.2 Td (chain; the contracts are payment and burn rails only  -->) Tj ET
+BT /F2 8.6 Tf 0.07 0.18 0.32 rg 46 712.4 Td ([TRUST_DISCLOSURE_AND_GUARDRAIL_VERIFIED]) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 700.6 Td (Qwen 4Max Verification: The architecture is unchanged) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 689.8 Td (\(seasonPassExpiry/raidDay/overdriveLevel/relicPower are still never consumed by contract) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 679.0 Td (authorization logic\), but the trust boundary is now stated publicly: ArenaVault and ChronoShard) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 668.2 Td (NatSpec 'Trust Boundary Disclosure' paragraphs, the /audit з2 custodial/signer boundary) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 657.4 Td (section, /contracts and llms.txt all describe the contracts as custody/burn rails whose pool) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 646.6 Td (releases are authorized by the IAM-isolated signer, with gameplay fairness enforced by the) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 635.8 Td (engine. The dominant off-chain risk is materially reduced by the fail-closed attestation) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 625.0 Td (pipeline, server-derived multipliers, transactional caps and fail-closed RPC reads verified) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 614.2 Td (above. Highest-value predicates \(epoch payout budget, founding spot check, minimum entry price,) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 603.4 Td (referrer qualification\) remain server-asserted and are recommended for consensus enforcement in) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 592.6 Td (any successor deployment; the residual leaderboard day-scoping gap is tracked as OPEN under) Tj ET
+BT /F1 8.2 Tf 0.16 0.19 0.25 rg 56 581.8 Td (Q4M-SC-12.) Tj ET
+0.86 0.89 0.94 RG 0.5 w 46 575.0 568 575.0 l S
+0.82 0.86 0.92 RG 0.6 w 44 40 568 40 l S
+BT /F1 8 Tf 0.35 0.40 0.48 rg 44 27 Td (ChronosLabs Security Engineering  |  https://chronoraid.com/audit  |  Zero-Approval Non-Custodial Wallet Architecture) Tj ET
+BT /F2 8 Tf 0.20 0.26 0.35 rg 522 27 Td (Page 16 of 16) Tj ET
+endstream
+endobj
+xref
+0 38
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000226 00000 n 
+0000000323 00000 n 
+0000000425 00000 n 
+0000000520 00000 n 
+0000000666 00000 n 
+0000008193 00000 n 
+0000008339 00000 n 
+0000016019 00000 n 
+0000016167 00000 n 
+0000023498 00000 n 
+0000023646 00000 n 
+0000032355 00000 n 
+0000032503 00000 n 
+0000039978 00000 n 
+0000040126 00000 n 
+0000049226 00000 n 
+0000049374 00000 n 
+0000056809 00000 n 
+0000056957 00000 n 
+0000065371 00000 n 
+0000065519 00000 n 
+0000073639 00000 n 
+0000073787 00000 n 
+0000081685 00000 n 
+0000081833 00000 n 
+0000089486 00000 n 
+0000089634 00000 n 
+0000097903 00000 n 
+0000098051 00000 n 
+0000106548 00000 n 
+0000106696 00000 n 
+0000115219 00000 n 
+0000115367 00000 n 
+0000124172 00000 n 
+0000124320 00000 n 
+trailer
+<< /Size 38 /Root 1 0 R >>
+startxref
+126875
+%%EOF
