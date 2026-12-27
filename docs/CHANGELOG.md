@@ -1,0 +1,37 @@
+# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.50`)
+
+All production smart contracts, game engine releases, security audit remediations, and dual-chain Mainnet operations by **ChronosLabs** (`chronoslabs.ops@proton.me`).
+
+---
+
+## `v0.50.0` — Public Open-Source GitHub Launch & Continuous 10k Fuzz CI (2026-12-27)
+- Open-sourced the complete **ChronoRaid Arena** smart contract suite (`ArenaVault.sol`, `RelicItems.sol`, `ChronoShard.sol`, `ChronoBatchDisperser.sol`), 10,000-run Foundry fuzz tests, zero-dependency Node.js 22 combat/anti-cheat engine, Web/Telegram Mini-App frontend, and formal 16-page Dual-AI Security Audit at https://github.com/chronoslabdev/chronoraidarena.
+- Enabled automated GitHub Actions CI (`.github/workflows/ci.yml`) running Node 22 security unit tests and 10,000-run Foundry invariant fuzzing on every commit.
+- Cross-linked the public GitHub repository across https://chronoraid.com/, `/airdrop`, `/audit`, `/token`, `/contracts`, `chrono.tokenlist.json`, `feem-metadata.json` (Sonic FeeM `#282`), `llms.txt`, and `@ChronoRaidArenaBot`.
+
+## `v0.48.0` – `v0.49.0` — `/token` Hub, Uniswap TokenList, In-Game Armory & 7-Day Daily Raid Streak (2026-12-27)
+- Shipped https://chronoraid.com/token and Uniswap-standard https://chronoraid.com/chrono.tokenlist.json covering Sonic Mainnet (`146`) and Kaia Mainnet (`8217`) `$CHRONO` deployments, live SpookySwap V2 & DragonSwap V2 pools, and `2,000+` verified Mainnet holders.
+- Added live in-game **Armory & Streak Strip** (`#armoryStreakBox`): automatic server-verified **`+10%` Vanguard Beacon Overdrive** for wallets holding `>=500 $CHRONO`, 1-tap `burnForOverdrive` (`500 $CHRONO` burn -> `+5%` permanent DMG up to `+25%`), 1-tap `forgeRelic` (`+8%` elemental DMG per level), and a **7-Day Daily Raid Streak (`1.0x` → `2.0x` DMG multiplier)**.
+- Upgraded `@ChronoRaidArenaBot` to 4 viral Telegram `inline_query` group cards plus `/token` and `/dex` commands.
+
+## `v0.45.0` – `v0.47.0` — `2,000`-Wallet Mainnet `$CHRONO` Beacon Dispersal & `0-Connect` Gasless Push Claim (2026-12-27)
+- Deployed & Sourcify-verified `ChronoBatchDisperser.sol` (`10,000`-run Foundry-fuzzed, zero token retention, Sonic 90% FeeM `#282` registered):
+  - **Sonic Mainnet (`146`):** `0x78642769ab8ad2cae177503d8c572d720516ef06` — dispersed `500 $CHRONO` each to **`1,000` active Sonic EOAs (`500,000 $CHRONO`)**.
+  - **Kaia Mainnet (`8217`):** `0x20053eb9d614f758ca27202c7879838fa5b8d5a0` — dispersed `500 $CHRONO` each to **`1,000` active Kaia EOAs (`500,000 $CHRONO`)**.
+- Launched above-the-fold `/airdrop` conversion layout with in-card **1-Tap Boss Strike** and **`0-Wallet-Connect` `2,500 $CHRONO` Gasless Push Claim** (`0` wallet popup, `0` signatures, `0` approvals).
+
+## `v0.43.0` – `v0.44.0` — Formal Dual-AI Full-Stack Security Audit (`Qwen 4Max` + `Gemini`) & 16-Page Audit PDF (2026-12-26)
+- Completed independent full-stack security audit and post-fix re-verification across **Alibaba `qwen4-max`** (`229,564` deep-reasoning chars across 4 DashScope completions: `chatcmpl-e6f24ae1-bdc9-9624-9632-629b9ebb80ec`, `chatcmpl-d8afa59d-7144-9127-8433-d3a6560c410e`, `chatcmpl-3292fd10-28e9-9dd5-9f89-5fdbdc66949d`, `chatcmpl-6007eb1e-98f2-910a-bf1a-525d2435f570`) and **Google Gemini Security Auditor**: **`PASS_WITH_NOTES` (`0` Critical / `0` High remaining, `55 / 55` findings documented)**.
+- Hardened frontend & engine with 256-bit `HttpOnly` + `X-Session-Token` session auth, immutable `accountId`-bound `payout_wallet` lock, `0` `innerHTML` sinks, `0` inline `onclick` attributes, per-request 128-bit Nonce CSP + HSTS, frozen `PINNED_CHAIN_CONFIG` / `PINNED_SELECTORS`, and on-chain `purchaseSeasonPass` receipt verification.
+- Published 16-page formal audit report at https://chronoraid.com/security-audit.pdf and https://chronoraid.com/audit (`0` CAPTCHA).
+
+## `v0.41.0` – `v0.42.0` — Dual-Chain `ChronoShard.sol` (`$CHRONO`) Genesis Deployment & V2 DEX Liquidity Pools (2026-12-26)
+- Deployed & Sourcify-verified `ChronoShard.sol` (`100,000,000 CHRONO` immutable cap, `40%` on-chain Genesis Airdrop escrow, `0` approvals required to claim):
+  - **Sonic Mainnet (`146` • FeeM `#282`):** `0xE497b03A3Bf2d8c461ceEFCe38da68d234318411`
+  - **Kaia Mainnet (`8217`):** `0x36429204832417a3558711Dc6054E10C16E3167a`
+- Seeded canonical V2 liquidity pools on **SpookySwap V2 (Sonic)** (`0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65`) and **DragonSwap V2 (Kaia)** (`0xb6411f6082c26893c4f48ab18e355d010ea4f6dd`).
+
+## `v0.27.0` – `v0.39.0` — Dual-Chain Mainnet Vault Launch, Sonic 90% FeeM `#282` & Multilingual Mini-App (2026-12-22 → 2026-12-25)
+- Deployed & seeded deterministic Mainnet `ArenaVault.sol` (`0xf4bff9de75feae581ff663883915ef3fcb079f5b`, `25 KAIA` + `25 S` Day-1 escrow, `81/15/4` atomic split, `0 wei` solvency delta) and `RelicItems.sol` (`0x7e4acbb3a8b3e794054357f01c7a5e516106d040`), both Sourcify `exact_match` verified.
+- Registered Sonic Mainnet contracts under **Sonic 90% Fee Monetization Project `#282`**.
+- Launched native **Telegram Mini App** (`@ChronoRaidArenaBot`), localized SSR routes (`EN`, `KO`, `JA`, `VI`), dynamic `1200x630` PNG scoreboard & `0x` airdrop badge cards, and automated `00:00 UTC` Top-3 + `0.05` First-Blood EIP-712 bounty settlements.

@@ -1,0 +1,17 @@
+{
+  "season_id": 1,
+  "day_index": 1,
+  "boss_id": "chronovore-mk1",
+  "names": {
+    "en": "Chronovore Warden Mk-I",
+    "ko": "크로노보어 감시자 Mk-I",
+    "ja": "クロノヴォア・ウォーデン Mk-I",
+    "vi": "Hộ Vệ Chronovore Mk-I"
+  },
+  "elemental_weakness": "void-lightning",
+  "max_hp": 250000,
+  "raid_duration_seconds": 90,
+  "entry_tiers_usd": [0.5, 2.0],
+  "happy_hour_windows_utc": ["11:00-13:00", "01:00-03:00"],
+  "generated_by": "ai-game-master"
+}
