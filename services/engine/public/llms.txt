@@ -5,6 +5,8 @@
 ## Core Facts & Verified On-Chain Mainnet Contracts
 - **Playable Web Mini-App (0 Mid-Combat Wallet Popups):** https://chronoraid.com/
 - **Official Open-Source GitHub Repository:** https://github.com/chronoslabdev/chronoraidarena
+- **Official DefiLlama TVL Registry Listing (Merged):** https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983
+- **Awesome-Telegram Games Listing (Merged):** https://github.com/kalanakt/awesome-telegram/pull/303
 - **Native Telegram Mini App:** https://t.me/ChronoRaidArenaBot
 - **Official Community Channels:** https://x.com/chronoraidarena | https://t.me/ChronoRaidArena
 - **ArenaVault.sol (Kaia Mainnet 8217 & Sonic Mainnet 146):** `0xf4bff9de75feae581ff663883915ef3fcb079f5b`

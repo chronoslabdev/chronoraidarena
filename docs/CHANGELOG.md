@@ -1,8 +1,12 @@
-# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.53`)
+# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.54`)
 
 All production smart contracts, game engine releases, security audit remediations, and dual-chain Mainnet operations by **ChronosLabs** (`chronoslabs.ops@proton.me`).
 
 ---
+
+## `v0.54.0` — 1-Tap Play-First Instant Raid Conversion Overhaul & Official DefiLlama Protocol Merge (2026-12-28)
+- **Official DefiLlama & Ecosystem Directory Merges:** `DefiLlama/DefiLlama-Adapters#22983` (tracking dual-chain `ArenaVault.sol` reserves on Sonic `146` and Kaia `8217`) and `kalanakt/awesome-telegram#303` merged upstream; surfaced verifiable DefiLlama proof badges across https://chronoraid.com/, `/airdrop`, `/token`, `/audit`, `/contracts`, `/chrono.tokenlist.json`, and `/api/v1/bounty/ev-radar`.
+- **Sub-Second 1-Tap Play-First Conversion Overhaul (`index.html`):** Eliminated the secondary-RPC startup block in `initSession()` by pre-warming `fetchRaidTicket()` immediately upon `/api/v1/session/onboard` completion while hydrating secondary metrics asynchronously, queued early pre-session taps onto `sessionReadyPromise` (`0` dropped clicks), rendered `#introStrikePrompt` open at `t = 0ms`, and upgraded new-visitor first taps + a new above-the-fold **`#airdropPlayFirstBox` Play-First Boss Strike CTA** on `/airdrop` to fire and settle a complete 3-hit physics combo (`lightning` → `blade` → `nova`) in `<0.7s` before asking for a `0x` wallet address.
 
 ## `v0.53.0` — CORS Vector/PNG `$CHRONO` Token Assets, DefiLlama TVL Registry & 6h DEX Pulse (2026-12-28)
 - Published standardized pure-vector and raster token assets (`logo.svg`, `logo-128.png`, `logo-32.png`) with wildcard CORS (`Access-Control-Allow-Origin: *`) on https://chronoraid.com/ and under `brand-kit/` for wallet, explorer, and token-list CDNs.

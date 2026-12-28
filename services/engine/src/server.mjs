@@ -653,10 +653,11 @@ export function createEngineServer({ store = createGameStore() } = {}) {
 <body>
   <div class="wrap">
     <div class="card">
-      <span class="badge">🛡️ DUAL-AI FULL-STACK SECURITY AUDIT • QWEN 4MAX + GEMINI + 10,000-RUN FOUNDRY FUZZ</span>
-      <h1>ChronoRaid Arena — Formal Smart Contract, Backend, Relay &amp; Wallet-UX Security Audit (v052)</h1>
-      <p>Zero CAPTCHA • 100% Public &amp; Independently Verifiable. ChronoRaid Arena's Solidity 0.8.24 Mainnet smart contracts, Node.js combat anti-cheat engine, isolated GCP EIP-712 voucher signer, and Web/Telegram Wallet UX were audited across two independent AI model families (<strong>Alibaba Qwen 4Max Deep-Reasoning Auditor</strong> + <strong>Google Gemini Security Auditor</strong>) alongside <strong>10,000-run Foundry invariant fuzzing</strong>, followed by a formal <strong>Qwen 4Max Post-Fix Re-Verification Pass</strong> confirming all remediations.</p>
-      <a class="cta" href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Download Formal Audit PDF (security-audit.pdf) ↗</a>
+      <span class="badge">🛡️ DEFILLAMA LISTED • DUAL-AI SECURITY AUDIT • QWEN 4MAX + GEMINI + 10,000-RUN FOUNDRY FUZZ</span>
+      <h1>ChronoRaid Arena — Formal Smart Contract, Backend, Relay &amp; Wallet-UX Security Audit (v054)</h1>
+      <p>Zero CAPTCHA • 100% Public &amp; Independently Verifiable. ChronoRaid Arena's Solidity 0.8.24 Mainnet smart contracts, Node.js combat anti-cheat engine, isolated GCP EIP-712 voucher signer, and Web/Telegram Wallet UX were audited across two independent AI model families (<strong>Alibaba Qwen 4Max Deep-Reasoning Auditor</strong> + <strong>Google Gemini Security Auditor</strong>) alongside <strong>10,000-run Foundry invariant fuzzing</strong>, followed by a formal <strong>Qwen 4Max Post-Fix Re-Verification Pass</strong> confirming all 107/107 findings.</p>
+      <a class="cta" href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Download 26-Page Audit PDF (security-audit.pdf) ↗</a>
+      <a class="cta-sec" href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983" target="_blank" rel="noopener noreferrer">🦙 DefiLlama Merged (#22983) ↗</a>
       <a class="cta-sec" href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a>
       <a class="cta-sec" href="/airdrop">🪂 Open $CHRONO Airdrop Checker</a>
       <a class="cta-sec" href="/contracts">⛓️ Sourcify Verified Contracts</a>
@@ -733,6 +734,7 @@ export function createEngineServer({ store = createGameStore() } = {}) {
             spookyswapV2Pair: sonicPair,
             dexScreener: `https://dexscreener.com/sonic/${sonicPair}`,
             geckoTerminal: `https://www.geckoterminal.com/sonic/pools/${sonicPair}`,
+            defiLlamaAdapterPr: 'https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983',
             batchDisperser: PINNED_MAINNET_DISPERSER_SONIC,
             sonicFeeMProjectId: 282,
           },
@@ -752,6 +754,7 @@ export function createEngineServer({ store = createGameStore() } = {}) {
             sourcifyVerification: `https://repo.sourcify.dev/8217/${kaiaChrono}`,
             dragonswapV2Pair: kaiaPair,
             geckoTerminal: `https://www.geckoterminal.com/kaia/pools/${kaiaPair}`,
+            defiLlamaAdapterPr: 'https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983',
             batchDisperser: PINNED_MAINNET_DISPERSER_KAIA,
           },
         },
@@ -817,7 +820,7 @@ export function createEngineServer({ store = createGameStore() } = {}) {
 <body>
   <div class="wrap">
     <div class="card">
-      <span class="badge">DUAL-AI AUDITED (QWEN 4MAX + GEMINI) • SOURCIFY EXACT_MATCH • 2,000+ MAINNET HOLDERS</span>
+      <span class="badge">🦙 DEFILLAMA OFFICIAL ADAPTER MERGED • DUAL-AI AUDITED (QWEN 4MAX + GEMINI) • 2,000+ MAINNET HOLDERS</span>
       <h1>ChronoRaid Shard (<code>CHRONO</code>) — Official Dual-Chain Utility &amp; Genesis Token</h1>
       <p><strong>Received <code>500 CHRONO</code> in your Sonic or Kaia wallet?</strong> Your wallet was selected as an active Mainnet <strong>Vanguard Beacon Holder</strong> (clean standard ERC-20 transfer, zero approvals required). Holding <code>&ge;500 CHRONO</code> automatically unlocks <strong><code>+10%</code> Combat Overdrive DMG</strong> in ChronoRaid Arena, and completing 1 free 90-second Boss Raid unlocks up to <strong><code>12,500 CHRONO</code> (5x Founding 100 Drop)</strong> or a <strong>0-Wallet-Connect <code>2,500 CHRONO</code> Gasless Push</strong>.</p>
       <div class="grid">
@@ -829,6 +832,7 @@ export function createEngineServer({ store = createGameStore() } = {}) {
       <div class="cta-row">
         <a class="cta" href="/airdrop">🪂 Check 0x Wallet &amp; Claim 12,500 CHRONO</a>
         <a class="cta alt" href="/">⚔️ Play 90s Boss Raid (0 Wallet Popups)</a>
+        <a class="cta alt" href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983" target="_blank" rel="noopener noreferrer">🦙 DefiLlama Merged ↗</a>
         <a class="cta alt" href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 26-Page Dual-AI Audit PDF ↗</a>
         <a class="cta alt" href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a>
         <a class="cta alt" href="/chrono.tokenlist.json" target="_blank" rel="noopener noreferrer">📋 Uniswap TokenList JSON ↗</a>
@@ -921,7 +925,7 @@ function burnForOverdrive(uint256 levels) external</pre>
       <span class="badge">SOURCIFY EXACT_MATCH VERIFIED • DUAL-AI AUDITED (QWEN 4MAX + GEMINI) • 10,000-RUN FOUNDRY FUZZED</span>
       <h1>ChronoRaid Arena — Dual-Chain Mainnet Smart Contracts</h1>
       <p>Deterministic verified bytecode deployed by ChronosLabs across <strong>Kaia Mainnet (Chain ID 8217)</strong> and <strong>Sonic Mainnet (Chain ID 146, Sonic 90% FeeM Project #282)</strong>. Pull-over-push solvency invariant (<code>activePrizePool + totalClaimable == totalEscrowedLiabilities</code>); reward &amp; airdrop pool releases authorized via ChronosLabs' IAM-isolated EIP-712 settlement signer.</p>
-      <p><a href="/">⚔️ Launch Playable 90s Boss Raid</a> • <a href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a> • <a href="/audit">🛡️ Dual-AI Security Audit</a> • <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Download Audit PDF ↗</a> • <a href="/api/v1/bounty/ev-radar">📊 Live Bounty EV Radar JSON</a></p>
+      <p><a href="/">⚔️ Launch Playable 90s Boss Raid</a> • <a href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983" target="_blank" rel="noopener noreferrer">🦙 DefiLlama Merged (#22983) ↗</a> • <a href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 Open-Source GitHub ↗</a> • <a href="/audit">🛡️ Dual-AI Security Audit</a> • <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Download 26p Audit PDF ↗</a> • <a href="/api/v1/bounty/ev-radar">📊 Live Bounty EV Radar JSON</a></p>
     </div>
     <div class="card">
       <h2>1. ArenaVault.sol — <code>0xf4bff9de75feae581ff663883915ef3fcb079f5b</code></h2>
@@ -1281,7 +1285,15 @@ function relicPower(address player, uint256 relicId) external view returns (uint
           protocol: 'ChronoRaid Arena',
           studio: 'ChronosLabs',
           website: 'https://chronoraid.com/',
+          github: 'https://github.com/chronoslabdev/chronoraidarena',
           telegram_mini_app: 'https://t.me/ChronoRaidArenaBot',
+          ecosystem_listings: {
+            defillama_adapter_merged: 'https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983',
+            awesome_telegram_merged: 'https://github.com/kalanakt/awesome-telegram/pull/303',
+            sonic_dexscreener: `https://dexscreener.com/sonic/${PINNED_MAINNET_PAIR_SONIC}`,
+            sonic_geckoterminal: `https://www.geckoterminal.com/sonic/pools/${PINNED_MAINNET_PAIR_SONIC}`,
+            kaia_geckoterminal: `https://www.geckoterminal.com/kaia/pools/${PINNED_MAINNET_PAIR_KAIA}`,
+          },
           security_audit: {
             report_page: 'https://chronoraid.com/audit',
             formal_pdf: 'https://chronoraid.com/security-audit.pdf',

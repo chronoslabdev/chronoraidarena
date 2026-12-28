@@ -105,6 +105,44 @@
       border-color: var(--success);
       color: var(--success);
     }
+    .airdrop-play-first-box {
+      margin-bottom: 9px;
+      padding: 9px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(32, 227, 149, 0.16), rgba(124, 92, 255, 0.24));
+      border: 1.5px solid rgba(32, 227, 149, 0.72);
+      box-shadow: 0 6px 20px rgba(32, 227, 149, 0.18);
+      text-align: center;
+    }
+    .airdrop-hero-strike-btn {
+      width: 100%;
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 184, 48, 0.85);
+      background: linear-gradient(90deg, #20e395, #18e0d9);
+      color: #04131a;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(24, 224, 217, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .airdrop-hero-strike-btn:active {
+      transform: scale(0.98);
+    }
+    .airdrop-hero-strike-btn.unlocked {
+      background: rgba(32, 227, 149, 0.22);
+      border-color: var(--success);
+      color: var(--success);
+      box-shadow: none;
+    }
+    .airdrop-play-first-sub {
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: #e6eeff;
+      line-height: 1.35;
+    }
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -775,7 +813,7 @@
       </div>
 
       <div class="boss-stage" id="bossStage">
-        <div class="boss-core" id="bossCore" title="Tap to Strike!">
+        <div class="boss-core intro-pulse" id="bossCore" title="Tap to Strike!">
           <div class="boss-inner">
             <img src="/boss-cryo.jpg" alt="Temporal Rift Warden" class="boss-portrait" id="bossPortraitImg" />
           </div>
@@ -783,9 +821,9 @@
         </div>
       </div>
 
-      <div class="intro-strike-prompt" id="introStrikePrompt">
-        <div class="intro-strike-headline" id="lblIntroHeadline">⚡ LOCK 1,850 PREVIEW CRIT &amp; UNLOCK 12,500 $CHRONO AIRDROP!</div>
-        <div class="intro-strike-sub" id="lblIntroSub">0 Wallet Popups • Founding 100 5x Drop + 0.05 First-Blood + 2.025 KAIA/S Pool</div>
+      <div class="intro-strike-prompt open" id="introStrikePrompt">
+        <div class="intro-strike-headline" id="lblIntroHeadline">⚡ TAP ONCE FOR FREE 3-HIT BOSS COMBO &amp; 12,500 $CHRONO!</div>
+        <div class="intro-strike-sub" id="lblIntroSub">0 Wallet Popups • Instant Global Leaderboard Rank • Founding 100 5x Drop</div>
       </div>
 
       <div class="timer-combo">
@@ -873,15 +911,25 @@
         <span style="font-size:11px; color:var(--gold);" id="airdropSpotsBadge">5x Founding 100 Live</span>
       </div>
       <div class="audit-trust-bar">
-        <span>🛡️ <strong>Dual-AI Audited &amp; Open-Source</strong> (Qwen 4Max + Gemini + 10k Fuzz) • <strong>0 Approvals</strong></span>
+        <span>🛡️ <strong>DefiLlama Listed • Dual-AI Audited</strong> (Qwen 4Max + Gemini + 10k Fuzz) • <strong>0 Approvals</strong></span>
         <span>
-          <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer" class="audit-trust-link">📄 Audit PDF ↗</a>
+          <a href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983" target="_blank" rel="noopener noreferrer" class="audit-trust-link">🦙 DefiLlama ↗</a>
+          &nbsp;•&nbsp;
+          <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer" class="audit-trust-link">📄 26p Audit PDF ↗</a>
           &nbsp;•&nbsp;
           <a href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer" class="audit-trust-link">💻 GitHub ↗</a>
         </span>
       </div>
       <div class="section-sub" style="margin-bottom:8px;">
         <strong>40,000,000 $CHRONO (40% Fixed Cap)</strong> escrowed in Sourcify-verified <code>ChronoShard.sol</code> (0 presale, 0 token approvals to claim). Active <strong>Sonic (146)</strong> &amp; <strong>Kaia (8217)</strong> wallets claim <strong>12,500 $CHRONO (5x Founding 100)</strong> + <strong>+2,500 $CHRONO</strong> 2-sided referral mint!
+      </div>
+      <div class="airdrop-play-first-box" id="airdropPlayFirstBox">
+        <button type="button" class="airdrop-hero-strike-btn" id="btnAirdropHeroStrike">
+          ⚔️ NO WALLET NEEDED: TAP ONCE TO STRIKE BOSS &amp; UNLOCK 12,500 $CHRONO
+        </button>
+        <div class="airdrop-play-first-sub" id="lblAirdropPlayFirstSub">
+          0 Popups • 0 Signatures • Fires Instant 3-Hit Combo &amp; Ranks You on Global Leaderboard in &lt;1s!
+        </div>
       </div>
       <div class="pool-strip" style="grid-template-columns:1fr 1fr; margin-bottom:8px;">
         <div class="stat-box">
@@ -1290,6 +1338,8 @@
     let currentLang = 'en';
     let bossData = null;
     let session = null;
+    let sessionReadyPromise = null;
+    let comboBurstInFlight = false;
     let sessionToken = sessionStorage.getItem('chronoraid_st') || '';
     let growthDrop = null;
     let contractsMeta = null;
@@ -1486,83 +1536,92 @@
       return ticketFetchPromise;
     }
 
-    async function initSession(forceChain = '') {
-      const tgUser = (isInsideTelegramMiniApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user)
-        ? tgWebApp.initDataUnsafe.user
-        : null;
-      const defaultTgHandle = tgUser
-        ? String(tgUser.username || tgUser.first_name || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24)
-        : '';
-      const savedHandle =
-        localStorage.getItem('chronoraid_handle') ||
-        defaultTgHandle ||
-        ('Raider-' + Math.floor(1000 + Math.random() * 8999));
-      localStorage.setItem('chronoraid_handle', savedHandle);
-      document.getElementById('inpHandle').value = savedHandle;
+    function initSession(forceChain = '') {
+      const runOnboard = async () => {
+        const tgUser = (isInsideTelegramMiniApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user)
+          ? tgWebApp.initDataUnsafe.user
+          : null;
+        const defaultTgHandle = tgUser
+          ? String(tgUser.username || tgUser.first_name || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24)
+          : '';
+        const savedHandle =
+          localStorage.getItem('chronoraid_handle') ||
+          defaultTgHandle ||
+          ('Raider-' + Math.floor(1000 + Math.random() * 8999));
+        localStorage.setItem('chronoraid_handle', savedHandle);
+        document.getElementById('inpHandle').value = savedHandle;
 
-      const savedPactInviter = localStorage.getItem('chronoraid_pact_inviter') || (/^0x[0-9a-fA-F]{40}$/.test(referrerParam) ? referrerParam : '');
-      const savedAcctId = sessionStorage.getItem('chronoraid_aid') || '';
-      const res = await fetch('/api/v1/session/onboard', {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({
-          accountId: savedAcctId,
-          handle: savedHandle,
-          locale: navigator.language,
-          forceChain,
-          pactInviter: savedPactInviter,
-          surface: isInsideTelegramMiniApp ? 'telegram_miniapp' : 'web',
-          tgInitData: (tgWebApp && tgWebApp.initData) ? String(tgWebApp.initData) : ''
-        })
-      });
-      session = await res.json();
-      if (session && session.sessionToken) {
-        sessionToken = session.sessionToken;
-        sessionStorage.setItem('chronoraid_st', sessionToken);
-      }
-      if (session && session.accountId) {
-        sessionStorage.setItem('chronoraid_aid', session.accountId);
-      }
-      if (session.payoutWallet && !connectedEvmAccount) {
-        document.getElementById('inpVictoryWallet').value = session.payoutWallet;
-        const aw = document.getElementById('inpAirdropWallet');
-        if (aw && !aw.value) aw.value = session.payoutWallet;
-      }
-      if (session.pactOverdriveActive) {
-        squadAuraActive = true;
-      }
-      const surfaceTag = isInsideTelegramMiniApp ? ' • ✈️ TG Mini App' : '';
-      document.getElementById('railStatus').textContent = '🟢 ' + session.settlementRail + surfaceTag;
-      document.getElementById('raiderTag').textContent = session.handle + ' (' + session.accountId.slice(0, 6) + '…)';
-      updateQuotaBadge(session);
-      renderWalletPills();
-
-      await Promise.all([
-        fetchRaidTicket(),
-        loadBoss(),
-        loadLeaderboard(),
-        loadGrowthDrop(),
-        loadContractsMeta(),
-        loadOnChainVaultState(),
-        refreshAirdropSpotsOverview()
-      ]);
-
-      syncAirdropQuickStepPills();
-      if (window.location.pathname === '/airdrop' || badgeUrlWallet) {
-        if (badgeUrlWallet) {
-          const aw = document.getElementById('inpAirdropWallet');
-          if (aw) aw.value = badgeUrlWallet;
-          checkChronoAirdropEligibility(badgeUrlWallet);
+        const savedPactInviter = localStorage.getItem('chronoraid_pact_inviter') || (/^0x[0-9a-fA-F]{40}$/.test(referrerParam) ? referrerParam : '');
+        const savedAcctId = sessionStorage.getItem('chronoraid_aid') || '';
+        const res = await fetch('/api/v1/session/onboard', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: savedAcctId,
+            handle: savedHandle,
+            locale: navigator.language,
+            forceChain,
+            pactInviter: savedPactInviter,
+            surface: isInsideTelegramMiniApp ? 'telegram_miniapp' : 'web',
+            tgInitData: (tgWebApp && tgWebApp.initData) ? String(tgWebApp.initData) : ''
+          })
+        });
+        session = await res.json();
+        if (session && session.sessionToken) {
+          sessionToken = session.sessionToken;
+          sessionStorage.setItem('chronoraid_st', sessionToken);
         }
-      }
-      if (Number(session.preRaidBonusDmg || 0) > 0) {
-        document.getElementById('statusToast').style.color = 'var(--gold)';
-        document.getElementById('statusToast').textContent = `⚡ +${session.preRaidBonusDmg} Group Chat Strike Bonus Loaded! Tap Boss once to lock score!`;
-      } else if (Number.isFinite(targetDmgParam) && targetDmgParam > 0) {
-        document.getElementById('statusToast').style.color = 'var(--gold)';
-        document.getElementById('statusToast').textContent = `🎯 Bounty Target: Deal >${targetDmgParam.toLocaleString()} DMG in 90s to enter Tonight's Top-3 Payout!`;
-      }
-      schedulePassiveLanderIntroPrompt();
+        if (session && session.accountId) {
+          sessionStorage.setItem('chronoraid_aid', session.accountId);
+        }
+        // Pre-warm HMAC raidTicket immediately without waiting on secondary RPC/leaderboard calls
+        const ticketTask = fetchRaidTicket();
+
+        if (session.payoutWallet && !connectedEvmAccount) {
+          document.getElementById('inpVictoryWallet').value = session.payoutWallet;
+          const aw = document.getElementById('inpAirdropWallet');
+          if (aw && !aw.value) aw.value = session.payoutWallet;
+        }
+        if (session.pactOverdriveActive) {
+          squadAuraActive = true;
+        }
+        const surfaceTag = isInsideTelegramMiniApp ? ' • ✈️ TG Mini App' : '';
+        document.getElementById('railStatus').textContent = '🟢 ' + session.settlementRail + surfaceTag;
+        document.getElementById('raiderTag').textContent = session.handle + ' (' + session.accountId.slice(0, 6) + '…)';
+        updateQuotaBadge(session);
+        renderWalletPills();
+        syncAirdropQuickStepPills();
+        schedulePassiveLanderIntroPrompt();
+
+        if (Number(session.preRaidBonusDmg || 0) > 0) {
+          document.getElementById('statusToast').style.color = 'var(--gold)';
+          document.getElementById('statusToast').textContent = `⚡ +${session.preRaidBonusDmg} Group Chat Strike Bonus Loaded! Tap Boss once to lock score!`;
+        } else if (Number.isFinite(targetDmgParam) && targetDmgParam > 0) {
+          document.getElementById('statusToast').style.color = 'var(--gold)';
+          document.getElementById('statusToast').textContent = `🎯 Bounty Target: Deal >${targetDmgParam.toLocaleString()} DMG in 90s to enter Tonight's Top-3 Payout!`;
+        }
+
+        // Hydrate boss, leaderboard, growth bulletin, and on-chain RPC counters asynchronously so 1st-tap combat is never blocked
+        Promise.allSettled([
+          loadBoss(),
+          loadLeaderboard(),
+          loadGrowthDrop(),
+          loadContractsMeta(),
+          loadOnChainVaultState(),
+          refreshAirdropSpotsOverview()
+        ]).then(() => {
+          if (badgeUrlWallet) {
+            const aw = document.getElementById('inpAirdropWallet');
+            if (aw) aw.value = badgeUrlWallet;
+            checkChronoAirdropEligibility(badgeUrlWallet);
+          }
+        });
+
+        await ticketTask;
+        return session;
+      };
+      sessionReadyPromise = runOnboard().catch(() => null);
+      return sessionReadyPromise;
     }
 
     function dismissIntroPrompt() {
@@ -1579,30 +1638,73 @@
         dismissIntroPrompt();
         return;
       }
+      const promptEl = document.getElementById('introStrikePrompt');
+      const coreEl = document.getElementById('bossCore');
+      if (promptEl) promptEl.classList.add('open');
+      if (coreEl) coreEl.classList.add('intro-pulse');
       introPromptTimer = setTimeout(() => {
         if (!timerActive && bufferedDamage === 0 && session && Number(session.sponsoredMovesUsed || 0) === 0) {
-          const promptEl = document.getElementById('introStrikePrompt');
-          const coreEl = document.getElementById('bossCore');
-          if (promptEl) promptEl.classList.add('open');
           if (coreEl) {
-            coreEl.classList.add('intro-pulse');
             coreEl.style.transform = 'scale(0.93)';
             setTimeout(() => { coreEl.style.transform = ''; }, 140);
           }
-          spawnPopup('⚡ -1,850 PREVIEW CRIT!');
+          spawnPopup('⚡ TAP FOR FREE 3-HIT CRIT!');
           setTimeout(() => {
             if (!timerActive && bufferedDamage === 0) {
               spawnPopup('🪂 +12,500 $CHRONO READY!');
             }
-          }, 420);
+          }, 360);
         }
-      }, 800);
+      }, 280);
+    }
+
+    async function runInstantThreeHitCombo(source = 'arena') {
+      if (comboBurstInFlight || isSettlingRaid) return;
+      comboBurstInFlight = true;
+      dismissIntroPrompt();
+      const heroBtn = document.getElementById('btnAirdropHeroStrike');
+      const heroSub = document.getElementById('lblAirdropPlayFirstSub');
+      const box = document.getElementById('airdropCheckResult');
+      const toast = document.getElementById('statusToast');
+      if (heroBtn && !heroBtn.classList.contains('unlocked')) {
+        heroBtn.textContent = '⚡ FIRING 3-STRIKE ELEMENTAL BOSS COMBO...';
+      }
+      if (heroSub) {
+        heroSub.textContent = 'Executing Void Bolt → Chrono Slash → Nova Burst (0 Wallet Popups)...';
+      }
+      if (source.startsWith('airdrop') && box) {
+        box.style.color = 'var(--cyan)';
+        box.textContent = '⚡ Firing 3-Strike Elemental Boss Combo (0 Wallet Popups)...';
+      }
+      if (toast) {
+        toast.style.color = 'var(--cyan)';
+        toast.textContent = '⚡ Firing 3-Strike Boss Combo (Session Key • 0 Popups)...';
+      }
+      try {
+        if ((!session || !session.accountId) && sessionReadyPromise) {
+          await sessionReadyPromise;
+        }
+        if (!session || !session.accountId) {
+          await initSession('');
+        }
+        if (!activeRaidTicket) {
+          await fetchRaidTicket();
+        }
+      } catch (_) {}
+      if (!session || !session.accountId) {
+        comboBurstInFlight = false;
+        return;
+      }
+      triggerAttack('lightning', true);
+      setTimeout(() => triggerAttack('blade', true), 210);
+      setTimeout(() => {
+        comboBurstInFlight = false;
+        triggerAttack('nova', true);
+      }, 450);
     }
 
     function launchIntroFirstStrike() {
-      dismissIntroPrompt();
-      triggerAttack('lightning');
-      setTimeout(() => triggerAttack('nova'), 240);
+      runInstantThreeHitCombo('introPrompt');
     }
 
     function setTextSafe(id, txt) {
@@ -1678,6 +1780,8 @@
     function syncAirdropQuickStepPills(explicitChecklist = null) {
       const raidBtn = document.getElementById('btnAirdropQuickRaid');
       const questBtn = document.getElementById('btnAirdropQuickQuest');
+      const heroBtn = document.getElementById('btnAirdropHeroStrike');
+      const heroSub = document.getElementById('lblAirdropPlayFirstSub');
       const raidDone = Boolean(
         (explicitChecklist && explicitChecklist.raidVerified) ||
         lastSettledDamage > 0 ||
@@ -1703,24 +1807,24 @@
           ? '✓ Step 2: Vanguard Quest Verified!'
           : '✈️ Step 2: 1-Tap Join TG (+3 Moves)';
       }
+      if (heroBtn) {
+        heroBtn.classList.toggle('unlocked', raidDone);
+        const dmgSuffix = lastSettledDamage > 0 ? ` (+${lastSettledDamage.toLocaleString()} DMG)` : '';
+        heroBtn.textContent = raidDone
+          ? `✓ BOSS RAID VERIFIED${dmgSuffix}! PASTE 0x WALLET BELOW ↓`
+          : '⚔️ NO WALLET NEEDED: TAP ONCE TO STRIKE BOSS & UNLOCK 12,500 $CHRONO';
+      }
+      if (heroSub) {
+        heroSub.textContent = raidDone
+          ? (questDone
+              ? 'Steps 1 & 2 Complete! Paste any active Sonic/Kaia 0x wallet below for 2,500 Gas-Free Push or 12,500 5x Claim!'
+              : 'Step 1 Complete! Tap Step 2 (Join TG) below & paste any 0x wallet for 2,500 Gas-Free Push or 12,500 5x Claim!')
+          : '0 Popups • 0 Signatures • Fires Instant 3-Hit Combo & Ranks You on Global Leaderboard in <1s!';
+      }
     }
 
     async function executeOneTapAirdropRaidUnlock() {
-      const box = document.getElementById('airdropCheckResult');
-      if (!session || !session.accountId) {
-        if (box) box.textContent = '⏳ Initializing instant session — tap again in 1 second...';
-        return;
-      }
-      if (box) {
-        box.style.color = 'var(--cyan)';
-        box.textContent = '⚡ Firing 3-Strike Elemental Boss Combo (0 Wallet Popups)...';
-      }
-      if (!activeRaidTicket) {
-        await fetchRaidTicket();
-      }
-      triggerAttack('lightning');
-      setTimeout(() => triggerAttack('blade'), 220);
-      setTimeout(() => triggerAttack('nova'), 470);
+      await runInstantThreeHitCombo('airdropStep');
     }
 
     async function completeVanguardQuest(questId) {
@@ -1854,7 +1958,19 @@
       });
     }
 
-    function triggerAttack(kind) {
+    function triggerAttack(kind, fromBurst = false) {
+      if (!session && sessionReadyPromise) {
+        dismissIntroPrompt();
+        sessionReadyPromise.then(() => {
+          if (session) triggerAttack(kind, fromBurst);
+        });
+        return;
+      }
+      // On a new visitor's very first direct tap on the Boss or Skill button, fire the full 3-hit instant combo so 1 tap settles a verified raid!
+      if (!fromBurst && !comboBurstInFlight && combatLog.length === 0 && session && Number(session.sponsoredMovesUsed || 0) === 0 && lastSettledDamage === 0) {
+        runInstantThreeHitCombo('firstSkillTap');
+        return;
+      }
       const nowMs = Date.now();
       if (lastStrikeAtMs > 0 && nowMs - lastStrikeAtMs < 50) {
         return; // Debounce touch+click synthetic duplicates so legitimate taps satisfy >=40ms anti-cheat cadence
@@ -2148,6 +2264,9 @@
         if (abox) {
           abox.style.color = 'var(--success)';
           abox.textContent = `✓ Step 1 Verified (+${data.damageDealt.toLocaleString()} Boss DMG)! Now tap Step 2 (Join TG) & paste your 0x address above to claim 12,500 $CHRONO!`;
+        }
+        if (inpAwAfterRaid && !inpAwAfterRaid.value) {
+          try { inpAwAfterRaid.focus({ preventScroll: true }); } catch (_) {}
         }
       }
       const rankLabel = data.playerRank ? ` • Global Rank #${data.playerRank}` : '';
@@ -3082,6 +3201,14 @@
 
       on('btnCheckAirdrop', 'click', () => checkChronoAirdropEligibility());
       on('btnAirdropUseWallet', 'click', () => connectExternalWallet());
+      on('btnAirdropHeroStrike', 'click', () => {
+        if (lastSettledDamage > 0 || (session && Number(session.sponsoredMovesUsed || 0) >= 1)) {
+          const aw = document.getElementById('inpAirdropWallet');
+          if (aw) { try { aw.focus(); } catch (_) {} }
+          return;
+        }
+        runInstantThreeHitCombo('airdropHero');
+      });
       on('btnAirdropQuickRaid', 'click', () => executeOneTapAirdropRaidUnlock());
       on('btnAirdropQuickQuest', 'click', () => completeVanguardQuest('tg_channel'));
       on('btnGaslessPushSonic', 'click', () => requestGaslessChronoPush('sonic'));
