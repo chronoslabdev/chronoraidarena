@@ -1130,6 +1130,9 @@ function relicPower(address player, uint256 relicId) external view returns (uint
       '/boss-cryo.jpg': 'image/jpeg',
       '/boss-void.jpg': 'image/jpeg',
       '/logo-200.png': 'image/png',
+      '/logo-128.png': 'image/png',
+      '/logo-32.png': 'image/png',
+      '/logo.svg': 'image/svg+xml; charset=utf-8',
       '/feem-metadata.json': 'application/json; charset=utf-8',
       '/manifest.json': 'application/manifest+json; charset=utf-8',
       '/robots.txt': 'text/plain; charset=utf-8',
@@ -1152,6 +1155,9 @@ function relicPower(address player, uint256 relicId) external view returns (uint
       const assetPath = path.join(PUBLIC_DIR, fname);
       const buf = getCachedStaticBuffer(assetPath);
       if (buf) {
+        if (url.pathname.startsWith('/logo')) {
+          res.setHeader('Access-Control-Allow-Origin', '*');
+        }
         res.writeHead(200, {
           'Content-Type': STATIC_FILES[url.pathname],
           'Content-Length': buf.length,
