@@ -1,8 +1,13 @@
-# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.52`)
+# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.53`)
 
 All production smart contracts, game engine releases, security audit remediations, and dual-chain Mainnet operations by **ChronosLabs** (`chronoslabs.ops@proton.me`).
 
 ---
+
+## `v0.53.0` — CORS Vector/PNG `$CHRONO` Token Assets, DefiLlama TVL Registry & 6h DEX Pulse (2026-12-28)
+- Published standardized pure-vector and raster token assets (`logo.svg`, `logo-128.png`, `logo-32.png`) with wildcard CORS (`Access-Control-Allow-Origin: *`) on https://chronoraid.com/ and under `brand-kit/` for wallet, explorer, and token-list CDNs.
+- Added **DefiLlama `ArenaVault.sol` TVL Registry Entry** (`integrations/defillama/chronoraid-arena/index.js`) tracking on-chain native `S` / `KAIA` and whitelisted `USDC.e` / `USDT` bounty reserves across Sonic (`146`) and Kaia (`8217`).
+- Upgraded autonomous 6-hourly growth cycles to pulse both **SpookySwap V2 (Sonic)** (`0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65`) and **DragonSwap V2 (Kaia)** (`0xb6411f6082c26893c4f48ab18e355d010ea4f6dd`) 24h charts on DexScreener & GeckoTerminal.
 
 ## `v0.52.0` — `Qwen 4Max` Delta Security Audit (`107 / 107` Verified), WebAudio Synth SFX & Mobile Haptics (2026-12-27)
 - Completed full-stack **Alibaba `qwen4-max` Delta Security Audit & Post-Fix Re-Verification** (`chatcmpl-b544dec2-6b95-9288-b26a-9241adcbded4` -> `chatcmpl-347469e6-a4f3-96dc-8351-76e386cb6214`, `115,543` delta reasoning chars; **`345,107` total `qwen4-max` reasoning chars across `6` passes, `107 / 107` findings verified, `0` Critical / `0` High remaining**) covering `ChronoBatchDisperser.sol` (`v2`), `0-Connect` Gasless Push Relay, Top-3 Settler existence idempotency, Armory/Streak/Token/TokenList hardening, and allowlist-based Zero-PII public GitHub export.
