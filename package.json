@@ -1,6 +1,6 @@
 {
   "name": "chronoraid-arena",
-  "version": "0.54.0",
+  "version": "0.55.0",
   "private": true,
   "description": "Chain-abstracted dual-chain (Kaia + Sonic) AI Game Master tactical boss raid RPG & autonomous agentic studio",
   "workspaces": [

@@ -375,14 +375,15 @@ export async function fetchChronoAirdropEligibility({
   liveContracts = {},
   wallet = '',
   hasReferrer = false,
+  forceRefresh = false,
 } = {}) {
   const hasValidWallet = /^0x[0-9a-fA-F]{40}$/.test(String(wallet || '').trim());
   const cleanWallet = hasValidWallet ? String(wallet).trim() : '';
   const now = Date.now();
-  if (!hasValidWallet && cachedAirdropGlobal && now - cachedAirdropGlobalTs < 30_000) {
+  if (!forceRefresh && !hasValidWallet && cachedAirdropGlobal && now - cachedAirdropGlobalTs < 30_000) {
     return structuredClone(cachedAirdropGlobal);
   }
-  if (hasValidWallet) {
+  if (!forceRefresh && hasValidWallet) {
     const wKey = `${cleanWallet.toLowerCase()}:${hasReferrer ? 1 : 0}`;
     const hit = walletAirdropCache.get(wKey);
     if (hit && now - hit.ts < 20_000) {

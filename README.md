@@ -1,7 +1,7 @@
 # ChronoRaid Arena — Dual-Chain 90-Second AI World Boss Raid RPG (`Sonic 146` × `Kaia 8217`)
 
 [![CI — Foundry 10k Fuzz & Node 22 Security Suite](https://github.com/chronoslabdev/chronoraidarena/actions/workflows/ci.yml/badge.svg)](https://github.com/chronoslabdev/chronoraidarena/actions/workflows/ci.yml)
-[![DefiLlama Official Adapter](https://img.shields.io/badge/DefiLlama-Official_Adapter_Merged-20e395)](https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983)
+[![DefiLlama Live Protocol](https://img.shields.io/badge/DefiLlama-Live_Protocol_Listed-20e395)](https://defillama.com/protocol/chronoraid-arena)
 [![Dual-AI Security Audit](https://img.shields.io/badge/Dual--AI_Audit-Qwen_4Max_%2B_Gemini_PASS-20e395)](https://chronoraid.com/security-audit.pdf)
 [![Foundry Invariant Fuzzing](https://img.shields.io/badge/Foundry_Fuzz-10%2C000_Runs_Passing-18e0d9)](./contracts/test)
 [![Sourcify Verified](https://img.shields.io/badge/Sourcify-Exact_Match_(146_%26_8217)-ffb830)](https://chronoraid.com/contracts)
@@ -29,7 +29,7 @@ Players jump straight into 90-second tactical Boss Raids on Web or inside the na
 ## Live `$CHRONO` DEX Pools & TokenList
 
 - **Official Token Hub:** https://chronoraid.com/token
-- **Official DefiLlama Protocol TVL Registry (Merged):** https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983 ([integrations/defillama/chronoraid-arena/index.js](./integrations/defillama/chronoraid-arena/index.js))
+- **Official DefiLlama Protocol Dashboard (Live — Protocol `#9798`):** https://defillama.com/protocol/chronoraid-arena ([Adapter PR `#22983`](https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983) · [integrations/defillama/chronoraid-arena/](./integrations/defillama/chronoraid-arena/))
 - **Awesome-Telegram Games Directory (Merged):** https://github.com/kalanakt/awesome-telegram/pull/303
 - **Uniswap-Standard TokenList JSON:** https://chronoraid.com/chrono.tokenlist.json
 - **Zero-Signature Airdrop & `0-Connect` Gasless Push Portal:** https://chronoraid.com/airdrop

@@ -262,6 +262,36 @@
       box-shadow: 0 6px 22px rgba(0,0,0,0.45);
     }
     .victory-modal.open { display: block; }
+    .victory-relic-box {
+      margin-bottom: 8px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(24,224,217,0.16), rgba(255,184,48,0.14));
+      border: 1px solid rgba(24,224,217,0.62);
+      text-align: center;
+    }
+    .victory-relic-btn {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,184,48,0.8);
+      background: linear-gradient(90deg, #ffb830, #18e0d9);
+      color: #05131a;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .victory-relic-btn.forged {
+      background: rgba(32,227,149,0.22);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .victory-relic-sub {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #e6eeff;
+      line-height: 1.3;
+    }
     .lore-quote {
       font-size: 11.5px;
       line-height: 1.45;
@@ -893,6 +923,17 @@
           </button>
         </div>
         <div style="font-size:11px; color:var(--gold); margin-bottom:8px; display:none;" id="bountyLockStatus"></div>
+        <button type="button" class="victory-relic-btn" style="display:none; margin-bottom:8px; background:linear-gradient(90deg, #20e395, #ffb830);" id="btnVictoryClaimBounty">
+          💰 Claim Mainnet Bounty Voucher On-Chain Now!
+        </button>
+        <div class="victory-relic-box" id="victoryRelicCtaBox">
+          <button type="button" class="victory-relic-btn" id="btnVictoryForgeRelic">
+            ⚒️ Forge +8% Elemental Relic (0.001 S / 0.001 KAIA • &lt;$0.0005)
+          </button>
+          <div class="victory-relic-sub" id="lblVictoryRelicSub">
+            Instant +8% Raid DMG Overclock + Qualifies Fresh 0x Wallets for 12,500 $CHRONO (0 Approvals)
+          </div>
+        </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
           <button class="mini-btn" style="background:rgba(32,227,149,0.22); border-color:var(--success); color:#fff;" id="btnVictoryJumpAirdrop">
             🪂 Claim 12,500 $CHRONO
@@ -911,9 +952,9 @@
         <span style="font-size:11px; color:var(--gold);" id="airdropSpotsBadge">5x Founding 100 Live</span>
       </div>
       <div class="audit-trust-bar">
-        <span>🛡️ <strong>DefiLlama Listed • Dual-AI Audited</strong> (Qwen 4Max + Gemini + 10k Fuzz) • <strong>0 Approvals</strong></span>
+        <span>🛡️ <strong>Live on DefiLlama • Dual-AI Audited</strong> (Qwen 4Max + Gemini + 10k Fuzz) • <strong>0 Approvals</strong></span>
         <span>
-          <a href="https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983" target="_blank" rel="noopener noreferrer" class="audit-trust-link">🦙 DefiLlama ↗</a>
+          <a href="https://defillama.com/protocol/chronoraid-arena" target="_blank" rel="noopener noreferrer" class="audit-trust-link">🦙 DefiLlama ↗</a>
           &nbsp;•&nbsp;
           <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer" class="audit-trust-link">📄 26p Audit PDF ↗</a>
           &nbsp;•&nbsp;
@@ -977,6 +1018,9 @@
           🪂 Self-Claim 12,500 5x (Kaia)
         </button>
       </div>
+      <button type="button" class="mini-btn" style="width:100%; margin-bottom:6px; padding:8px 8px; background:linear-gradient(90deg, rgba(255,184,48,0.2), rgba(24,224,217,0.18)); border-color:rgba(255,184,48,0.65); color:#fff; font-weight:800;" id="btnAirdropForgeRelic">
+        ⚒️ Fresh 0x Wallet (&lt;3 Txs)? Forge 0.001 Relic (&lt;$0.0005) → Qualify 12,500 CHRONO + 8% DMG
+      </button>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
         <button class="mini-btn" style="border-color:rgba(255,184,48,0.5); color:var(--gold);" id="btnBurnChrono">
           🔥 Burn 500 CHRONO (+5% DMG)
@@ -1214,6 +1258,7 @@
     ]);
 
     const ALLOWED_EXTERNAL_HOSTS = new Set([
+      'defillama.com',
       'kaiascan.io',
       'kairos.kaiascan.io',
       'sonicscan.org',
@@ -2329,10 +2374,23 @@
         session.payoutWallet = bindData.payoutWallet || wallet;
         statusEl.style.color = 'var(--success)';
         const proj = bindData.projectedDailyPayout ? `Projected 00:00 UTC Payout: ${bindData.projectedDailyPayout} (#${bindData.bountyQualifiedRank})` : 'Wallet bound to leaderboard';
+        const vBtn = document.getElementById('btnVictoryClaimBounty');
         if (fbData && fbData.voucher) {
-          statusEl.textContent = `✓ ${proj} • 0.05 First-Blood Voucher Signed! Tap "Claim Bounty + Withdraw" below to receive tokens now!`;
+          statusEl.textContent = `✓ ${proj} • 0.05 First-Blood Voucher Signed! Tap below to claim & withdraw on-chain now!`;
+          if (vBtn) {
+            vBtn.style.display = 'block';
+            vBtn.textContent = `💰 Claim ${fbData.voucher.amount_human || '0.05'} Mainnet Bounty On-Chain Now!`;
+          }
         } else {
           statusEl.textContent = `✓ ${proj}! ${fbData && fbData.note ? fbData.note : ''}`;
+          try {
+            const cRes = await fetch('/api/v1/bounty/claimable?wallet=' + encodeURIComponent(wallet));
+            const cJson = await cRes.json();
+            if (vBtn && Array.isArray(cJson.vouchers) && cJson.vouchers.length > 0) {
+              vBtn.style.display = 'block';
+              vBtn.textContent = `💰 Claim ${cJson.vouchers[0].amount_human || 'Mainnet'} Bounty Voucher On-Chain Now!`;
+            }
+          } catch (_) {}
         }
         await loadLeaderboard();
       } catch (err) {
@@ -2826,17 +2884,77 @@
       });
     }
 
-    async function txForgeRelicOnChain() {
-      const feeWei = 1_000_000_000_000_000n; // 0.001 KAIA/S on Mainnet
+    async function txForgeRelicOnChain(preferredChain = '') {
+      const feeWei = 1_000_000_000_000_000n; // 0.001 KAIA/S on Mainnet (<$0.0005)
       const wk = String((bossData && bossData.elemental_weakness) || '').toLowerCase();
       const relicId = wk.includes('solar') ? 2 : wk.includes('frost') ? 3 : wk.includes('chrono') ? 4 : 1;
+      const toast = document.getElementById('statusToast');
+      const vSub = document.getElementById('lblVictoryRelicSub');
+      const aBox = document.getElementById('airdropCheckResult');
+
+      const prov = getProvider();
+      if (!prov) {
+        renderWalletPills();
+        const hint = 'Open in MetaMask / Rabby / OKX / Kaia Wallet to forge your 0.001 S / 0.001 KAIA (+8% DMG) Elemental Relic!';
+        if (toast) { toast.style.color = 'var(--gold)'; toast.textContent = hint; }
+        if (vSub) vSub.textContent = hint;
+        if (aBox) { aBox.style.color = 'var(--gold)'; aBox.textContent = hint; }
+        return;
+      }
+      if (!connectedEvmAccount) {
+        await connectExternalWallet();
+        if (!connectedEvmAccount) return;
+      }
+      const activeProv = getProvider();
+      try {
+        const chainHex = await activeProv.request({ method: 'eth_chainId' });
+        const curCid = parseInt(String(chainHex || '0x0'), 16);
+        const wantChain = preferredChain || (session && session.transparentChain) || 'sonic';
+        const targetCid = wantChain === 'kaia' ? 8217 : 146;
+        if (!resolvePinnedNetwork(curCid) || (preferredChain && curCid !== targetCid)) {
+          await switchPinnedNetwork(targetCid);
+        }
+      } catch (_) {}
+
       const data = assertCalldataWords(PINNED_SELECTORS.forgeRelic + encUint256(relicId), 1);
+      if (toast) {
+        toast.style.color = 'var(--cyan)';
+        toast.textContent = '⏳ Confirm 0.001 Elemental Relic Forge (+8% DMG, 0 Approvals) in your wallet...';
+      }
+      if (vSub) vSub.textContent = '⏳ Confirm 0.001 S / 0.001 KAIA RelicItems.forgeRelic in your wallet...';
       await sendContractTx({
         targetKind: 'relic',
         data,
         valueWei: feeWei,
         label: `RelicItems.forgeRelic(#${relicId} • +8% Elemental Overclock)`,
-        onConfirmed: async () => { await refreshArmoryAndStreakHud(connectedEvmAccount); }
+        onConfirmed: async (net, txHash) => {
+          playRaidSynthSfx('victory');
+          triggerTactileHaptic('victory');
+          const vBtn = document.getElementById('btnVictoryForgeRelic');
+          const aBtn = document.getElementById('btnAirdropForgeRelic');
+          if (vBtn) {
+            vBtn.classList.add('forged');
+            vBtn.textContent = '✓ ELEMENTAL RELIC FORGED (+8% RAID DMG & AIRDROP QUALIFIED)!';
+          }
+          if (vSub) {
+            vSub.textContent = `Confirmed on ${net.name} (${txHash.slice(0, 12)}…)! Wallet now qualifies for 12,500 $CHRONO!`;
+          }
+          if (aBtn) {
+            aBtn.style.borderColor = 'var(--success)';
+            aBtn.style.color = 'var(--success)';
+            aBtn.textContent = '✓ Elemental Relic Forged (+8% DMG • Airdrop Liveness Active)!';
+          }
+          if (toast) {
+            toast.style.color = 'var(--success)';
+            toast.textContent = `✓ Forged Elemental Relic #${relicId} (+8% Raid DMG) on ${net.name}!`;
+          }
+          const aw = document.getElementById('inpAirdropWallet');
+          if (aw && !aw.value && connectedEvmAccount) aw.value = connectedEvmAccount;
+          const vw = document.getElementById('inpVictoryWallet');
+          if (vw && !vw.value && connectedEvmAccount) vw.value = connectedEvmAccount;
+          await refreshArmoryAndStreakHud(connectedEvmAccount);
+          await checkChronoAirdropEligibility(connectedEvmAccount, true);
+        }
       });
     }
 
@@ -2953,7 +3071,7 @@
       } catch (_) {}
     }
 
-    async function checkChronoAirdropEligibility(explicitWallet = '') {
+    async function checkChronoAirdropEligibility(explicitWallet = '', forceRefresh = false) {
       const inp = document.getElementById('inpAirdropWallet');
       const box = document.getElementById('airdropCheckResult');
       const w = String(explicitWallet || (inp && inp.value) || connectedEvmAccount || '').trim();
@@ -2967,6 +3085,7 @@
       box.textContent = `⏳ Scanning Sonic (146) & Kaia (8217) Mainnet RPC liveness for ${w.slice(0, 8)}…`;
       try {
         const qs = new URLSearchParams({ wallet: w });
+        if (forceRefresh) qs.set('refresh', '1');
         if (session && session.accountId) qs.set('accountId', session.accountId);
         if (/^0x[0-9a-fA-F]{40}$/.test(referrerParam)) qs.set('referrer', referrerParam);
         const res = await fetch('/api/v1/airdrop/check?' + qs.toString(), {
@@ -3196,6 +3315,8 @@
       on('btnArenaForgeRelic', 'click', () => txForgeRelicOnChain());
       on('btnPass', 'click', () => txPurchasePassOnChain());
       on('btnLockBounty', 'click', () => bindPayoutAndClaimFirstBlood());
+      on('btnVictoryClaimBounty', 'click', () => txClaimDailyBountyOnChain());
+      on('btnVictoryForgeRelic', 'click', () => txForgeRelicOnChain());
       on('btnVictoryJumpAirdrop', 'click', () => scrollToAirdropPortal());
       on('btnVictoryShareReceipt', 'click', () => shareBattleReceiptCard());
 
@@ -3215,6 +3336,7 @@
       on('btnGaslessPushKaia', 'click', () => requestGaslessChronoPush('kaia'));
       on('btnClaimChronoSonic', 'click', () => txClaimChronoGenesisOnChain('sonic'));
       on('btnClaimChronoKaia', 'click', () => txClaimChronoGenesisOnChain('kaia'));
+      on('btnAirdropForgeRelic', 'click', () => txForgeRelicOnChain());
       on('btnBurnChrono', 'click', () => txBurnChronoForOverdrive());
       on('btnShareAirdropBadge', 'click', () => shareAirdropInviteLink());
 

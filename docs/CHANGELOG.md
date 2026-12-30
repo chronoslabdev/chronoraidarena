@@ -1,8 +1,13 @@
-# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.54`)
+# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.55`)
 
 All production smart contracts, game engine releases, security audit remediations, and dual-chain Mainnet operations by **ChronosLabs** (`chronoslabs.ops@proton.me`).
 
 ---
+
+## `v0.55.0` — Live DefiLlama Protocol Dashboard (`#9798`), 1-Tap Post-Raid `0.001` Relic Micro-Forge & RFC 9116 `security.txt` (2026-12-30)
+- **Live on DefiLlama (`https://defillama.com/protocol/chronoraid-arena`):** Official DefiLlama Protocol Dashboard `#9798` published live across Sonic (`146`) and Kaia (`8217`); updated DefiLlama proof badges across https://chronoraid.com/, `/airdrop`, `/token`, `/audit`, `/contracts`, `/chrono.tokenlist.json`, and `/api/v1/bounty/ev-radar`.
+- **1-Tap Post-Raid & Airdrop `0.001` Elemental Relic Micro-Forge (`index.html`):** Added in-modal **`#btnVictoryForgeRelic`** (`0.001 S / 0.001 KAIA` = `<$0.0005` for `+8%` Raid DMG Overclock + instant `12,500 $CHRONO` airdrop wallet liveness qualification), **`#btnVictoryClaimBounty`** (direct in-modal EIP-712 Mainnet Bounty Voucher claim & withdraw), and **`#btnAirdropForgeRelic`** with automatic Sonic/Kaia network switching and post-tx cache-bypassing eligibility refresh.
+- **RFC 9116 Security Researcher Discovery (`/.well-known/security.txt`):** Published standard `/.well-known/security.txt` and `/security` → `/audit` redirects pointing researchers directly to the 26-page Dual-AI Security Audit PDF and `chronoslabs.ops@proton.me`.
 
 ## `v0.54.0` — 1-Tap Play-First Instant Raid Conversion Overhaul & Official DefiLlama Protocol Merge (2026-12-28)
 - **Official DefiLlama & Ecosystem Directory Merges:** `DefiLlama/DefiLlama-Adapters#22983` (tracking dual-chain `ArenaVault.sol` reserves on Sonic `146` and Kaia `8217`) and `kalanakt/awesome-telegram#303` merged upstream; surfaced verifiable DefiLlama proof badges across https://chronoraid.com/, `/airdrop`, `/token`, `/audit`, `/contracts`, `/chrono.tokenlist.json`, and `/api/v1/bounty/ev-radar`.
