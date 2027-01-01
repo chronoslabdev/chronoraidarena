@@ -11,6 +11,14 @@
 
 Players jump straight into 90-second tactical Boss Raids on Web or inside the native **Telegram Mini App** (https://t.me/ChronoRaidArenaBot) with **zero mid-combat wallet popups**, **zero ERC-20 token approvals** to claim rewards, **instant `15%` same-block on-chain referrals**, and **`2,000+` verified Mainnet `$CHRONO` holders**.
 
+> ### 🎯 Live Mainnet Raider & Developer Bounty (`00:00 UTC` Daily Payouts + `12,500 $CHRONO` Founding 100 Drop)
+> - **Wide-Open Daily Native Payouts:** `ArenaVault.sol` (`0xf4bff9de75feae581ff663883915ef3fcb079f5b`) unlocks **`2.0250 KAIA` + `2.0250 S`** every midnight UTC for the Top-3 verified raiders on each chain, plus **`0.05 KAIA/S` + instant gasless First-Blood welcome drops**!
+> - **Play in 1 Tap on Web (0 Wallet Needed):** https://chronoraid.com/ (or check any `0x` wallet on https://chronoraid.com/airdrop)
+> - **Or Raid Straight From Your Terminal (`0` `npm install` needed, Node.js ≥ 20):**
+>   ```bash
+>   npm run raid -- --wallet 0xYourSonicOrKaiaAddress
+>   ```
+
 ---
 
 ## Verified Mainnet Smart Contracts (`Solidity 0.8.24` · Sourcify `exact_match`)

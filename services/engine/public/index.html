@@ -778,7 +778,8 @@
           <span class="rail-pill" id="railStatus">Initializing Instant Session...</span>
         </div>
       </div>
-      <div class="lang-bar">
+      <div class="lang-bar" style="align-items:center;">
+        <a href="https://t.me/ChronoRaidArenaBot?start=web_topbar" target="_blank" rel="noopener noreferrer" class="lang-btn" id="topHeaderTgPill" style="background:rgba(24,224,217,0.18); border-color:rgba(24,224,217,0.62); color:var(--cyan); text-decoration:none;" title="Open in Telegram Mini App (+3 Free Moves)">✈️ TG +3</a>
         <button class="lang-btn active" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="ko">KO</button>
         <button class="lang-btn" data-lang="ja">JA</button>
@@ -826,7 +827,15 @@
           <span id="lblMidnightCountdown" style="color:var(--cyan);">⏳ 00:00 UTC</span>
         </div>
         <div class="podium-fomo-sub" id="lblPodiumSub">
-          1 Raid + 0x Wallet locks <strong>#1 Projected Payout (1.0125 KAIA / 1.0125 S)</strong> + <strong>0.05 Instant First-Blood Bounty</strong>!
+          1 Raid + 0x Wallet locks <strong>#1 Projected Payout (1.0125 KAIA / 1.0125 S)</strong> + <strong>0.01 Gas-Free Drop + 0.05 First-Blood</strong>!
+        </div>
+        <div style="margin-top:5px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08); font-size:10px; color:#c9d8ff; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px;" id="liveExplorerProofStrip">
+          <span>💸 <strong>Verified Mainnet Drops:</strong> 2,000 Holders + 50 KAIA/S Vault</span>
+          <span>
+            <a href="https://sonicscan.org/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b" target="_blank" rel="noopener noreferrer" style="color:var(--success); text-decoration:underline;">SonicScan ↗</a>
+            &nbsp;•&nbsp;
+            <a href="https://kaiascan.io/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); text-decoration:underline;">KaiaScan ↗</a>
+          </span>
         </div>
       </div>
       <div class="boss-header">
@@ -1685,22 +1694,31 @@
       }
       const promptEl = document.getElementById('introStrikePrompt');
       const coreEl = document.getElementById('bossCore');
+      const headEl = document.getElementById('lblIntroHeadline');
       if (promptEl) promptEl.classList.add('open');
       if (coreEl) coreEl.classList.add('intro-pulse');
+      // v056 Auto-Start Opening Boss Encounter: fire 2 cinematic preview strikes so cold visitors land inside a live battle!
       introPromptTimer = setTimeout(() => {
         if (!timerActive && bufferedDamage === 0 && session && Number(session.sponsoredMovesUsed || 0) === 0) {
           if (coreEl) {
-            coreEl.style.transform = 'scale(0.93)';
+            coreEl.style.transform = 'scale(0.92)';
             setTimeout(() => { coreEl.style.transform = ''; }, 140);
           }
-          spawnPopup('⚡ TAP FOR FREE 3-HIT CRIT!');
+          spawnPopup('⚡ VANGUARD BOLT -920!');
           setTimeout(() => {
             if (!timerActive && bufferedDamage === 0) {
-              spawnPopup('🪂 +12,500 $CHRONO READY!');
+              if (coreEl) {
+                coreEl.style.transform = 'scale(0.94)';
+                setTimeout(() => { coreEl.style.transform = ''; }, 130);
+              }
+              spawnPopup('🗡️ CORE EXPOSED -1,140!');
+              if (headEl) {
+                headEl.textContent = '🔥 WARDEN STAGGERED (2/3 HITS) — TAP BOSS TO FINISH & LOCK 1.0125 BOUNTY!';
+              }
             }
-          }, 360);
+          }, 390);
         }
-      }, 280);
+      }, 260);
     }
 
     async function runInstantThreeHitCombo(source = 'arena') {
@@ -1959,10 +1977,12 @@
       if (data.next_unlock_epoch_ms) startMidnightCountdown(data.next_unlock_epoch_ms);
       if (data.bounty_podium) {
         const openTot = Number(data.bounty_podium.open_slots_total ?? 6);
+        const openK = Number(data.bounty_podium.open_slots_kaia ?? 3);
+        const openS = Number(data.bounty_podium.open_slots_sonic ?? 3);
         const slotEl = document.getElementById('lblOpenSlotsBadge');
         if (slotEl) {
           slotEl.textContent = openTot > 0
-            ? `🔥 ${openTot} / 6 TOP-3 BOUNTY SLOTS UNCLAIMED`
+            ? `🔥 ${openTot}/6 PAYOUTS OPEN (${openK}/3 KAIA • ${openS}/3 SONIC)`
             : `⚔️ TOP-3 PODIUM LIVE — BEAT ${Number(data.bounty_podium.damage_to_take_top3_sonic || 1).toLocaleString()} DMG!`;
         }
       }
@@ -2375,7 +2395,19 @@
         statusEl.style.color = 'var(--success)';
         const proj = bindData.projectedDailyPayout ? `Projected 00:00 UTC Payout: ${bindData.projectedDailyPayout} (#${bindData.bountyQualifiedRank})` : 'Wallet bound to leaderboard';
         const vBtn = document.getElementById('btnVictoryClaimBounty');
-        if (fbData && fbData.voucher) {
+        if (fbData && fbData.instantPushTxHash && /^0x[0-9a-fA-F]{64}$/.test(String(fbData.instantPushTxHash))) {
+          const expBase = (session && session.transparentChain === 'kaia') ? 'https://kaiascan.io' : 'https://sonicscan.org';
+          renderConfirmedTxNotice(
+            statusEl,
+            `🎉 Sent ${fbData.instantPushAmountHuman || '0.01'} Gas-Free Welcome Drop + ${proj} (+0.05 First-Blood Voucher)!`,
+            expBase,
+            String(fbData.instantPushTxHash)
+          );
+          if (vBtn && fbData.voucher) {
+            vBtn.style.display = 'block';
+            vBtn.textContent = `💰 Also Claim ${fbData.voucher.amount_human || '0.05'} First-Blood Voucher On-Chain!`;
+          }
+        } else if (fbData && fbData.voucher) {
           statusEl.textContent = `✓ ${proj} • 0.05 First-Blood Voucher Signed! Tap below to claim & withdraw on-chain now!`;
           if (vBtn) {
             vBtn.style.display = 'block';
@@ -3302,7 +3334,26 @@
         if (el) el.addEventListener(evName, fn);
       };
 
+      on('topHeaderTgPill', 'click', () => {
+        if (session && session.accountId) {
+          fetch('/api/v1/quests/claim', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({ accountId: session.accountId, questId: 'tg_channel' })
+          }).then((r) => r.json()).then((d) => {
+            if (d && d.claimedQuests) {
+              session.bonusFreeMoves = d.bonusFreeMoves;
+              session.claimedQuests = d.claimedQuests;
+              updateQuotaBadge(d);
+            }
+          }).catch(() => {});
+        }
+      });
       on('topAirdropJumpCard', 'click', () => scrollToAirdropPortal());
+      on('bossStage', 'click', (e) => {
+        if (e && e.target && e.target.id === 'bossCore') return;
+        triggerAttack('lightning');
+      });
       on('bossCore', 'click', () => triggerAttack('lightning'));
       on('introStrikePrompt', 'click', () => launchIntroFirstStrike());
       on('btnSkillLightning', 'click', () => triggerAttack('lightning'));

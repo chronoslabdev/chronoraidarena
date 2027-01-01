@@ -1,6 +1,6 @@
 {
   "name": "chronoraid-arena",
-  "version": "0.55.0",
+  "version": "0.56.0",
   "private": true,
   "description": "Chain-abstracted dual-chain (Kaia + Sonic) AI Game Master tactical boss raid RPG & autonomous agentic studio",
   "workspaces": [
@@ -8,6 +8,7 @@
     "services/*"
   ],
   "scripts": {
+    "raid": "node scripts/raid-cli.mjs",
     "dev:web": "npm --workspace @chronoraid/web-miniapp run dev",
     "dev:engine": "npm --workspace @chronoraid/engine run dev",
     "build": "npm --workspaces --if-present run build",

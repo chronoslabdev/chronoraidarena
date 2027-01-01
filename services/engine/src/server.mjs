@@ -103,6 +103,50 @@ function computeRaidStreakState(sess = {}, { advanceToday = false, nowMs = Date.
 
 const TOP3_PAYOUTS = ['1.0125', '0.6075', '0.4050'];
 const QA_PROBE_HANDLES = new Set(['AuditProbe', 'AirdropQAProbe', 'PhaseCVerify', 'Verify-kaia', 'Verify-sonic']);
+const PENTEST_PROBE_HANDLE_RE = /^(AuditProbe|AirdropQAProbe|PhaseCVerify|Verify-(kaia|sonic)|W0[0-9]|KaiaK[0-9]-W0|Pact[A-Z]-W0)/i;
+const PENTEST_EMPTY_WALLETS = new Set([
+  '0x000000000000000000000000000000000000dead',
+  '0x000000000000000000000000000000000000beef',
+  '0x9fba4b8e607bf46982078073680217b844784f73',
+  '0xc3ae1a5256a0e923564c9c337010f30f26b34583',
+  '0xe54b19729e5f1c7e73d551e43a0f1242348b53ce',
+]);
+
+function isAutomatedProbeLeaderRow(row) {
+  if (!row) return true;
+  const h = String(row.handle || '').trim();
+  if (QA_PROBE_HANDLES.has(h) || PENTEST_PROBE_HANDLE_RE.test(h)) return true;
+  const w = String(row.payout_wallet || '').trim().toLowerCase();
+  if (w && PENTEST_EMPTY_WALLETS.has(w)) return true;
+  return false;
+}
+
+const VERIFIED_MAINNET_PROOF_TXS = Object.freeze([
+  {
+    chain: 'sonic',
+    chain_id: 146,
+    kind: '1,000-Wallet $CHRONO Beacon Drop (500,000 CHRONO)',
+    explorer_url: 'https://sonicscan.org/address/0x78642769ab8ad2cae177503d8c572d720516ef06',
+  },
+  {
+    chain: 'kaia',
+    chain_id: 8217,
+    kind: '1,000-Wallet $CHRONO Beacon Drop (500,000 CHRONO)',
+    explorer_url: 'https://kaiascan.io/address/0x20053eb9d614f758ca27202c7879838fa5b8d5a0',
+  },
+  {
+    chain: 'sonic',
+    chain_id: 146,
+    kind: 'ArenaVault 25.0000 S Bounty Escrow (Sourcify #63526880)',
+    explorer_url: 'https://sonicscan.org/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b',
+  },
+  {
+    chain: 'kaia',
+    chain_id: 8217,
+    kind: 'ArenaVault 25.0000 KAIA Bounty Escrow (Sourcify #63526884)',
+    explorer_url: 'https://kaiascan.io/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b',
+  },
+]);
 
 const SEO_LANDING_PROFILES = {
   '/airdrop': {
@@ -372,7 +416,7 @@ function summarizeBountyPodium(leaders = []) {
   const seenUnified = new Set();
 
   for (const row of leaders) {
-    if (QA_PROBE_HANDLES.has(String(row.handle || ''))) continue;
+    if (isAutomatedProbeLeaderRow(row)) continue;
     const w = String(row.payout_wallet || '').trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(w)) continue;
     const wl = w.toLowerCase();
@@ -1290,6 +1334,10 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         const [g, allLeaders] = await Promise.all([store.getGlobalState(), store.getLeaderboard(40)]);
         const podium = summarizeBountyPodium(allLeaders);
         const cd = getCountdownToMidnightUtc();
+        const organicFirstLeaders = [
+          ...allLeaders.filter((r) => !isAutomatedProbeLeaderRow(r)),
+          ...allLeaders.filter((r) => isAutomatedProbeLeaderRow(r)),
+        ].slice(0, 12);
         res.writeHead(200);
         res.end(
           JSON.stringify({
@@ -1299,7 +1347,8 @@ function relicPower(address player, uint256 relicId) external view returns (uint
             seconds_until_unlock: cd.secondsRemaining,
             unlock_countdown_human: cd.formatted,
             bounty_podium: podium,
-            leaders: allLeaders.slice(0, 12),
+            verified_mainnet_proofs: VERIFIED_MAINNET_PROOF_TXS,
+            leaders: organicFirstLeaders,
           })
         );
         return;
@@ -1985,6 +2034,9 @@ function relicPower(address player, uint256 relicId) external view returns (uint
         });
 
         let signedVoucher = null;
+        let instantPushTxHash = '';
+        let instantPushExplorerUrl = '';
+        let instantPushAmountHuman = '';
         let signerReason = '';
         if (store.isFirestoreBacked) {
           const relaySecret = await store.getOrInitSharedTicketSecret();
@@ -1995,7 +2047,7 @@ function relicPower(address player, uint256 relicId) external view returns (uint
             payoutWallet,
           });
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 6500);
+          const timer = setTimeout(() => ctrl.abort(), 9500);
           try {
             const signerRes = await fetch(`${TG_BOT_INTERNAL_URL}/internal/first-blood/issue`, {
               method: 'POST',
@@ -2006,6 +2058,9 @@ function relicPower(address player, uint256 relicId) external view returns (uint
             const signerJson = await signerRes.json();
             if (signerRes.ok && signerJson && signerJson.voucher) {
               signedVoucher = signerJson.voucher;
+              instantPushTxHash = String(signerJson.instant_push_tx_hash || '');
+              instantPushExplorerUrl = String(signerJson.instant_push_explorer_url || '');
+              instantPushAmountHuman = String(signerJson.instant_push_amount_human || '');
             } else {
               signerReason = String((signerJson && signerJson.error) || `SIGNER_HTTP_${signerRes.status}`);
             }
@@ -2023,10 +2078,15 @@ function relicPower(address player, uint256 relicId) external view returns (uint
             intentId: intent.intent_id,
             amountHuman: intent.amount_human,
             voucher: signedVoucher,
+            instantPushTxHash,
+            instantPushExplorerUrl,
+            instantPushAmountHuman,
             note:
-              signedVoucher
-                ? 'Instant 0.05 First-Blood Mainnet Voucher signed! Click Claim Top-3 / First-Blood Bounty to withdraw on-chain.'
-                : signerReason || 'First-Blood eligibility recorded (requires active Mainnet wallet with >=3 txs or >=0.15 balance or forged Relic).',
+              instantPushTxHash
+                ? `Sent ${instantPushAmountHuman} Gas-Free Welcome Drop (${instantPushTxHash.slice(0, 12)}…) + Signed 0.05 First-Blood Mainnet Voucher!`
+                : signedVoucher
+                  ? 'Instant 0.05 First-Blood Mainnet Voucher signed! Click Claim Top-3 / First-Blood Bounty to withdraw on-chain.'
+                  : signerReason || 'First-Blood eligibility recorded (requires active Mainnet wallet with >=3 txs or >=0.15 balance or forged Relic).',
           })
         );
         return;

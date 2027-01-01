@@ -1,8 +1,14 @@
-# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.55`)
+# ChronoRaid Arena — Public Engineering Changelog (`v0.27` → `v0.56`)
 
 All production smart contracts, game engine releases, security audit remediations, and dual-chain Mainnet operations by **ChronosLabs** (`chronoslabs.ops@proton.me`).
 
 ---
+
+## `v0.56.0` — Auto-Start Opening Boss Encounter, Gas-Free `0.01` First-Blood Push, Playable `npm run raid` CLI & `+EV` Bounty Alerts (2027-01-01)
+- **Auto-Start Opening Boss Encounter & 1-Tap Telegram Header CTA (`index.html`):** Added an automatic 2-strike opening Boss skirmish at `t = 260ms` for cold visitors (`⚡ Vanguard Bolt -920!` → `🗡️ Core Exposed -1,140!` → 1-tap arena finisher), a live SonicScan/KaiaScan verified proof strip, and a top-header **`✈️ TG +3`** Telegram Mini App quick-launch pill.
+- **Instant Gas-Free `0.01 S / 0.01 KAIA` First-Blood Welcome Push & Pentest-Proof Podium Filter (`bounty_settler.py`, `server.mjs`):** Added multi-RPC EOA-verified gas-free `0.01` native welcome drop alongside EIP-712 `0.05` First-Blood vouchers (strictly 1 lifetime push per wallet & account, `5/day/chain` cap, `25` native treasury circuit breaker), and filtered automated security-probe handles/empty sybil wallets out of `summarizeBountyPodium` so real open Top-3 payout slots display accurately.
+- **Playable Zero-Dep Terminal Raid CLI (`scripts/raid-cli.mjs` / `npm run raid`):** Added an interactive terminal Boss Raid & `0x` Airdrop Checker CLI for open-source developers cloning the repository (`282+` clones across `101+` unique cloners).
+- **`+EV` Open Podium X Alerts (`social_publisher.py`, `x_ecosystem_engager.py`):** Upgraded X broadcasts to surface live unclaimed daily `2.025 KAIA + 2.025 S` payout slots and replaced `HTTP 403` Free-Tier timeline reads with a compliant 12-hour `+EV` On-Chain Telemetry Builder Note.
 
 ## `v0.55.0` — Live DefiLlama Protocol Dashboard (`#9798`), 1-Tap Post-Raid `0.001` Relic Micro-Forge & RFC 9116 `security.txt` (2026-12-30)
 - **Live on DefiLlama (`https://defillama.com/protocol/chronoraid-arena`):** Official DefiLlama Protocol Dashboard `#9798` published live across Sonic (`146`) and Kaia (`8217`); updated DefiLlama proof badges across https://chronoraid.com/, `/airdrop`, `/token`, `/audit`, `/contracts`, `/chrono.tokenlist.json`, and `/api/v1/bounty/ev-radar`.
