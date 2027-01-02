@@ -107,7 +107,7 @@ test('serves Mini-App UI, authenticated Kaia/Sonic session onboarding, hardened 
     body: { handle: 'SeoulTester', locale: 'ko-KR' },
   });
   assert.equal(onboardRes.statusCode, 200);
-  assert.match(onboardRes.headers['set-cookie'], /chronoraid_st=[0-9a-f]{64};.*HttpOnly; Secure; SameSite=Lax/);
+  assert.match(onboardRes.headers['set-cookie'], /chronoraid_st=[0-9a-f]{64};.*HttpOnly; Secure; SameSite=Strict/);
   const session = JSON.parse(onboardRes.text);
   assert.equal(session.transparentChain, 'kaia');
   assert.equal(session.remainingFreeMoves, 5);
@@ -717,7 +717,7 @@ test('serves Mini-App UI, authenticated Kaia/Sonic session onboarding, hardened 
   const tokPage = await invokeInMemory(testServer, { method: 'GET', url: '/token' });
   assert.equal(tokPage.statusCode, 200);
   assert.match(tokPage.headers['content-security-policy'], /script-src 'self' 'nonce-/);
-  assert.match(tokPage.text, /2,000\+ Wallets/);
+  assert.match(tokPage.text, /4,000\+ Wallets/);
   assert.match(tokPage.text, /chrono\.tokenlist\.json/);
 
   const armRes = await invokeInMemory(testServer, {
@@ -828,6 +828,7 @@ test('serves Mini-App UI, authenticated Kaia/Sonic session onboarding, hardened 
   const capSess = JSON.parse(capOnboard.text);
   assert.equal(capSess.relicBonusMoves, 0);
   assert.equal(capSess.effectiveFreeCap, 5);
+  let preserved402Ticket = '';
   for (let m = 0; m < 6; m++) {
     const tkRes = await invokeInMemory(testServer, {
       method: 'POST',
@@ -844,6 +845,7 @@ test('serves Mini-App UI, authenticated Kaia/Sonic session onboarding, hardened 
         accountId: capSess.accountId,
         chain: 'sonic',
         damage: 900,
+        payoutWallet: '0x4444444444444444444444444444444444444444',
         raidTicket: tk.raidTicket,
         combatLog: [
           { tMs: 120, skill: 'lightning' },
@@ -859,6 +861,137 @@ test('serves Mini-App UI, authenticated Kaia/Sonic session onboarding, hardened 
       assert.equal(err402.code, 'FREE_GAS_CAP_REACHED');
       assert.equal(err402.relicRefillMoves, 5);
       assert.equal(err402.relicForgeFeeNative, '0.001');
+      assert.equal(err402.ticketPreserved, true);
+      preserved402Ticket = tk.raidTicket;
     }
   }
+
+  // 21. v058 Qwen 4Max Delta Security Remediations (Q4M-V58-09..14, 37, 43, 46, 48)
+  // 21a. GET /api/v1/armory/status MUST be 100% read-only (never auto-binds arbitrary ?wallet= or inflates relicBonusMoves)
+  const unverifiedProbeWallet = '0x5555555555555555555555555555555555555555';
+  const roArmRes = await invokeInMemory(testServer, {
+    method: 'GET',
+    url: `/api/v1/armory/status?wallet=${unverifiedProbeWallet}&accountId=${capSess.accountId}&chain=sonic&refresh=1`,
+    headers: { 'x-session-token': capSess.sessionToken },
+  });
+  assert.equal(roArmRes.statusCode, 200);
+  const roArmJson = JSON.parse(roArmRes.text);
+  assert.equal(roArmJson.walletOwnershipVerified, false);
+  assert.equal(roArmJson.relicBonusMoves, 0);
+  const savedCapSess = await testStore.getSession(capSess.accountId);
+  assert.equal(savedCapSess.payout_wallet, '', 'GET /api/v1/armory/status & unverified raid/submit MUST NOT lock payout_wallet');
+
+  // 21b. POST /api/v1/session/verify-relic-tx verifies & consumes single-use txHash, locks verified payoutWallet, unlocks +5 Overdrive Raids,
+  // and allows retrying the EXACT preserved raidTicket from HTTP 402 without re-issuing!
+  const relicOwnerWallet = '0x6666666666666666666666666666666666666666';
+  const mockRelicTx = '0x' + 'cd'.repeat(32);
+  const vrRes = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/session/verify-relic-tx',
+    headers: { 'x-session-token': capSess.sessionToken },
+    body: {
+      accountId: capSess.accountId,
+      txHash: mockRelicTx,
+      chainId: 146,
+      payerWallet: relicOwnerWallet,
+    },
+  });
+  assert.equal(vrRes.statusCode, 200);
+  const vrJson = JSON.parse(vrRes.text);
+  assert.equal(vrJson.walletOwnershipVerified, true);
+  assert.equal(vrJson.relicBonusMoves, 5);
+  assert.equal(vrJson.effectiveFreeCap, 10);
+  assert.equal(vrJson.remainingFreeMoves, 5);
+
+  const replayRelicRes = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/session/verify-relic-tx',
+    headers: { 'x-session-token': capSess.sessionToken },
+    body: {
+      accountId: capSess.accountId,
+      txHash: mockRelicTx,
+      chainId: 146,
+      payerWallet: relicOwnerWallet,
+    },
+  });
+  assert.equal(replayRelicRes.statusCode, 400);
+  assert.match(replayRelicRes.text, /RELIC_TX_ALREADY_CONSUMED/);
+
+  const retryPreservedRes = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/raid/submit',
+    headers: { 'x-session-token': capSess.sessionToken },
+    body: {
+      accountId: capSess.accountId,
+      chain: 'sonic',
+      damage: 900,
+      raidTicket: preserved402Ticket,
+      combatLog: [
+        { tMs: 120, skill: 'lightning' },
+        { tMs: 360, skill: 'blade' },
+      ],
+    },
+  });
+  assert.equal(retryPreservedRes.statusCode, 200, 'Preserved 402 raidTicket must settle cleanly after +5 Relic Refill');
+
+  // 21c. CLI preview sandbox sessions cannot claim First-Blood, Airdrop vouchers, Gasless Pushes, or Social Quests
+  const cliOnboard = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/session/onboard',
+    headers: { 'user-agent': 'ChronoRaid-CLI/0.58' },
+    body: { handle: 'CLIRaider99', locale: 'en-US', surface: 'cli' },
+  });
+  const cliSess = JSON.parse(cliOnboard.text);
+  assert.equal(cliSess.surface, 'cli');
+  const cliTk = await issueAuthedTicket(testServer, cliSess);
+  const cliRaid = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/raid/submit',
+    headers: { 'x-session-token': cliSess.sessionToken, 'user-agent': 'ChronoRaid-CLI/0.58' },
+    body: {
+      accountId: cliSess.accountId,
+      chain: 'sonic',
+      surface: 'cli',
+      damage: 1800,
+      raidTicket: cliTk,
+      combatLog: SAMPLE_COMBAT_LOG,
+    },
+  });
+  assert.equal(cliRaid.statusCode, 200);
+  const cliQuest = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/quests/claim',
+    headers: { 'x-session-token': cliSess.sessionToken },
+    body: { accountId: cliSess.accountId, questId: 'tg_channel' },
+  });
+  assert.equal(cliQuest.statusCode, 403);
+  const cliFb = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/bounty/first-blood',
+    headers: { 'x-session-token': cliSess.sessionToken },
+    body: { accountId: cliSess.accountId, chain: 'sonic', payoutWallet: '0x7777777777777777777777777777777777777777' },
+  });
+  assert.equal(cliFb.statusCode, 400);
+
+  // 21d. Bogus non-existent pactInviter address is rejected; cross-site cookie CSRF is blocked; zero sessionStorage token persistence
+  const fakeInviterOnboard = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/session/onboard',
+    body: { handle: 'BogusPactTest', pactInviter: '0x8888888888888888888888888888888888888888' },
+  });
+  assert.equal(JSON.parse(fakeInviterOnboard.text).pactInviter, '');
+
+  const csrfRes = await invokeInMemory(testServer, {
+    method: 'POST',
+    url: '/api/v1/session/bind-wallet',
+    headers: {
+      cookie: `chronoraid_st=${capSess.sessionToken}`,
+      'sec-fetch-site': 'cross-site',
+      origin: 'https://evil.example',
+    },
+    body: { accountId: capSess.accountId, chain: 'sonic', payoutWallet: relicOwnerWallet },
+  });
+  assert.equal(csrfRes.statusCode, 403);
+  assert.match(csrfRes.text, /CSRF_CROSS_SITE_BLOCKED/);
+  assert.equal(/sessionStorage\.setItem\(['"]chronoraid_st['"]/.test(rawHtmlFile), false, 'sessionToken must not be stored in sessionStorage');
 });

@@ -17,11 +17,11 @@
 - **ChronoShard.sol (`$CHRONO` Genesis Airdrop & Raid Overdrive Utility ERC-20):**
   - Kaia Mainnet (`8217`): `0x36429204832417a3558711dc6054e10c16e3167a` (https://kaiascan.io/address/0x36429204832417a3558711dc6054e10c16e3167a | Sourcify: https://repo.sourcify.dev/8217/0x36429204832417a3558711dc6054e10c16e3167a)
   - Sonic Mainnet (`146` • Sonic `90%` FeeM `#282`): `0xe497b03a3bf2d8c461ceefce38da68d234318411` (https://sonicscan.org/address/0xe497b03a3bf2d8c461ceefce38da68d234318411 | Sourcify: https://repo.sourcify.dev/146/0xe497b03a3bf2d8c461ceefce38da68d234318411)
-  - Token Hub & DEX Liquidity Pools (`2,000+` Verified Mainnet Holders): https://chronoraid.com/token | Uniswap TokenList JSON: https://chronoraid.com/chrono.tokenlist.json
+  - Token Hub & DEX Liquidity Pools (`4,000+` Verified Mainnet Holders): https://chronoraid.com/token | Uniswap TokenList JSON: https://chronoraid.com/chrono.tokenlist.json
   - Live V2 DEX Pools: Sonic SpookySwap V2 `0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65` (https://dexscreener.com/sonic/0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65) | Kaia DragonSwap V2 `0xb6411f6082c26893c4f48ab18e355d010ea4f6dd` (https://www.geckoterminal.com/kaia/pools/0xb6411f6082c26893c4f48ab18e355d010ea4f6dd)
-  - Vanguard Beacon Dispersers (`1,000` Sonic + `1,000` Kaia = `2,000` active wallets dispersed `500 CHRONO` each = `1,000,000 CHRONO`, Sourcify `exact_match`): Sonic `0x78642769ab8ad2cae177503d8c572d720516ef06` | Kaia `0x20053eb9d614f758ca27202c7879838fa5b8d5a0`
+  - Vanguard Beacon Dispersers (`2,000` Sonic + `2,000` Kaia = `4,000` active wallets dispersed `500 CHRONO` each = `2,000,000 CHRONO`, Sourcify `exact_match`): Sonic `0x78642769ab8ad2cae177503d8c572d720516ef06` | Kaia `0x20053eb9d614f758ca27202c7879838fa5b8d5a0`
   - Portal & Zero-Signature Active Wallet Checker: https://chronoraid.com/airdrop
-  - Independent Dual-AI Security Audit (Alibaba Qwen 4Max + Google Gemini + 10,000-Run Foundry Fuzz): https://chronoraid.com/audit | Formal PDF: https://chronoraid.com/security-audit.pdf
+  - Independent Dual-AI Security Audit v058 (Alibaba Qwen 4Max 8-Pass `156/156` Findings Verified + Google Gemini + 10,000-Run Foundry Fuzz): https://chronoraid.com/audit | Formal PDF: https://chronoraid.com/security-audit.pdf
   - Fixed Max Supply: `100,000,000 CHRONO` (`0` presale, `0` post-deploy mint beyond initial supply, `0` token approvals required to claim)
   - Trust Model: User wallet balances are 100% non-custodial; `40,000,000 CHRONO (40%)` is held on-chain in `ChronoShard.sol` and released via EIP-712 `AirdropClaim` vouchers signed by ChronosLabs' IAM-isolated GCP `airdropSigner` (`12,500 CHRONO` `5x` Founding 100 Raiders Drop; `2,500 CHRONO` Active Sonic/Kaia Wallet Drop) + Atomic 2-Sided Referral Mint (`+2,500 CHRONO` inviter & `+2,500 CHRONO` friend)
   - Deflationary Combat Sink: `burnForOverdrive(levels)` permanently burns `500 CHRONO`/level for `+5%` Raid Damage Overdrive (up to `+25%`)

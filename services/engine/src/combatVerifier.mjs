@@ -68,6 +68,17 @@ export function issueRaidTicket({ accountId, dayIndex = 1, beaconEligible = fals
   };
 }
 
+export function commitLocalRaidTicketNonce(tNonce, expiryMs, nowMs = Date.now()) {
+  purgeExpiredTickets(nowMs);
+  if (consumedTicketExpiries.has(tNonce)) {
+    throw new Error('ANTI_CHEAT_REPLAY_BLOCKED: Raid ticket already settled');
+  }
+  if (consumedTicketExpiries.size >= MAX_ACTIVE_LIVE_TICKETS) {
+    throw new Error('ANTI_CHEAT_TICKET_CAPACITY_EXCEEDED');
+  }
+  consumedTicketExpiries.set(tNonce, expiryMs);
+}
+
 export function verifyAndClampCombatSubmission({
   accountId,
   claimedDamage,
@@ -78,6 +89,7 @@ export function verifyAndClampCombatSubmission({
   authoritativeRelicBonusMult = 1.0,
   authoritativeStreakMult = 1.0,
   authoritativePreRaidBonus = 0,
+  deferNonceCommit = false,
   nowMs = Date.now(),
 }) {
   if (typeof accountId !== 'string' || !/^0x[0-9a-fA-F]{40}$/.test(accountId)) {
@@ -218,13 +230,16 @@ export function verifyAndClampCombatSubmission({
     throw new Error('ANTI_CHEAT_NON_INTEGER_RESULT');
   }
 
-  // 3. Consume single-use ticket ONLY AFTER all checks pass (TTL = issuedMs + MAX_TICKET_AGE_MS + 30s)
+  // 3. Consume single-use ticket ONLY AFTER all checks pass (or defer until session quota check passes: Q4M-V58-46)
   const expiryMs = issuedMs + MAX_TICKET_AGE_MS + 30_000;
-  consumedTicketExpiries.set(tNonce, expiryMs);
+  if (!deferNonceCommit) {
+    consumedTicketExpiries.set(tNonce, expiryMs);
+  }
 
   return {
     verifiedDamage: bounded,
     ticketNonce: tNonce,
+    ticketIssuedAtMs: issuedMs,
     ticketExpiresAtMs: expiryMs,
     attestationMode: 'hmac-ticket+combat-physics',
     strikesVerified: combatLog.length,

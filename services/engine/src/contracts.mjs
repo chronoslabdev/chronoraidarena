@@ -258,6 +258,7 @@ async function ethCallUint256Quorum(rpcUrls, to, data) {
 }
 
 const relicPowerCache = new Map();
+const inFlightRelicCalls = new Map();
 let cachedVaultOverview = null;
 let cachedVaultOverviewTs = 0;
 
@@ -318,64 +319,83 @@ export async function fetchPlayerRelicPower({
   }
   const cacheKey = `${net.chainId}:${player.toLowerCase()}:${relicId}`;
   const now = Date.now();
+  // Q4M-V58-12 & Q4M-V58-42 Fix: Enforce 10s minimum refresh floor even on forceRefresh=true, coalesce concurrent RPCs, and return defensive clone of frozen entry
+  const minTtlMs = forceRefresh ? 10_000 : 30_000;
   const hit = relicPowerCache.get(cacheKey);
-  if (!forceRefresh && hit && now - hit.ts < 30_000) return hit.val;
+  if (hit && now - hit.ts < minTtlMs) return structuredClone(hit.val);
 
-  try {
-    const idWord = BigInt(relicId).toString(16).padStart(64, '0');
-    const calls = [
-      ethCallUint256Quorum(
-        rpcList,
-        relicAddress,
-        CONTRACT_SELECTORS.relicPower + padAddrWord(player) + idWord
-      ),
-    ];
-    if (chronoAddress) {
-      calls.push(
+  const pending = inFlightRelicCalls.get(cacheKey);
+  if (pending) {
+    const sharedVal = await pending;
+    return structuredClone(sharedVal);
+  }
+
+  const rpcTask = (async () => {
+    try {
+      const idWord = BigInt(relicId).toString(16).padStart(64, '0');
+      const calls = [
         ethCallUint256Quorum(
           rpcList,
-          chronoAddress,
-          CONTRACT_SELECTORS.overdriveLevel + padAddrWord(player)
+          relicAddress,
+          CONTRACT_SELECTORS.relicPower + padAddrWord(player) + idWord
         ),
-        ethCallUint256Quorum(
-          rpcList,
-          chronoAddress,
-          CONTRACT_SELECTORS.chronoBalanceOf + padAddrWord(player)
-        )
-      );
+      ];
+      if (chronoAddress) {
+        calls.push(
+          ethCallUint256Quorum(
+            rpcList,
+            chronoAddress,
+            CONTRACT_SELECTORS.overdriveLevel + padAddrWord(player)
+          ),
+          ethCallUint256Quorum(
+            rpcList,
+            chronoAddress,
+            CONTRACT_SELECTORS.chronoBalanceOf + padAddrWord(player)
+          )
+        );
+      }
+      const [raw, rawOverdrive = 0n, rawChronoBal = 0n] = await Promise.all(calls);
+      const clampedPower = Number(raw > 5n ? 5n : raw);
+      const clampedOverdrive = Number(rawOverdrive > 5n ? 5n : rawOverdrive);
+      const beaconHolderActive = rawChronoBal >= 500_000_000_000_000_000_000n;
+      const beaconBonus = beaconHolderActive ? 0.10 : 0;
+      const val = Object.freeze({
+        relicId,
+        power: clampedPower,
+        relicBonusMoves: clampedPower * 5,
+        chronoOverdriveLevel: clampedOverdrive,
+        beaconHolderActive,
+        chronoBalanceWhole: Number(rawChronoBal / 1_000_000_000_000_000_000n),
+        bonusMult: Number((1 + 0.08 * clampedPower + 0.05 * clampedOverdrive + beaconBonus).toFixed(2)),
+      });
+      boundedMapSet(relicPowerCache, cacheKey, { ts: Date.now(), val }, 30_000);
+      return val;
+    } catch {
+      return Object.freeze({
+        relicId,
+        power: 0,
+        relicBonusMoves: 0,
+        chronoOverdriveLevel: 0,
+        beaconHolderActive: false,
+        chronoBalanceWhole: 0,
+        bonusMult: 1.0,
+      });
     }
-    const [raw, rawOverdrive = 0n, rawChronoBal = 0n] = await Promise.all(calls);
-    const clampedPower = Number(raw > 5n ? 5n : raw < 0n ? 0n : raw);
-    const clampedOverdrive = Number(rawOverdrive > 5n ? 5n : rawOverdrive < 0n ? 0n : rawOverdrive);
-    const beaconHolderActive = rawChronoBal >= 500_000_000_000_000_000_000n;
-    const beaconBonus = beaconHolderActive ? 0.10 : 0;
-    const val = {
-      relicId,
-      power: clampedPower,
-      relicBonusMoves: clampedPower * 5,
-      chronoOverdriveLevel: clampedOverdrive,
-      beaconHolderActive,
-      chronoBalanceWhole: Number(rawChronoBal / 1_000_000_000_000_000_000n),
-      bonusMult: Number((1 + 0.08 * clampedPower + 0.05 * clampedOverdrive + beaconBonus).toFixed(2)),
-    };
-    boundedMapSet(relicPowerCache, cacheKey, { ts: now, val }, 30_000);
-    return val;
-  } catch {
-    return {
-      relicId,
-      power: 0,
-      relicBonusMoves: 0,
-      chronoOverdriveLevel: 0,
-      beaconHolderActive: false,
-      chronoBalanceWhole: 0,
-      bonusMult: 1.0,
-    };
+  })();
+
+  inFlightRelicCalls.set(cacheKey, rpcTask);
+  try {
+    const resolvedVal = await rpcTask;
+    return structuredClone(resolvedVal);
+  } finally {
+    inFlightRelicCalls.delete(cacheKey);
   }
 }
 
 let cachedAirdropGlobal = null;
 let cachedAirdropGlobalTs = 0;
-const walletAirdropCache = new Map(); // Per-wallet 20s LRU cache (Q4M-FE-15 RPC amplification guard)
+const walletAirdropCache = new Map(); // Per-wallet 20s LRU cache (Q4M-FE-15 & Q4M-V58-12 RPC amplification guard)
+const inFlightAirdropCalls = new Map();
 
 export async function fetchChronoAirdropEligibility({
   liveContracts = {},
@@ -386,15 +406,21 @@ export async function fetchChronoAirdropEligibility({
   const hasValidWallet = /^0x[0-9a-fA-F]{40}$/.test(String(wallet || '').trim());
   const cleanWallet = hasValidWallet ? String(wallet).trim() : '';
   const now = Date.now();
-  if (!forceRefresh && !hasValidWallet && cachedAirdropGlobal && now - cachedAirdropGlobalTs < 30_000) {
+  const globalTtlMs = forceRefresh ? 10_000 : 30_000;
+  const walletTtlMs = forceRefresh ? 10_000 : 20_000;
+  if (!hasValidWallet && cachedAirdropGlobal && now - cachedAirdropGlobalTs < globalTtlMs) {
     return structuredClone(cachedAirdropGlobal);
   }
-  if (!forceRefresh && hasValidWallet) {
-    const wKey = `${cleanWallet.toLowerCase()}:${hasReferrer ? 1 : 0}`;
+  const wKey = hasValidWallet ? `${cleanWallet.toLowerCase()}:${hasReferrer ? 1 : 0}` : 'global';
+  if (hasValidWallet) {
     const hit = walletAirdropCache.get(wKey);
-    if (hit && now - hit.ts < 20_000) {
+    if (hit && now - hit.ts < walletTtlMs) {
       return structuredClone(hit.val);
     }
+  }
+  const pendingAirdrop = inFlightAirdropCalls.get(wKey);
+  if (pendingAirdrop) {
+    return structuredClone(await pendingAirdrop);
   }
 
   const mode = resolveActiveNetworkMode(liveContracts);
@@ -533,35 +559,38 @@ export async function fetchChronoAirdropEligibility({
     return out;
   }
 
-  const [kaia, sonic] = await Promise.all(targets.map(inspectChain));
-  const payload = {
-    token: {
-      name: 'ChronoRaid Shard',
-      symbol: 'CHRONO',
-      decimals: 18,
-      fixedMaxSupply: '100,000,000 CHRONO',
-      airdropEscrowShare: '40% (40,000,000 CHRONO per chain)',
-      founding100Allocation: '12,500 CHRONO (5x Vanguard Multiplier)',
-      standardAllocation: '2,500 CHRONO',
-      twoSidedReferralBonus: '+2,500 CHRONO Inviter & +2,500 CHRONO Friend',
-      utilitySink: '500 CHRONO burn = +5% Permanent Raid Damage Overdrive (up to +25%)',
-    },
-    wallet: cleanWallet,
-    chains: { kaia, sonic },
-  };
-  if (!hasValidWallet) {
-    cachedAirdropGlobal = payload;
-    cachedAirdropGlobalTs = Date.now();
-  } else {
-    if (walletAirdropCache.size >= 512) {
-      walletAirdropCache.delete(walletAirdropCache.keys().next().value);
+  const runInspection = (async () => {
+    const [kaia, sonic] = await Promise.all(targets.map(inspectChain));
+    const payload = {
+      token: {
+        name: 'ChronoRaid Shard',
+        symbol: 'CHRONO',
+        decimals: 18,
+        fixedMaxSupply: '100,000,000 CHRONO',
+        airdropEscrowShare: '40% (40,000,000 CHRONO per chain)',
+        founding100Allocation: '12,500 CHRONO (5x Vanguard Multiplier)',
+        standardAllocation: '2,500 CHRONO',
+        twoSidedReferralBonus: '+2,500 CHRONO Inviter & +2,500 CHRONO Friend',
+        utilitySink: '500 CHRONO burn = +5% Permanent Raid Damage Overdrive (up to +25%)',
+      },
+      wallet: cleanWallet,
+      chains: { kaia, sonic },
+    };
+    if (!hasValidWallet) {
+      cachedAirdropGlobal = payload;
+      cachedAirdropGlobalTs = Date.now();
+    } else {
+      boundedMapSet(walletAirdropCache, wKey, { ts: Date.now(), val: payload }, 20_000);
     }
-    walletAirdropCache.set(`${cleanWallet.toLowerCase()}:${hasReferrer ? 1 : 0}`, {
-      ts: Date.now(),
-      val: payload,
-    });
+    return payload;
+  })();
+
+  inFlightAirdropCalls.set(wKey, runInspection);
+  try {
+    return structuredClone(await runInspection);
+  } finally {
+    inFlightAirdropCalls.delete(wKey);
   }
-  return structuredClone(payload);
 }
 
 export async function fetchLiveOnChainVaultState({ liveContracts = {}, player = '' } = {}) {

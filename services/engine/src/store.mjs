@@ -257,6 +257,9 @@ export function createGameStore({ forceMemory = false } = {}) {
   const memVouchers = new Map();
   const memConsumedTickets = new Map();
   const memConsumedPassTxs = new Set();
+  const memConsumedRelicTxs = new Set();
+  const memTgUserBindings = new Map();
+  const memDailySponsoredCounts = new Map();
   let memTicketHmacSecret = '';
   const memLeaderboard = new Map([
     ['seoul', { handle: 'Seoul Blade #8217', chain: 'kaia', damage: 14820, referrals: 4 }],
@@ -389,18 +392,34 @@ export function createGameStore({ forceMemory = false } = {}) {
           session_token_sha256: '',
           sponsored_moves_used: 0,
           bonus_free_moves: 0,
+          relic_bonus_moves: 0,
           claimed_quests: [],
           season_pass_active: false,
           pact_inviter: '',
           pact_partners_count: 0,
           pact_bonus_awarded: false,
           payout_wallet: '',
+          wallet_ownership_verified: false,
+          tg_user_id: '',
+          tg_username: '',
           physics_verified_raids: 0,
           raid_streak_days: 0,
           last_raid_utc_date: '',
           pre_raid_bonus_dmg: 0,
         }
       );
+    },
+
+    async sessionExists(accountId) {
+      const cleanId = String(accountId || '').toLowerCase();
+      if (!/^0x[0-9a-f]{40}$/.test(cleanId)) return false;
+      if (useCloud) {
+        await ensureCloudSeeded();
+        const doc = await fsGet(`sessions/${cleanId}`);
+        return Boolean(doc && (doc.onboarded_at || doc.session_token_sha256));
+      }
+      const m = memSessions.get(cleanId) || memSessions.get(accountId);
+      return Boolean(m && (m.onboarded_at || m.session_token_sha256));
     },
 
     async saveSession(accountId, sessionObj, _precond = null) {
@@ -412,15 +431,22 @@ export function createGameStore({ forceMemory = false } = {}) {
       const passActive = Boolean(sessionObj.season_pass_active);
       const firstRaidAt =
         sessionObj.first_raid_at || (usedMoves > 0 || passActive ? nowIso : '');
+      const normalizedSurface =
+        sessionObj.surface === 'telegram_miniapp'
+          ? 'telegram_miniapp'
+          : sessionObj.surface === 'cli'
+            ? 'cli'
+            : 'web';
       const clean = {
         account_id: accountId,
         session_token_sha256: String(sessionObj.session_token_sha256 || ''),
         handle: sanitizeStoredHandle(sessionObj.handle),
         chain: sessionObj.chain === 'kaia' ? 'kaia' : (sessionObj.chain === 'sonic' ? 'sonic' : ''),
-        surface: sessionObj.surface === 'telegram_miniapp' ? 'telegram_miniapp' : 'web',
+        surface: normalizedSurface,
         is_bot: Boolean(sessionObj.is_bot),
         sponsored_moves_used: usedMoves,
         bonus_free_moves: safeInt(sessionObj.bonus_free_moves, 0, 11, 0),
+        relic_bonus_moves: safeInt(sessionObj.relic_bonus_moves, 0, 25, 0),
         claimed_quests_json: JSON.stringify(claimedArr),
         season_pass_active: passActive,
         pact_inviter: /^0x[0-9a-fA-F]{40}$/.test(String(sessionObj.pact_inviter || ''))
@@ -431,6 +457,11 @@ export function createGameStore({ forceMemory = false } = {}) {
         payout_wallet: /^0x[0-9a-fA-F]{40}$/.test(String(sessionObj.payout_wallet || ''))
           ? String(sessionObj.payout_wallet)
           : '',
+        wallet_ownership_verified: Boolean(sessionObj.wallet_ownership_verified),
+        tg_user_id: /^\d{3,20}$/.test(String(sessionObj.tg_user_id || ''))
+          ? String(sessionObj.tg_user_id)
+          : '',
+        tg_username: sanitizeStoredHandle(sessionObj.tg_username || ''),
         physics_verified_raids: safeInt(sessionObj.physics_verified_raids, 0, 1_000_000, 0),
         raid_streak_days: safeInt(sessionObj.raid_streak_days, 0, 365, 0),
         last_raid_utc_date: /^\d{4}-\d{2}-\d{2}$/.test(String(sessionObj.last_raid_utc_date || ''))
@@ -508,7 +539,7 @@ export function createGameStore({ forceMemory = false } = {}) {
       });
     },
 
-    async bindPayoutWallet({ accountId, handle, chain = 'sonic', payoutWallet }) {
+    async bindPayoutWallet({ accountId, handle, chain = 'sonic', payoutWallet, ownershipVerified = false }) {
       const validWallet = /^0x[0-9a-fA-F]{40}$/.test(String(payoutWallet || '')) ? String(payoutWallet) : '';
       if (!validWallet) throw new Error('INVALID_EVM_PAYOUT_WALLET');
       let effHandle = 'Raider';
@@ -523,12 +554,14 @@ export function createGameStore({ forceMemory = false } = {}) {
           handle: effHandle,
           chain: effChain,
           payout_wallet: validWallet,
+          wallet_ownership_verified: Boolean(sess.wallet_ownership_verified || ownershipVerified),
         };
       });
 
-      // Q4M-FE-01 Fix: Key leaderboard rows by authenticated accountId (and verify account_id ownership + first-write-immutable payout_wallet on legacy handle rows!)
+      // Q4M-FE-01 & Q4M-V58-11 Fix: Key leaderboard rows by authenticated accountId and track verified ownership / probe status
       const acctDocId = docIdForAccount(accountId, effHandle);
       const legacyDocId = docIdForHandle(effHandle);
+      const isProbeSess = Boolean(updatedSess.is_bot || updatedSess.surface === 'cli');
       if (useCloud) {
         await ensureCloudSeeded();
         const existingAcct = await fsGet(`leaderboard/${acctDocId}`);
@@ -543,6 +576,8 @@ export function createGameStore({ forceMemory = false } = {}) {
             ...targetEntry,
             account_id: accountId,
             payout_wallet: validWallet,
+            wallet_ownership_verified: Boolean(targetEntry.wallet_ownership_verified || updatedSess.wallet_ownership_verified),
+            is_probe: Boolean(targetEntry.is_probe || isProbeSess),
             updated_at: new Date().toISOString(),
           });
         }
@@ -555,7 +590,13 @@ export function createGameStore({ forceMemory = false } = {}) {
           if (targetEntry.payout_wallet && String(targetEntry.payout_wallet).toLowerCase() !== validWallet.toLowerCase()) {
             throw new Error('PAYOUT_WALLET_ALREADY_LOCKED');
           }
-          memLeaderboard.set(targetId, { ...targetEntry, account_id: accountId, payout_wallet: validWallet });
+          memLeaderboard.set(targetId, {
+            ...targetEntry,
+            account_id: accountId,
+            payout_wallet: validWallet,
+            wallet_ownership_verified: Boolean(targetEntry.wallet_ownership_verified || updatedSess.wallet_ownership_verified),
+            is_probe: Boolean(targetEntry.is_probe || isProbeSess),
+          });
         }
       }
       return updatedSess;
@@ -616,7 +657,7 @@ export function createGameStore({ forceMemory = false } = {}) {
       return intent;
     },
 
-    async recordDamage({ accountId = '', handle, chain, damage, payoutWallet = '', raidDay = 0 }) {
+    async recordDamage({ accountId = '', handle, chain, damage, payoutWallet = '', walletOwnershipVerified = false, isProbe = false, raidDay = 0 }) {
       const acctDocId = docIdForAccount(accountId, handle);
       const legacyDocId = docIdForHandle(handle);
       const validWallet = /^0x[0-9a-fA-F]{40}$/.test(payoutWallet) ? payoutWallet : '';
@@ -643,6 +684,8 @@ export function createGameStore({ forceMemory = false } = {}) {
           last_raid_day: Number(raidDay || existing.last_raid_day || 0),
           referrals: Number(existing.referrals || 0),
           payout_wallet: lockedWallet,
+          wallet_ownership_verified: Boolean(existing.wallet_ownership_verified || walletOwnershipVerified),
+          is_probe: Boolean(existing.is_probe || isProbe),
           updated_at: new Date().toISOString(),
         };
         await fsSet(`leaderboard/${targetId}`, updated);
@@ -669,6 +712,8 @@ export function createGameStore({ forceMemory = false } = {}) {
         damage: existing.damage + damage,
         last_raid_day: Number(raidDay || existing.last_raid_day || 0),
         payout_wallet: lockedWallet,
+        wallet_ownership_verified: Boolean(existing.wallet_ownership_verified || walletOwnershipVerified),
+        is_probe: Boolean(existing.is_probe || isProbe),
       };
       memLeaderboard.set(targetId, updated);
       return updated;
@@ -804,18 +849,25 @@ export function createGameStore({ forceMemory = false } = {}) {
       if (memConsumedTickets.has(cleanNonce)) {
         throw new Error('ANTI_CHEAT_REPLAY_BLOCKED: Raid ticket already settled');
       }
-      memConsumedTickets.set(cleanNonce, expiresAtMs);
       if (useCloud) {
-        const existing = await fsGet(`consumed_raid_tickets/${cleanNonce}`);
-        if (existing) {
-          throw new Error('ANTI_CHEAT_REPLAY_BLOCKED: Raid ticket already settled');
+        try {
+          await fsSetWithPrecondition(
+            `consumed_raid_tickets/${cleanNonce}`,
+            {
+              nonce: cleanNonce,
+              expires_at_ms: Number(expiresAtMs),
+              consumed_at: new Date().toISOString(),
+            },
+            { exists: false }
+          );
+        } catch (err) {
+          if (err && err.isPrecondition) {
+            throw new Error('ANTI_CHEAT_REPLAY_BLOCKED: Raid ticket already settled');
+          }
+          throw err;
         }
-        await fsSet(`consumed_raid_tickets/${cleanNonce}`, {
-          nonce: cleanNonce,
-          expires_at_ms: Number(expiresAtMs),
-          consumed_at: new Date().toISOString(),
-        });
       }
+      memConsumedTickets.set(cleanNonce, expiresAtMs);
     },
 
     async consumeSeasonPassTxHash(txHash, accountId, chainId) {
@@ -823,16 +875,108 @@ export function createGameStore({ forceMemory = false } = {}) {
       if (!/^0x[0-9a-f]{64}$/.test(cleanTx)) throw new Error('INVALID_PASS_TX_HASH');
       if (memConsumedPassTxs.has(cleanTx)) throw new Error('PASS_TX_ALREADY_CONSUMED');
       if (useCloud) {
-        const existing = await fsGet(`consumed_pass_txs/${cleanTx}`);
-        if (existing) throw new Error('PASS_TX_ALREADY_CONSUMED');
-        await fsSet(`consumed_pass_txs/${cleanTx}`, {
-          tx_hash: cleanTx,
-          account_id: accountId,
-          chain_id: Number(chainId),
-          consumed_at: new Date().toISOString(),
-        });
+        try {
+          await fsSetWithPrecondition(
+            `consumed_pass_txs/${cleanTx}`,
+            {
+              tx_hash: cleanTx,
+              account_id: accountId,
+              chain_id: Number(chainId),
+              consumed_at: new Date().toISOString(),
+            },
+            { exists: false }
+          );
+        } catch (err) {
+          if (err && err.isPrecondition) throw new Error('PASS_TX_ALREADY_CONSUMED');
+          throw err;
+        }
       }
       memConsumedPassTxs.add(cleanTx);
+    },
+
+    async consumeRelicTxHash(txHash, accountId, chainId) {
+      const cleanTx = String(txHash || '').toLowerCase();
+      if (!/^0x[0-9a-f]{64}$/.test(cleanTx)) throw new Error('INVALID_RELIC_TX_HASH');
+      if (memConsumedRelicTxs.has(cleanTx)) throw new Error('RELIC_TX_ALREADY_CONSUMED');
+      if (useCloud) {
+        try {
+          await fsSetWithPrecondition(
+            `consumed_relic_txs/${cleanTx}`,
+            {
+              tx_hash: cleanTx,
+              account_id: accountId,
+              chain_id: Number(chainId),
+              consumed_at: new Date().toISOString(),
+            },
+            { exists: false }
+          );
+        } catch (err) {
+          if (err && err.isPrecondition) throw new Error('RELIC_TX_ALREADY_CONSUMED');
+          throw err;
+        }
+      }
+      memConsumedRelicTxs.add(cleanTx);
+    },
+
+    async bindVerifiedTelegramUser(tgUserId, accountId) {
+      const cleanTgId = String(tgUserId || '').trim();
+      const cleanAcct = String(accountId || '').trim().toLowerCase();
+      if (!/^\d{3,20}$/.test(cleanTgId) || !/^0x[0-9a-f]{40}$/.test(cleanAcct)) return false;
+      if (useCloud) {
+        await ensureCloudSeeded();
+        const existing = await fsGet(`tg_user_bindings/${cleanTgId}`);
+        if (existing && existing.account_id && String(existing.account_id).toLowerCase() !== cleanAcct) {
+          return false;
+        }
+        if (!existing) {
+          try {
+            await fsSetWithPrecondition(
+              `tg_user_bindings/${cleanTgId}`,
+              { tg_user_id: cleanTgId, account_id: cleanAcct, bound_at: new Date().toISOString() },
+              { exists: false }
+            );
+          } catch (err) {
+            if (err && err.isPrecondition) return false;
+            throw err;
+          }
+        }
+        return true;
+      }
+      const prev = memTgUserBindings.get(cleanTgId);
+      if (prev && prev !== cleanAcct) return false;
+      memTgUserBindings.set(cleanTgId, cleanAcct);
+      return true;
+    },
+
+    async reserveGlobalDailySponsoredMove(maxDaily = 5000) {
+      const utcDay = new Date().toISOString().slice(0, 10);
+      const curMem = memDailySponsoredCounts.get(utcDay) || 0;
+      if (curMem >= maxDaily) return false;
+      if (useCloud) {
+        await ensureCloudSeeded();
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const meta = await fsGetWithMeta(`daily_sponsored_caps/${utcDay}`);
+          const count = meta.exists && meta.data ? Number(meta.data.count || 0) : 0;
+          if (count >= maxDaily) {
+            memDailySponsoredCounts.set(utcDay, count);
+            return false;
+          }
+          try {
+            await fsSetWithPrecondition(
+              `daily_sponsored_caps/${utcDay}`,
+              { utc_day: utcDay, count: count + 1, updated_at: new Date().toISOString() },
+              { exists: meta.exists, updateTime: meta.updateTime }
+            );
+            memDailySponsoredCounts.set(utcDay, count + 1);
+            return true;
+          } catch (err) {
+            if (err && err.isPrecondition && attempt < 2) continue;
+            throw err;
+          }
+        }
+      }
+      memDailySponsoredCounts.set(utcDay, curMem + 1);
+      return true;
     },
 
     async getContractsState() {
