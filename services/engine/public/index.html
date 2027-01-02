@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChronoRaid Arena — 90-Second AI Boss Raids (Kaia × Sonic)</title>
+  <meta name="description" content="90-Second AI World Boss Raids across Kaia &amp; Sonic. Zero gas popups, 81% daily bounty pool, and 15% instant same-block on-chain referrals." />
+  <link rel="canonical" href="https://chronoraid.com/" />
+  <link rel="alternate" hreflang="en" href="https://chronoraid.com/" />
+  <link rel="alternate" hreflang="ko" href="https://chronoraid.com/ko" />
+  <link rel="alternate" hreflang="ja" href="https://chronoraid.com/ja" />
+  <link rel="alternate" hreflang="vi" href="https://chronoraid.com/vi" />
+  <link rel="alternate" hreflang="x-default" href="https://chronoraid.com/" />
+  <link rel="icon" type="image/png" href="/logo-200.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="alternate" type="application/rss+xml" title="ChronoRaid LiveOps Feed" href="/feed.xml" />
+  <script type="application/ld+json" nonce="__CSP_NONCE__">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "ChronoRaid Arena",
+    "url": "https://chronoraid.com/",
+    "image": "https://chronoraid.com/og-banner.jpg",
+    "description": "90-Second Chain-Abstracted AI World Boss Raid RPG on Kaia Mainnet (8217) and Sonic Mainnet (146). Dual-AI Audited (Qwen 4Max + Gemini + 10k Foundry Fuzz). 81% Daily Bounty Pool and 15% instant same-block on-chain referral payouts.",
+    "genre": ["Action RPG", "Boss Raid", "Web3 Mini-App"],
+    "playMode": "MultiPlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web, Telegram Mini App, iOS, Android",
+    "author": { "@type": "Organization", "name": "ChronosLabs", "url": "https://chronoraid.com/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ChronoRaid Arena" />
+  <meta property="og:url" content="https://chronoraid.com/" />
+  <meta property="og:title" content="ChronoRaid Arena ⚡ 90-Second AI Boss Raids (Kaia × Sonic)" />
+  <meta property="og:description" content="0 Gas Popups • 81% Daily Bounty Pool • 15% Instant Same-Block On-Chain Referrals via ArenaVault.sol." />
+  <meta property="og:image" content="https://chronoraid.com/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@chronoraidarena" />
+  <meta name="twitter:title" content="ChronoRaid Arena ⚡ 90-Second AI Boss Raids (Kaia × Sonic)" />
+  <meta name="twitter:description" content="0 Gas Popups • 81% Daily Bounty Pool • 15% Instant Same-Block On-Chain Referrals." />
+  <meta name="twitter:image" content="https://chronoraid.com/og-banner.jpg" />
+  <script src="https://telegram.org/js/telegram-web-app.js" nonce="__CSP_NONCE__"></script>
+  <style>
+    :root {
+      --bg: #070913;
+      --panel: #101528;
+      --panel-border: rgba(124, 92, 255, 0.28);
+      --accent: #7c5cff;
+      --accent-glow: rgba(124, 92, 255, 0.45);
+      --cyan: #18e0d9;
+      --gold: #ffb830;
+      --danger: #ff496c;
+      --success: #20e395;
+      --text: #eef1ff;
+      --muted: #95a0c6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1a1740 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* Above-the-fold /airdrop conversion layout (v045): renders 0x Airdrop Checker #1 at t=0ms with zero scroll delay */
+    .phone-frame.airdrop-first .topbar { order: -10; }
+    .phone-frame.airdrop-first #pactInviteBanner { order: -9; }
+    .phone-frame.airdrop-first #airdropPortalCard {
+      order: -8;
+      border-width: 1.5px;
+      box-shadow: 0 12px 36px rgba(32, 227, 149, 0.25);
+    }
+    .phone-frame.airdrop-first #topAirdropJumpCard { display: none; }
+    .airdrop-quick-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .quick-step-btn {
+      background: linear-gradient(90deg, rgba(124, 92, 255, 0.24), rgba(24, 224, 217, 0.18));
+      border: 1px solid rgba(24, 224, 217, 0.55);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .quick-step-btn.done {
+      background: rgba(32, 227, 149, 0.2);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .airdrop-play-first-box {
+      margin-bottom: 9px;
+      padding: 9px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(32, 227, 149, 0.16), rgba(124, 92, 255, 0.24));
+      border: 1.5px solid rgba(32, 227, 149, 0.72);
+      box-shadow: 0 6px 20px rgba(32, 227, 149, 0.18);
+      text-align: center;
+    }
+    .airdrop-hero-strike-btn {
+      width: 100%;
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 184, 48, 0.85);
+      background: linear-gradient(90deg, #20e395, #18e0d9);
+      color: #04131a;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(24, 224, 217, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .airdrop-hero-strike-btn:active {
+      transform: scale(0.98);
+    }
+    .airdrop-hero-strike-btn.unlocked {
+      background: rgba(32, 227, 149, 0.22);
+      border-color: var(--success);
+      color: var(--success);
+      box-shadow: none;
+    }
+    .airdrop-play-first-sub {
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: #e6eeff;
+      line-height: 1.35;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(24, 224, 217, 0.55);
+      box-shadow: 0 0 14px rgba(124, 92, 255, 0.5);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-sub {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lore-hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(124, 92, 255, 0.38);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+      background: #090d1d;
+    }
+    .lore-hero-img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.12) contrast(1.06);
+    }
+    .lore-hero-overlay {
+      position: absolute;
+      inset: 0;
+      height: 76px;
+      background: linear-gradient(180deg, rgba(7,9,19,0.18) 0%, rgba(7,9,19,0.88) 88%, #090d1d 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 8px 10px;
+    }
+    .mainnet-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(16, 21, 40, 0.85);
+      border: 1px solid rgba(32, 227, 149, 0.55);
+      color: var(--success);
+      backdrop-filter: blur(6px);
+    }
+    .chronicle-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(16, 21, 40, 0.82);
+      border: 1px solid rgba(255, 184, 48, 0.45);
+      color: var(--gold);
+      backdrop-filter: blur(6px);
+    }
+    .lore-body {
+      padding: 7px 11px 9px;
+      background: linear-gradient(180deg, #090d1d 0%, var(--panel) 100%);
+    }
+    .quick-quest-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .quick-pill-btn {
+      background: linear-gradient(90deg, rgba(24,224,217,0.14), rgba(124,92,255,0.18));
+      border: 1px solid rgba(24,224,217,0.45);
+      color: #fff;
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .victory-modal {
+      display: none;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(32,227,149,0.16), rgba(124,92,255,0.24));
+      border: 1px solid rgba(32,227,149,0.6);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+    }
+    .victory-modal.open { display: block; }
+    .victory-relic-box {
+      margin-bottom: 8px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(24,224,217,0.16), rgba(255,184,48,0.14));
+      border: 1px solid rgba(24,224,217,0.62);
+      text-align: center;
+    }
+    .victory-relic-btn {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,184,48,0.8);
+      background: linear-gradient(90deg, #ffb830, #18e0d9);
+      color: #05131a;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .victory-relic-btn.forged {
+      background: rgba(32,227,149,0.22);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .victory-relic-sub {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #e6eeff;
+      line-height: 1.3;
+    }
+    .lore-quote {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #d6defa;
+      font-style: italic;
+      border-left: 2px solid var(--cyan);
+      padding-left: 9px;
+    }
+    .codex-toggle {
+      margin-top: 8px;
+      background: rgba(124, 92, 255, 0.12);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      color: var(--cyan);
+      width: 100%;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .codex-drawer {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .codex-drawer.open { display: block; }
+    .codex-pillar { margin-bottom: 6px; }
+    .codex-pillar strong { color: var(--gold); }
+    .rail-pill {
+      font-size: 11px;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+    .pool-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 3px; color: var(--gold); }
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.green { color: var(--success); }
+
+    /* Boss Arena */
+    .arena {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, rgba(124,92,255,0.25), rgba(10,14,28,0.95) 72%);
+    }
+    .boss-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .boss-name { font-size: 17px; font-weight: 800; }
+    .weakness-tag {
+      font-size: 11px;
+      background: rgba(24, 224, 217, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(24, 224, 217, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hp-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--danger), #ff8a4c);
+      width: 85%;
+      transition: width 0.25s ease;
+    }
+    .hp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .boss-lore-line {
+      font-size: 11px;
+      color: #b7c2ea;
+      font-style: italic;
+      margin-top: 5px;
+      text-align: center;
+    }
+    .boss-stage {
+      height: 184px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 8px 0;
+    }
+    .boss-core {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 45deg, var(--accent), var(--cyan), var(--gold), var(--danger), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 42px var(--accent-glow), inset 0 0 18px rgba(24, 224, 217, 0.35);
+      animation: floatBoss 2.6s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, filter 0.08s ease;
+    }
+    .boss-core:active { transform: scale(0.92); filter: brightness(1.28); }
+    .boss-core.intro-pulse {
+      box-shadow: 0 0 0 0 rgba(32, 227, 149, 0.72), 0 0 44px var(--accent-glow);
+      animation: floatBoss 2.4s ease-in-out infinite, pulseReticle 1.35s ease-out infinite;
+    }
+    @keyframes pulseReticle {
+      0% { box-shadow: 0 0 0 0 rgba(32, 227, 149, 0.75), 0 0 42px var(--accent-glow); }
+      70% { box-shadow: 0 0 0 18px rgba(32, 227, 149, 0), 0 0 50px rgba(24, 224, 217, 0.55); }
+      100% { box-shadow: 0 0 0 0 rgba(32, 227, 149, 0), 0 0 42px var(--accent-glow); }
+    }
+    .intro-strike-prompt {
+      display: none;
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(95deg, rgba(32, 227, 149, 0.2), rgba(24, 224, 217, 0.18), rgba(124, 92, 255, 0.25));
+      border: 1.5px solid var(--success);
+      box-shadow: 0 6px 22px rgba(32, 227, 149, 0.22);
+      cursor: pointer;
+      text-align: center;
+      animation: introBounce 1.6s ease-in-out infinite;
+    }
+    .intro-strike-prompt.open { display: block; }
+    .intro-strike-headline {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+    .intro-strike-sub {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .podium-fomo-bar {
+      background: linear-gradient(90deg, rgba(255, 184, 48, 0.16), rgba(32, 227, 149, 0.15));
+      border: 1px solid rgba(255, 184, 48, 0.55);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .podium-fomo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .podium-fomo-sub {
+      font-size: 10.5px;
+      color: #e4ecff;
+      line-height: 1.35;
+    }
+    .pact-invite-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(24, 224, 217, 0.18), rgba(124, 92, 255, 0.22));
+      border: 1px solid var(--cyan);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .pact-invite-banner.open { display: block; }
+    .wallet-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .audit-trust-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(32, 227, 149, 0.12);
+      border: 1px solid rgba(32, 227, 149, 0.5);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 10.8px;
+      line-height: 1.35;
+    }
+    .audit-trust-link {
+      color: var(--gold);
+      font-weight: 800;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+    @keyframes introBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    .boss-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #070913;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2px solid rgba(7, 9, 19, 0.9);
+    }
+    .boss-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .tap-hint-pill {
+      position: absolute;
+      bottom: 4px;
+      background: rgba(7, 9, 19, 0.84);
+      border: 1px solid rgba(255, 184, 48, 0.55);
+      color: var(--gold);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+    @keyframes floatBoss {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .dmg-pop {
+      position: absolute;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--gold);
+      pointer-events: none;
+      animation: popUp 0.65s ease-out forwards;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.15); }
+    }
+    .timer-combo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.35);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .skill-btn {
+      background: linear-gradient(180deg, #1e2749, #131933);
+      border: 1px solid rgba(124,92,255,0.45);
+      color: #fff;
+      padding: 10px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .skill-btn:active { transform: translateY(1px); background: var(--accent); }
+    .skill-sub { font-size: 10px; color: var(--cyan); font-weight: 600; }
+    .settle-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent), #52a8ff);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .pass-banner {
+      margin-top: 10px;
+      background: linear-gradient(90deg, rgba(255,184,48,0.14), rgba(124,92,255,0.18));
+      border: 1px solid rgba(255,184,48,0.45);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pass-btn {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-toast {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--success);
+      min-height: 17px;
+      text-align: center;
+    }
+
+    /* Waitlist & 15% Referral */
+    .section-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .section-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+    .input-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .inp {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 9px 10px;
+      color: #fff;
+      font-size: 13px;
+    }
+    .ref-box {
+      background: rgba(32, 227, 149, 0.1);
+      border: 1px dashed var(--success);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11px;
+      word-break: break-all;
+      display: none;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    /* Leaderboard */
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .chain-dot {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .preview-switch {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding-bottom: 10px;
+    }
+    .preview-switch a { color: var(--cyan); cursor: pointer; text-decoration: underline; margin: 0 4px; }
+    .bulletin-box {
+      background: rgba(124, 92, 255, 0.1);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 9px;
+    }
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .mini-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .mini-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .web3-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mono-box {
+      margin-top: 8px;
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(24, 224, 217, 0.24);
+      border-radius: 9px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--cyan);
+      word-break: break-all;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Top Bar with Official ChronoRaid Hourglass Emblem -->
+    <div class="topbar">
+      <div class="brand-wrap">
+        <img src="/icon.jpg" alt="ChronoRaid Emblem" class="brand-logo" />
+        <div class="brand">
+          <span class="brand-sub">ChronosLabs • Rift Protocol</span>
+          <span class="brand-title">CHRONORAID ARENA</span>
+          <span class="rail-pill" id="railStatus">Initializing Instant Session...</span>
+        </div>
+      </div>
+      <div class="lang-bar" style="align-items:center;">
+        <a href="https://t.me/ChronoRaidArenaBot?start=web_topbar" target="_blank" rel="noopener noreferrer" class="lang-btn" id="topHeaderTgPill" style="background:rgba(24,224,217,0.18); border-color:rgba(24,224,217,0.62); color:var(--cyan); text-decoration:none;" title="Open in Telegram Mini App (+3 Free Moves)">✈️ TG +3</a>
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ko">KO</button>
+        <button class="lang-btn" data-lang="ja">JA</button>
+        <button class="lang-btn" data-lang="vi">VI</button>
+      </div>
+    </div>
+
+    <!-- Co-Op Raid Pact Summon Banner (shown when arriving via /?pact= or /r/0x...) -->
+    <div class="pact-invite-banner" id="pactInviteBanner">
+      ⚡ Co-Op Temporal Pact Active! Land 1 Free Boss Strike to unlock <span style="color:var(--gold)">1.35x Overdrive + 5 Bonus Moves + 2,500 $CHRONO Friend Bonus</span>!
+    </div>
+
+    <!-- Live Founding 100 $CHRONO Airdrop Jump Strip -->
+    <div class="card" id="topAirdropJumpCard" style="padding:9px 12px; background:linear-gradient(90deg, rgba(124,92,255,0.24), rgba(32,227,149,0.18)); border-color:rgba(32,227,149,0.55); cursor:pointer;">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:900;">
+        <span style="color:var(--success);">🪂 $CHRONO GENESIS AIRDROP LIVE</span>
+        <span style="color:var(--gold);" id="topFoundingSpotsPill">🔥 100/100 5x Spots</span>
+      </div>
+      <div style="font-size:10.5px; color:#e6eeff; margin-top:2px;">
+        Active Sonic &amp; Kaia Wallets claim <strong>12,500 $CHRONO (5x)</strong> + <strong>2,500 $CHRONO</strong> 2-Sided Referrals — <span style="color:var(--cyan); text-decoration:underline;">Check 0x Eligibility ↓</span>
+      </div>
+    </div>
+
+    <!-- Live Pool & Session Strip (Above the Fold) -->
+    <div class="card pool-strip">
+      <div class="stat-box">
+        <div class="stat-label" id="lblPool">Daily Bounty</div>
+        <div class="stat-val" id="valPool">20.25 KAIA+S</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="lblGas">Free Moves</div>
+        <div class="stat-val cyan" id="valMoves">5 / 5</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="lblRefSplit">First-Blood</div>
+        <div class="stat-val green">0.05 Instant</div>
+      </div>
+    </div>
+
+    <!-- 90-Second Boss Raid Arena (#1 Above-the-Fold Focal Point) -->
+    <div class="card arena" id="arenaCard">
+      <div class="podium-fomo-bar" id="podiumFomoBar">
+        <div class="podium-fomo-top">
+          <span id="lblOpenSlotsBadge">🔥 6 / 6 TOP-3 BOUNTY SLOTS OPEN</span>
+          <span id="lblMidnightCountdown" style="color:var(--cyan);">⏳ 00:00 UTC</span>
+        </div>
+        <div class="podium-fomo-sub" id="lblPodiumSub">
+          1 Raid + 0x Wallet locks <strong>#1 Projected Payout (1.0125 KAIA / 1.0125 S)</strong> + <strong>0.01 Gas-Free Drop + 0.05 First-Blood</strong>!
+        </div>
+        <div style="margin-top:5px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08); font-size:10px; color:#c9d8ff; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px;" id="liveExplorerProofStrip">
+          <span>💸 <strong>Verified Mainnet Drops:</strong> 2,000 Holders + 50 KAIA/S Vault</span>
+          <span>
+            <a href="https://sonicscan.org/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b" target="_blank" rel="noopener noreferrer" style="color:var(--success); text-decoration:underline;">SonicScan ↗</a>
+            &nbsp;•&nbsp;
+            <a href="https://kaiascan.io/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); text-decoration:underline;">KaiaScan ↗</a>
+          </span>
+        </div>
+      </div>
+      <div class="boss-header">
+        <div class="boss-name" id="bossName">Solaris Behemoth VI</div>
+        <div class="weakness-tag" id="bossWeakness">Weak: Solar-Flame</div>
+      </div>
+      <div class="hp-track"><div class="hp-fill" id="hpFill"></div></div>
+      <div class="hp-meta">
+        <span id="hpText">214,850 / 250,000 HP</span>
+        <span id="raiderTag">Raider: Connecting...</span>
+      </div>
+      <div class="boss-lore-line" id="bossLoreEpigraph">
+        "Forged in sub-zero temporal stasis — weak to concentrated Solar-Flame &amp; Void strikes."
+      </div>
+
+      <div class="boss-stage" id="bossStage">
+        <div class="boss-core intro-pulse" id="bossCore" title="Tap to Strike!">
+          <div class="boss-inner">
+            <img src="/boss-cryo.jpg" alt="Temporal Rift Warden" class="boss-portrait" id="bossPortraitImg" />
+          </div>
+          <span class="tap-hint-pill" id="lblTapStrike">⚔️ Tap Warden</span>
+        </div>
+      </div>
+
+      <div class="intro-strike-prompt open" id="introStrikePrompt">
+        <div class="intro-strike-headline" id="lblIntroHeadline">⚡ TAP ONCE FOR FREE 3-HIT BOSS COMBO &amp; 12,500 $CHRONO!</div>
+        <div class="intro-strike-sub" id="lblIntroSub">0 Wallet Popups • Instant Global Leaderboard Rank • Founding 100 5x Drop</div>
+      </div>
+
+      <div class="timer-combo">
+        <span>⏱️ <strong id="timerVal">90.0s</strong></span>
+        <span>🔥 <span id="lblBuffered">Raid Damage</span>: <strong id="bufferedDmg" style="color:var(--gold)">0</strong></span>
+        <span>⚡ Combo: <strong id="comboMult" style="color:var(--cyan)">x1.0</strong></span>
+        <button type="button" class="mini-btn" id="btnToggleSfx" style="font-size:10px; padding:3px 7px; border-color:rgba(24,224,217,0.45);" title="Toggle Synth SFX &amp; Haptics">🔊 SFX</button>
+      </div>
+
+      <div class="skills-grid">
+        <button class="skill-btn" id="btnSkillLightning" data-skill="lightning">
+          <span>⚡ Void Bolt</span>
+          <span class="skill-sub">2.0x Crit</span>
+        </button>
+        <button class="skill-btn" id="btnSkillBlade" data-skill="blade">
+          <span>🗡️ Chrono Slash</span>
+          <span class="skill-sub">+0.3x Combo</span>
+        </button>
+        <button class="skill-btn" id="btnSkillNova" data-skill="nova">
+          <span>💥 Nova Burst</span>
+          <span class="skill-sub">Heavy AoE</span>
+        </button>
+      </div>
+
+      <button class="settle-btn" id="btnSettle">
+        Commit On-Chain Raid Burst (Session Key • 0 Popups)
+      </button>
+
+      <div id="armoryStreakBox" style="margin-top:9px; padding:9px 10px; border-radius:11px; background:rgba(16,22,42,0.88); border:1px solid rgba(255,184,48,0.38);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:5px; font-size:11px; font-weight:800; margin-bottom:7px;">
+          <span style="color:var(--gold);" id="lblStreakBadge">🔥 Daily Streak: Day 0 (1.0x → 2.0x D7)</span>
+          <span style="color:var(--cyan);" id="lblArmoryBadge">⚡ Overdrive Lv.0 • 🗡️ Relic Lv.0</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:5px; align-items:center;">
+          <button type="button" class="mini-btn" style="font-size:10.5px; padding:6px 6px; border-color:rgba(255,184,48,0.55); color:var(--gold);" id="btnArenaBurnOverdrive">
+            🔥 Burn 500 CHRONO (+5%)
+          </button>
+          <button type="button" class="mini-btn" style="font-size:10.5px; padding:6px 6px; border-color:rgba(24,224,217,0.55); color:var(--cyan);" id="btnArenaForgeRelic">
+            ⚒️ Forge Relic (+8% &amp; +5 Raids)
+          </button>
+          <a href="/token" class="mini-btn" style="font-size:10.5px; padding:6px 8px; border-color:rgba(32,227,149,0.55); color:var(--success); text-decoration:none; text-align:center;">
+            🪙 $CHRONO ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="pass-banner">
+        <div style="font-size:11px; line-height:1.35;">
+          <strong style="color:var(--gold)" id="lblPassTitle">Season Raider Pass (0.05 KAIA/S)</strong><br/>
+          <span style="color:var(--muted)" id="lblPassDesc">Unlimited Ranked Raids + 81% Bounty Pool Eligibility</span>
+        </div>
+        <button class="pass-btn" id="btnPass">Unlock Pass</button>
+      </div>
+
+      <div class="status-toast" id="statusToast"></div>
+      <div class="victory-modal" id="victoryModal">
+        <div style="font-size:13px; font-weight:900; color:var(--success); margin-bottom:4px;" id="victoryHeadline">
+          🏆 RAID DAMAGE RECORDED ON GLOBAL LEADERBOARD!
+        </div>
+        <div style="font-size:11.5px; color:var(--text); line-height:1.4; margin-bottom:8px;" id="victorySubtext">
+          Bind your <strong>0x EVM Address</strong> to lock a <strong>00:00 UTC Top-3 Mainnet Payout (2.025 KAIA + 2.025 S)</strong> &amp; claim your <strong>0.05 Instant First-Blood Bounty</strong>:
+        </div>
+        <div class="input-row" style="margin-bottom:7px;">
+          <input class="inp" id="inpVictoryWallet" placeholder="0x... EVM Address (Kaia or Sonic)" style="font-size:11.5px; padding:7px 9px;" />
+          <button class="pass-btn" style="background:var(--success); color:#061218;" id="btnLockBounty">
+            🔒 Lock Bounty
+          </button>
+        </div>
+        <div style="font-size:11px; color:var(--gold); margin-bottom:8px; display:none;" id="bountyLockStatus"></div>
+        <button type="button" class="victory-relic-btn" style="display:none; margin-bottom:8px; background:linear-gradient(90deg, #20e395, #ffb830);" id="btnVictoryClaimBounty">
+          💰 Claim Mainnet Bounty Voucher On-Chain Now!
+        </button>
+        <div class="victory-relic-box" id="victoryRelicCtaBox">
+          <button type="button" class="victory-relic-btn" id="btnVictoryForgeRelic">
+            ⚡ Forge 0.001 S / KAIA Relic → +5 Instant Raids &amp; +8% DMG (&lt;$0.0005)
+          </button>
+          <div class="victory-relic-sub" id="lblVictoryRelicSub">
+            Instant +5 Overdrive Raid Refill + Permanent +8% Raid DMG + Qualifies 0x for 12,500 $CHRONO (0 Approvals)
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button class="mini-btn" style="background:rgba(32,227,149,0.22); border-color:var(--success); color:#fff;" id="btnVictoryJumpAirdrop">
+            🪂 Claim 12,500 $CHRONO
+          </button>
+          <button class="mini-btn" style="background:rgba(255,184,48,0.22); border-color:var(--gold); color:#fff;" id="btnVictoryShareReceipt">
+            ⚔️ Co-Op (+2,500 CHRONO)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- $CHRONO Qualified Genesis Airdrop & Active Wallet Eligibility Checker (/airdrop) -->
+    <div class="card" id="airdropPortalCard" style="border-color:rgba(32,227,149,0.62); background:linear-gradient(180deg, rgba(16,28,46,0.96), var(--panel));">
+      <div class="section-title">
+        <span style="color:var(--success);">🪂 $CHRONO Genesis Airdrop Checker</span>
+        <span style="font-size:11px; color:var(--gold);" id="airdropSpotsBadge">5x Founding 100 Live</span>
+      </div>
+      <div class="audit-trust-bar">
+        <span>🛡️ <strong>Live on DefiLlama • Dual-AI Audited</strong> (Qwen 4Max + Gemini + 10k Fuzz) • <strong>0 Approvals</strong></span>
+        <span>
+          <a href="https://defillama.com/protocol/chronoraid-arena" target="_blank" rel="noopener noreferrer" class="audit-trust-link">🦙 DefiLlama ↗</a>
+          &nbsp;•&nbsp;
+          <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer" class="audit-trust-link">📄 26p Audit PDF ↗</a>
+          &nbsp;•&nbsp;
+          <a href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer" class="audit-trust-link">💻 GitHub ↗</a>
+        </span>
+      </div>
+      <div class="section-sub" style="margin-bottom:8px;">
+        <strong>40,000,000 $CHRONO (40% Fixed Cap)</strong> escrowed in Sourcify-verified <code>ChronoShard.sol</code> (0 presale, 0 token approvals to claim). Active <strong>Sonic (146)</strong> &amp; <strong>Kaia (8217)</strong> wallets claim <strong>12,500 $CHRONO (5x Founding 100)</strong> + <strong>+2,500 $CHRONO</strong> 2-sided referral mint!
+      </div>
+      <div class="airdrop-play-first-box" id="airdropPlayFirstBox">
+        <button type="button" class="airdrop-hero-strike-btn" id="btnAirdropHeroStrike">
+          ⚔️ NO WALLET NEEDED: TAP ONCE TO STRIKE BOSS &amp; UNLOCK 12,500 $CHRONO
+        </button>
+        <div class="airdrop-play-first-sub" id="lblAirdropPlayFirstSub">
+          0 Popups • 0 Signatures • Fires Instant 3-Hit Combo &amp; Ranks You on Global Leaderboard in &lt;1s!
+        </div>
+      </div>
+      <div class="pool-strip" style="grid-template-columns:1fr 1fr; margin-bottom:8px;">
+        <div class="stat-box">
+          <div class="stat-label">Sonic 5x Spots (146)</div>
+          <div class="stat-val green" style="font-size:13px;" id="valSonicFoundingSpots">100 / 100 Left</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Kaia 5x Spots (8217)</div>
+          <div class="stat-val cyan" style="font-size:13px;" id="valKaiaFoundingSpots">100 / 100 Left</div>
+        </div>
+      </div>
+      <div class="input-row">
+        <input class="inp" id="inpAirdropWallet" placeholder="Paste any 0x... Sonic or Kaia Wallet (0 Sig)" style="font-size:12px;" />
+        <button class="pass-btn" style="background:rgba(124,92,255,0.28); color:#fff; border:1px solid rgba(124,92,255,0.6); padding:8px 9px;" id="btnAirdropUseWallet" title="Auto-fill from browser wallet">
+          🔌 0x
+        </button>
+        <button class="pass-btn" style="background:var(--cyan); color:#04131a;" id="btnCheckAirdrop">
+          🔍 Check
+        </button>
+      </div>
+      <div class="mono-box" id="airdropCheckResult" style="margin-top:4px; margin-bottom:8px; color:#e6eeff;">
+        Checklist: [1] Active Sonic/Kaia Wallet (&ge;3 txs or &ge;0.15 S/KAIA or 1 Relic) • [2] Tap 1-Click Boss Strike below • [3] Tap 1-Click Quest below!
+      </div>
+      <div class="airdrop-quick-steps" id="airdropQuickStepsBar">
+        <button type="button" class="quick-step-btn" id="btnAirdropQuickRaid">
+          ⚡ Step 1: 1-Tap Boss Strike (0 Wallet)
+        </button>
+        <button type="button" class="quick-step-btn" id="btnAirdropQuickQuest">
+          ✈️ Step 2: 1-Tap Join TG (+3 Moves)
+        </button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+        <button class="mini-btn" style="background:linear-gradient(90deg, rgba(32,227,149,0.28), rgba(24,224,217,0.22)); border-color:var(--success); color:#fff; padding:9px 6px;" id="btnGaslessPushSonic">
+          ⚡ 0-Connect Push 2,500 (Sonic)
+        </button>
+        <button class="mini-btn" style="background:linear-gradient(90deg, rgba(24,224,217,0.24), rgba(124,92,255,0.24)); border-color:var(--cyan); color:#fff; padding:9px 6px;" id="btnGaslessPushKaia">
+          ⚡ 0-Connect Push 2,500 (Kaia)
+        </button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+        <button class="mini-btn" style="background:rgba(32,227,149,0.14); border-color:rgba(32,227,149,0.55); color:#fff; padding:8px 6px;" id="btnClaimChronoSonic">
+          🪂 Self-Claim 12,500 5x (Sonic)
+        </button>
+        <button class="mini-btn" style="background:rgba(24,224,217,0.14); border-color:rgba(24,224,217,0.55); color:#fff; padding:8px 6px;" id="btnClaimChronoKaia">
+          🪂 Self-Claim 12,500 5x (Kaia)
+        </button>
+      </div>
+      <button type="button" class="mini-btn" style="width:100%; margin-bottom:6px; padding:8px 8px; background:linear-gradient(90deg, rgba(255,184,48,0.2), rgba(24,224,217,0.18)); border-color:rgba(255,184,48,0.65); color:#fff; font-weight:800;" id="btnAirdropForgeRelic">
+        ⚒️ Fresh 0x (&lt;3 Txs) or Need Raids? Forge 0.001 Relic (&lt;$0.0005) → +5 Raids, +8% DMG &amp; 12,500 CHRONO
+      </button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button class="mini-btn" style="border-color:rgba(255,184,48,0.5); color:var(--gold);" id="btnBurnChrono">
+          🔥 Burn 500 CHRONO (+5% DMG)
+        </button>
+        <button class="mini-btn" style="border-color:rgba(124,92,255,0.55); color:#fff;" id="btnShareAirdropBadge">
+          🪪 Share 0x Badge (+2,500 CHRONO)
+        </button>
+      </div>
+      <div class="wallet-pills" id="chronoDexLinksBar" style="margin-top:8px;"></div>
+    </div>
+
+    <!-- Cinematic Rift Lore Hero & Sovereign Vault Codex -->
+    <div class="lore-hero">
+      <img src="/og-banner.jpg" alt="ChronoRaid Temporal Rift" class="lore-hero-img" />
+      <div class="lore-hero-overlay">
+        <span class="mainnet-pill" id="heroMainnetBadge">🟢 MAINNET LIVE • KAIA 8217 × SONIC 146</span>
+        <span class="chronicle-tag" id="heroSeasonTag">ERA 2149 • S1</span>
+      </div>
+      <div class="lore-body">
+        <div class="quick-quest-strip">
+          <button class="quick-pill-btn" id="topPillTg">
+            ✈️ Join Telegram (+3 Moves)
+          </button>
+          <button class="quick-pill-btn" style="border-color:rgba(255,184,48,0.5);" id="topPillX">
+            𝕏 Follow X (+3 Moves)
+          </button>
+        </div>
+        <button class="codex-toggle" style="margin-top:0;" id="btnCodexToggle">
+          📜 Era 2149 Rift Lore &amp; 81/15/4 Sovereign Vault Codex
+        </button>
+        <div class="codex-drawer" id="codexDrawer">
+          <div class="lore-quote" id="lblLoreQuote" style="margin-bottom:8px;">
+            "Year 2149 — The Chronos Hourglass shattered across the Kaia and Sonic planes. Every 24h at 00:00 UTC, an AI-forged Temporal Warden breaches the Rift. Raiders have 90 seconds per sortie to fracture its core and claim 81% of the Sovereign Vault Bounty."
+          </div>
+          <div class="codex-pillar"><strong>I. The Midnight Breach (00:00 UTC):</strong> Every 24 hours, the autonomous ChronosLabs AI Game Master synthesizes a new elemental Warden with shifting resistances across Kaia (8217) &amp; Sonic (146).</div>
+          <div class="codex-pillar"><strong>II. 90-Second Temporal Sorties &amp; Co-Op Pacts:</strong> Summon 1 Co-Op Wingman for <strong>+20% Mirrored Assist Damage</strong>, <strong>1.35x Overdrive</strong>, and <strong>+5 Bonus Free Moves</strong>.</div>
+          <div class="codex-pillar"><strong>III. The 81 / 15 / 4 Sovereign Vault Pact:</strong> Verified on-chain by <code>ArenaVault.sol</code> (<code>0xf4bf…9f5b</code>): 81% feeds the Daily Boss Bounty Pool, 15% streams atomically in the same block to your Referrer, and 4% sustains the Chronos Order.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vanguard Social Quests (+6 Bonus Free Raid Sorties) -->
+    <div class="card" style="border-color:rgba(32,227,149,0.38);">
+      <div class="section-title">
+        <span>⚡ Vanguard Bounty Quests (+6 Free Moves)</span>
+        <span style="font-size:11px; color:var(--success);" id="questProgressTag">Live Mainnet Drop</span>
+      </div>
+      <div class="section-sub" style="margin-bottom:8px;">
+        Join the official Vanguard channels to unlock <strong>+6 free gas-sponsored Boss Raid sorties</strong> and track daily <strong>20.25 KAIA + 20.25 S</strong> Mainnet bounties.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        <button class="mini-btn" style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-color:rgba(24,224,217,0.45);" id="btnQuestTg">
+          <span>✈️ Join @ChronoRaidArena Telegram Channel</span>
+          <strong style="color:var(--cyan)" id="tagQuestTg">+3 Moves</strong>
+        </button>
+        <button class="mini-btn" style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-color:rgba(124,92,255,0.5);" id="btnQuestX">
+          <span>𝕏 Follow @chronoraidarena on X</span>
+          <strong style="color:var(--gold)" id="tagQuestX">+3 Moves</strong>
+        </button>
+        <button class="mini-btn" style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-color:rgba(32,227,149,0.45);" id="btnQuestShare">
+          <span>🔥 Broadcast $KAIA × $S Raid + Your 15% Ref Link</span>
+          <strong style="color:var(--success)" id="tagQuestShare">15% Fee Stream</strong>
+        </button>
+      </div>
+    </div>
+
+    <!-- 15% On-Chain Viral Referral & Founder Waitlist -->
+    <div class="card">
+      <div class="section-title">
+        <span id="lblRefHeader">🎯 Claim 15% Lifetime Referral Link</span>
+        <span style="color:var(--cyan); font-size:12px;" id="waitlistCounter">142 Raiders</span>
+      </div>
+      <div class="section-sub" id="lblRefSub">
+        ArenaVault.sol streams 15% of every pass &amp; raid fee directly to your wallet in the same block. Zero claim delay.
+      </div>
+      <div class="input-row">
+        <input class="inp" id="inpHandle" placeholder="Raider Handle / LINE / X" />
+        <input class="inp" id="inpContact" placeholder="Telegram / Email (optional)" />
+      </div>
+      <button class="settle-btn" style="margin-top:2px; background:linear-gradient(90deg,#16b978,#139a9c);" id="btnClaimRef">
+        Generate Instant 15% Referral Link
+      </button>
+      <div class="ref-box" id="refBox"></div>
+    </div>
+
+    <!-- Live AI Growth Bulletin & 1-Tap Viral Share -->
+    <div class="card">
+      <div class="section-title">
+        <span id="lblGrowthTitle">📢 Live AI Raid Bulletin (1-Tap Share)</span>
+        <span style="font-size:11px; color:var(--gold);" id="growthBadge">Gemini Helium</span>
+      </div>
+      <div class="bulletin-box" id="growthPostText">Loading localized raid bulletin...</div>
+      <div class="share-grid">
+        <button class="mini-btn" id="btnShareViralX">𝕏 Post + 15%</button>
+        <button class="mini-btn" id="btnShareViralTg">✈️ Telegram</button>
+        <button class="mini-btn" id="btnShareViralLine">💬 LINE Share</button>
+      </div>
+    </div>
+
+    <!-- Unified Kaia + Sonic Global Leaderboard -->
+    <div class="card">
+      <div class="section-title">
+        <span id="lblLbTitle">🏆 Unified Global Raid Leaderboard</span>
+        <span style="font-size:11px; color:var(--muted);">Kaia + Sonic</span>
+      </div>
+      <div id="lbContainer"></div>
+    </div>
+
+    <!-- Dual-Chain Web3 Wallet & Live On-Chain Vault -->
+    <div class="card">
+      <div class="section-title">
+        <span>⛓️ Live Dual-Chain ArenaVault (On-Chain)</span>
+        <span style="font-size:11px; color:var(--cyan);" id="solcBadge">solc 0.8.24</span>
+      </div>
+      <div class="section-sub" style="margin-bottom:8px;" id="vaultSubtitle">
+        Live deployed at <strong style="color:var(--gold)">0xf4bf…9f5b</strong> on both <strong>Kaia Mainnet (8217)</strong> &amp; <strong>Sonic Mainnet (146)</strong>. Atomic 81% Pool / 15% Referrer / 4% Treasury split.
+      </div>
+      <div class="pool-strip" style="grid-template-columns:1fr 1fr; margin-bottom:8px;">
+        <div class="stat-box">
+          <div class="stat-label" id="lblKaiaVaultPool">Kaia Mainnet Pool (8217)</div>
+          <div class="stat-val cyan" style="font-size:13px;" id="valKaiaOnchain">Syncing…</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="lblSonicVaultPool">Sonic Mainnet Pool (146)</div>
+          <div class="stat-val green" style="font-size:13px;" id="valSonicOnchain">Syncing…</div>
+        </div>
+      </div>
+      <button class="mini-btn" style="width:100%; border-color:rgba(124,92,255,0.5);" id="btnConnectWeb3">
+        🔌 Connect EVM Wallet (EIP-6963: Rabby / MetaMask / Kaia / OKX)
+      </button>
+      <div class="wallet-pills" id="eip6963WalletList"></div>
+      <div class="web3-grid">
+        <button class="mini-btn" id="btnSwitchKaia">Switch Kaia Mainnet (8217)</button>
+        <button class="mini-btn" id="btnSwitchSonic">Switch Sonic Mainnet (146)</button>
+        <button class="mini-btn" style="border-color:rgba(255,184,48,0.45); color:var(--gold);" id="btnTxPass">🎟️ Buy Pass (0.05)</button>
+        <button class="mini-btn" style="border-color:rgba(24,224,217,0.45); color:var(--cyan);" id="btnTxRaid">⚔️ On-Chain Raid (0.01)</button>
+        <button class="mini-btn" style="border-color:rgba(124,92,255,0.55);" id="btnTxForge">🔨 Forge Relic (+8% DMG • 0.001)</button>
+        <button class="mini-btn" style="border-color:rgba(32,227,149,0.55); color:var(--success);" id="btnTxClaimBounty">🏆 Claim Bounty + Withdraw</button>
+        <button class="mini-btn" id="btnTxWithdraw">💰 Withdraw Claimable</button>
+        <button class="mini-btn" id="btnSignVoucher">✍️ Sign EIP-712 Claim</button>
+        <button class="mini-btn" id="btnSyncVault">🔄 Sync On-Chain State</button>
+      </div>
+      <div class="mono-box" id="web3Inspector">Loading live ArenaVault.sol state...</div>
+    </div>
+
+    <div class="preview-switch">
+      Official Community: <a href="https://x.com/chronoraidarena" target="_blank" rel="noopener noreferrer">𝕏 @chronoraidarena</a> •
+      <a href="https://t.me/ChronoRaidArena" target="_blank" rel="noopener noreferrer">Telegram</a> •
+      <a href="https://t.me/ChronoRaidArenaBot" target="_blank" rel="noopener noreferrer">✈️ TG Mini App</a> •
+      <a href="https://github.com/chronoslabdev/chronoraidarena" target="_blank" rel="noopener noreferrer">💻 GitHub</a> •
+      <a href="/airdrop">🪂 $CHRONO Airdrop</a> •
+      <a href="/token">🪙 $CHRONO Token</a> •
+      <a href="/audit">🛡️ Security Audit</a> •
+      <a href="/security-audit.pdf" target="_blank" rel="noopener noreferrer">📄 Audit PDF</a> •
+      <a href="/contracts" target="_blank" rel="noopener noreferrer">Contracts</a> •
+      <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> •
+      <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      Rail:
+      <a href="/kaia-game" id="linkRailKaia">Kaia</a> •
+      <a href="/sonic-game" id="linkRailSonic">Sonic (90% FeeM)</a>
+    </div>
+  </div>
+
+  <script nonce="__CSP_NONCE__">
+    // Frozen Pinned Chain, Contract & Selector Registry (remediates Q4M-FE-08, Q4M-FE-09, Q4M-FE-10)
+    const PINNED_SELECTORS = Object.freeze({
+      purchaseSeasonPass: '0x631da18a',
+      enterBossRaid: '0xb7fbbb96',
+      claimRaidReward: '0x72bfa770',
+      withdraw: '0x51cff8d9',
+      forgeRelic: '0x5c09fd7f',
+      claimGenesisDrop: '0x8a77d118',
+      burnForOverdrive: '0x7b360272'
+    });
+
+    const PINNED_CHAIN_CONFIG = Object.freeze({
+      8217: Object.freeze({
+        key: 'kaia_mainnet',
+        chainId: 8217,
+        chainIdHex: '0x2019',
+        name: 'Kaia Mainnet',
+        nativeCurrency: Object.freeze({ name: 'KAIA', symbol: 'KAIA', decimals: 18 }),
+        rpcUrls: Object.freeze(['https://public-en.node.kaia.io']),
+        blockExplorerUrls: Object.freeze(['https://kaiascan.io']),
+        vaultAddress: '0xf4bff9de75feae581ff663883915ef3fcb079f5b',
+        relicAddress: '0x7e4acbb3a8b3e794054357f01c7a5e516106d040',
+        chronoAddress: '0x36429204832417a3558711Dc6054E10C16E3167a'
+      }),
+      146: Object.freeze({
+        key: 'sonic_mainnet',
+        chainId: 146,
+        chainIdHex: '0x92',
+        name: 'Sonic Mainnet',
+        nativeCurrency: Object.freeze({ name: 'Sonic', symbol: 'S', decimals: 18 }),
+        rpcUrls: Object.freeze(['https://rpc.soniclabs.com']),
+        blockExplorerUrls: Object.freeze(['https://sonicscan.org']),
+        vaultAddress: '0xf4bff9de75feae581ff663883915ef3fcb079f5b',
+        relicAddress: '0x7e4acbb3a8b3e794054357f01c7a5e516106d040',
+        chronoAddress: '0xE497b03A3Bf2d8c461ceEFCe38da68d234318411'
+      }),
+      1001: Object.freeze({
+        key: 'kaia_testnet',
+        chainId: 1001,
+        chainIdHex: '0x3e9',
+        name: 'Kaia Kairos Testnet',
+        nativeCurrency: Object.freeze({ name: 'KAIA', symbol: 'KAIA', decimals: 18 }),
+        rpcUrls: Object.freeze(['https://public-en-kairos.node.kaia.io']),
+        blockExplorerUrls: Object.freeze(['https://kairos.kaiascan.io']),
+        vaultAddress: '',
+        relicAddress: '',
+        chronoAddress: ''
+      }),
+      14601: Object.freeze({
+        key: 'sonic_testnet',
+        chainId: 14601,
+        chainIdHex: '0x3909',
+        name: 'Sonic Testnet',
+        nativeCurrency: Object.freeze({ name: 'Sonic', symbol: 'S', decimals: 18 }),
+        rpcUrls: Object.freeze(['https://rpc.testnet.soniclabs.com']),
+        blockExplorerUrls: Object.freeze(['https://testnet.sonicscan.org']),
+        vaultAddress: '',
+        relicAddress: '',
+        chronoAddress: ''
+      })
+    });
+
+    const BLOCKED_REFERRER_CONTRACTS = new Set([
+      '0x0000000000000000000000000000000000000000',
+      '0xf4bff9de75feae581ff663883915ef3fcb079f5b',
+      '0x7e4acbb3a8b3e794054357f01c7a5e516106d040',
+      '0x36429204832417a3558711dc6054e10c16e3167a',
+      '0xe497b03a3bf2d8c461ceefce38da68d234318411',
+      '0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65',
+      '0xb6411f6082c26893c4f48ab18e355d010ea4f6dd'
+    ]);
+
+    const ALLOWED_EXTERNAL_HOSTS = new Set([
+      'defillama.com',
+      'kaiascan.io',
+      'kairos.kaiascan.io',
+      'sonicscan.org',
+      'testnet.sonicscan.org',
+      'dexscreener.com',
+      'www.geckoterminal.com',
+      'spooky.fi',
+      'dgswap.io',
+      'metamask.app.link',
+      'www.okx.com'
+    ]);
+
+    function safeHttpsUrl(rawUrl) {
+      try {
+        const u = new URL(String(rawUrl || ''));
+        if (u.protocol !== 'https:') return '';
+        if (!ALLOWED_EXTERNAL_HOSTS.has(u.hostname.toLowerCase())) return '';
+        return u.toString();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    // Strict 256-bit ABI Word Encoders (remediates Q4M-FE-10)
+    const MAX_UINT256 = (1n << 256n) - 1n;
+
+    function encUint256(val) {
+      const n = BigInt(val);
+      if (n < 0n || n > MAX_UINT256) throw new Error('ABI_UINT256_OUT_OF_RANGE');
+      return n.toString(16).padStart(64, '0');
+    }
+
+    function encUint8(val) {
+      const n = Number(val);
+      if (!Number.isInteger(n) || n < 0 || n > 255) throw new Error('ABI_UINT8_OUT_OF_RANGE');
+      return n.toString(16).padStart(64, '0');
+    }
+
+    function encAddress(addr) {
+      const s = String(addr || '').trim();
+      if (!/^0x[0-9a-fA-F]{40}$/.test(s)) throw new Error('ABI_INVALID_ADDRESS');
+      return s.slice(2).toLowerCase().padStart(64, '0');
+    }
+
+    function encBytes32(hex32) {
+      const s = String(hex32 || '').trim();
+      if (!/^0x[0-9a-fA-F]{64}$/.test(s)) throw new Error('ABI_INVALID_BYTES32');
+      return s.slice(2).toLowerCase();
+    }
+
+    function assertCalldataWords(dataHex, expectedWords) {
+      const expectedLen = 10 + expectedWords * 64;
+      if (typeof dataHex !== 'string' || !/^0x[0-9a-f]{8,}$/.test(dataHex) || dataHex.length !== expectedLen) {
+        throw new Error('ABI_CALLDATA_LENGTH_MISMATCH');
+      }
+      return dataHex;
+    }
+
+    const I18N = {
+      en: {
+        pool: 'Daily Bounty',
+        gas: 'Free Moves',
+        settle: 'Commit Raid Damage (Session Key • 0 Popups)',
+        passTitle: 'Season Raider Pass (0.05 KAIA/S)',
+        passDesc: 'Unlimited Ranked Raids + 81% Bounty Pool Eligibility',
+        refHeader: '🎯 Claim 15% Lifetime Referral Link',
+        refSub: 'ArenaVault.sol streams 15% of every pass & raid fee atomically on-chain in the same block.',
+        claimBtn: 'Generate Instant 15% Referral Link',
+        lbTitle: '🏆 Unified Global Raid Leaderboard',
+        loreQuote: '"Year 2149 — The Chronos Hourglass shattered across the Kaia and Sonic planes. Every 24h at 00:00 UTC, an AI-forged Temporal Warden breaches the Rift. Raiders have 90 seconds per sortie to fracture its core and claim 81% of the Sovereign Vault Bounty."',
+        codexBtn: '📜 Open Chronos Rift Lore & Sovereign Pact Codex',
+        introHead: '⚡ FREE FIRST STRIKE READY — TAP HERE TO HIT BOSS!',
+        introSub: '0 Wallet Popups • Instant Global Rank • Top-3 Win 2.025 KAIA + 2.025 S'
+      },
+      ko: {
+        pool: '일일 보스 상금',
+        gas: '무료 액션',
+        settle: '레이드 데미지 기록 (세션키 • 팝업 없음)',
+        passTitle: '시즌 레이더 패스 (0.05 KAIA/S)',
+        passDesc: '무제한 랭크 레이드 + 상금 풀 81% 배분 자격',
+        refHeader: '🎯 평생 15% 레퍼럴 링크 발급',
+        refSub: 'ArenaVault.sol 스마트 컨트랙트가 패스 및 레이드 수수료의 15%를 즉시 자동 정산합니다.',
+        claimBtn: '15% 실시간 레퍼럴 링크 생성',
+        lbTitle: '🏆 글로벌 통합 리더보드',
+        loreQuote: '"2149년, 크로노스의 모래시계가 카이아(Kaia)와 소닉(Sonic) 차원으로 산산조각 났습니다. 매일 00:00 UTC마다 AI가 빚어낸 시공의 수호자가 균열을 뚫고 강림합니다. 단 90초의 출격으로 코어를 파괴하고 주권 금고 현상금의 81%를 쟁취하십시오."',
+        codexBtn: '📜 크로노스 균열 세계관 & 주권 금고 서약 보기',
+        introHead: '⚡ 첫 무료 타격 준비 완료 — 여기를 탭해 보스를 공격하세요!',
+        introSub: '지갑 연결 불필요 • 즉시 글로벌 랭킹 등록 • 매일 Top-3 상금 지급'
+      },
+      ja: {
+        pool: 'デイリー賞金プール',
+        gas: '無料ムーブ',
+        settle: 'レイドダメージ確定 (セッションキー • ポップアップ無し)',
+        passTitle: 'シーズンレイダーパス (0.05 KAIA/S)',
+        passDesc: '無制限ランク戦 + 賞金プール81%獲得権',
+        refHeader: '🎯 永久15%紹介リンクを発行',
+        refSub: 'ArenaVault.solにより、紹介プレイヤーの全手数料の15%が同ブロック内で自動送金されます。',
+        claimBtn: '15%即時紹介リンクを生成',
+        lbTitle: '🏆 グローバル統合ランキング',
+        loreQuote: '「2149年、クロノスの砂時計はKaiaとSonicの次元へと砕け散った。毎日00:00 UTC、AIが鍛造した時空の守護者が裂け目より顕現する。90秒の突撃で核を砕き、主権金庫バウンティの81%を奪還せよ。」',
+        codexBtn: '📜 クロノス裂界伝承・主権金庫コーデックスを開く',
+        introHead: '⚡ 初回無料ストライク準備完了 — タップしてボスを攻撃！',
+        introSub: 'ウォレット不要 • 即時ランキング登録 • Top-3に毎日賞金分配'
+      },
+      vi: {
+        pool: 'Quỹ Thưởng Boss',
+        gas: 'Lượt Miễn Phí',
+        settle: 'Ghi Nhận Sát Thương (Session Key • Không Popup)',
+        passTitle: 'Thẻ Season Raider (0.05 KAIA/S)',
+        passDesc: 'Đánh Boss Xếp Hạng Không Giới Hạn + Nhận 81% Quỹ Thưởng',
+        refHeader: '🎯 Nhận Link Giới Thiệu 15% Trọn Đời',
+        refSub: 'ArenaVault.sol tự động chia 15% phí trên chuỗi ngay lập tức trong cùng block.',
+        claimBtn: 'Tạo Link Giới Thiệu 15% Ngay',
+        lbTitle: '🏆 Bảng Xếp Hạng Toàn Cầu',
+        loreQuote: '"Năm 2149 — Đồng Hồ Cát Chronos vỡ vụn giữa hai chiều không gian Kaia và Sonic. Mỗi 00:00 UTC, một Hộ Vệ Thời Gian do AI kiến tạo bước ra từ Khe Nứt. Chiến binh có 90 giây mỗi trận để phá vỡ lõi Boss và giành 81% Quỹ Thưởng Tối Thượng."',
+        codexBtn: '📜 Mở Biên Niên Sử Khe Nứt Chronos & Hiệp Ước Kho Bạc',
+        introHead: '⚡ ĐÒN ĐÁNH MIỄN PHÍ SẴN SÀNG — CHẠM ĐỂ TẤN CÔNG BOSS!',
+        introSub: 'Không Cần Ví • Lên Bảng Xếp Hạng Ngay • Top-3 Nhận 2.025 KAIA + 2.025 S'
+      }
+    };
+
+    let currentLang = 'en';
+    let bossData = null;
+    let session = null;
+    let sessionReadyPromise = null;
+    let comboBurstInFlight = false;
+    let sessionToken = sessionStorage.getItem('chronoraid_st') || '';
+    let growthDrop = null;
+    let contractsMeta = null;
+    let latestVoucher = null;
+    let connectedEvmAccount = '';
+    let activeRaidTicket = '';
+    let ticketFetchPromise = null;
+    let raidStartedAtMs = 0;
+    let lastStrikeAtMs = 0;
+    let combatLog = [];
+    let bufferedDamage = 0;
+    let combo = 1.0;
+    let timeLeft = 90.0;
+    let timerActive = false;
+    let autoSettleTimer = null;
+    let introPromptTimer = null;
+    let midnightTicker = null;
+    let nextUnlockEpochMs = 0;
+    let lastSettledDamage = 0;
+    let lastSettledRank = 0;
+    let currentRefCopyUrl = '';
+    let isSettlingRaid = false;
+    let squadAuraActive = Boolean(localStorage.getItem('chronoraid_squad_aura') === '1');
+    let activeEvmProvider = window.ethereum || null;
+    let boundProviderListeners = null;
+    const discoveredEip6963 = [];
+
+    function authHeaders() {
+      const h = { 'Content-Type': 'application/json' };
+      if (sessionToken) h['X-Session-Token'] = sessionToken;
+      return h;
+    }
+
+    function attachProviderEvents(prov) {
+      if (!prov || typeof prov.on !== 'function' || boundProviderListeners === prov) return;
+      boundProviderListeners = prov;
+      prov.on('accountsChanged', (accs) => {
+        connectedEvmAccount = (Array.isArray(accs) && accs[0]) ? String(accs[0]) : '';
+        const btn = document.getElementById('btnConnectWeb3');
+        if (btn) {
+          btn.textContent = connectedEvmAccount
+            ? `🟢 Connected ${connectedEvmAccount.slice(0, 6)}…${connectedEvmAccount.slice(-4)}`
+            : '🔌 Connect EVM Wallet (EIP-6963: Rabby / MetaMask / Kaia / OKX)';
+        }
+      });
+      prov.on('chainChanged', () => {
+        loadOnChainVaultState();
+      });
+    }
+
+    window.addEventListener('eip6963:announceProvider', (ev) => {
+      const detail = ev && ev.detail;
+      if (!detail || !detail.provider || !detail.info) return;
+      if (discoveredEip6963.some((d) => d.info.uuid === detail.info.uuid)) return;
+      discoveredEip6963.push(detail);
+      if (!activeEvmProvider) activeEvmProvider = detail.provider;
+      renderWalletPills();
+    });
+    try { window.dispatchEvent(new Event('eip6963:requestProvider')); } catch (_) {}
+
+    function getProvider() {
+      return activeEvmProvider || window.ethereum || null;
+    }
+
+    function renderWalletPills() {
+      const wrap = document.getElementById('eip6963WalletList');
+      if (!wrap) return;
+      wrap.replaceChildren();
+      if (discoveredEip6963.length > 0) {
+        discoveredEip6963.forEach((d, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mini-btn';
+          btn.style.fontSize = '10.5px';
+          btn.style.padding = '5px 8px';
+          btn.style.borderColor = 'rgba(24,224,217,0.45)';
+          btn.textContent = '🟢 ' + String((d.info && d.info.name) || 'Wallet').slice(0, 28);
+          btn.addEventListener('click', () => selectEip6963Wallet(idx));
+          wrap.appendChild(btn);
+        });
+      } else if (!window.ethereum) {
+        const refUrl = getActiveReferralUrl();
+        const cleanUrl = refUrl.replace(/^https?:\/\//, '');
+        const mmHref = safeHttpsUrl('https://metamask.app.link/dapp/' + cleanUrl);
+        const okxHref = safeHttpsUrl('https://www.okx.com/ul/dapp?dappUrl=' + encodeURIComponent(refUrl));
+        if (mmHref) {
+          const aMm = document.createElement('a');
+          aMm.className = 'mini-btn';
+          aMm.style.fontSize = '10.5px';
+          aMm.style.padding = '5px 8px';
+          aMm.href = mmHref;
+          aMm.target = '_blank';
+          aMm.rel = 'noopener noreferrer';
+          aMm.textContent = '🦊 Open in MetaMask';
+          wrap.appendChild(aMm);
+        }
+        if (okxHref) {
+          const aOkx = document.createElement('a');
+          aOkx.className = 'mini-btn';
+          aOkx.style.fontSize = '10.5px';
+          aOkx.style.padding = '5px 8px';
+          aOkx.href = okxHref;
+          aOkx.target = '_blank';
+          aOkx.rel = 'noopener noreferrer';
+          aOkx.textContent = '⚡ Open in OKX Wallet';
+          wrap.appendChild(aOkx);
+        }
+      }
+    }
+
+    async function selectEip6963Wallet(idx) {
+      const entry = discoveredEip6963[idx];
+      if (!entry) return;
+      activeEvmProvider = entry.provider;
+      await connectExternalWallet();
+    }
+
+    const tgWebApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    const isInsideTelegramMiniApp = Boolean(tgWebApp && tgWebApp.initData && tgWebApp.initData.length > 0);
+    if (tgWebApp) {
+      try {
+        tgWebApp.ready();
+        tgWebApp.expand();
+      } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const pathRefMatch = window.location.pathname.match(/^\/r\/(0x[0-9a-fA-F]{40})/);
+    const pathAirdropMatch = window.location.pathname.match(/^\/airdrop\/(0x[0-9a-fA-F]{40})/);
+    const badgeUrlWallet = (pathAirdropMatch && pathAirdropMatch[1]) || '';
+    const rawStartParam =
+      (pathRefMatch && pathRefMatch[1]) ||
+      urlParams.get('pact') ||
+      urlParams.get('ref') ||
+      badgeUrlWallet ||
+      urlParams.get('tgWebAppStartParam') ||
+      (tgWebApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.start_param) ||
+      '';
+    const referrerParam = String(rawStartParam).replace(/^(ref_|pact_|aura_)/i, '');
+    const targetDmgParam = Math.max(0, Number(urlParams.get('target_dmg') || 0));
+    if (/^0x[0-9a-fA-F]{40}$/.test(referrerParam)) {
+      squadAuraActive = true;
+      localStorage.setItem('chronoraid_squad_aura', '1');
+      localStorage.setItem('chronoraid_pact_inviter', referrerParam);
+      const pactEl = document.getElementById('pactInviteBanner');
+      if (pactEl) pactEl.classList.add('open');
+    } else if (String(rawStartParam).startsWith('aura_')) {
+      squadAuraActive = true;
+      localStorage.setItem('chronoraid_squad_aura', '1');
+    }
+
+    function toggleLoreCodex() {
+      document.getElementById('codexDrawer').classList.toggle('open');
+    }
+
+    function applyTranslations() {
+      const t = I18N[currentLang];
+      document.getElementById('lblPool').textContent = t.pool;
+      document.getElementById('lblGas').textContent = t.gas;
+      document.getElementById('btnSettle').textContent = t.settle;
+      document.getElementById('lblPassTitle').textContent = t.passTitle;
+      document.getElementById('lblPassDesc').textContent = t.passDesc;
+      document.getElementById('lblRefHeader').textContent = t.refHeader;
+      document.getElementById('lblRefSub').textContent = t.refSub;
+      document.getElementById('btnClaimRef').textContent = t.claimBtn;
+      document.getElementById('lblLbTitle').textContent = t.lbTitle;
+      document.getElementById('lblLoreQuote').textContent = t.loreQuote;
+      document.getElementById('btnCodexToggle').textContent = t.codexBtn;
+      document.getElementById('lblIntroHeadline').textContent = t.introHead;
+      document.getElementById('lblIntroSub').textContent = t.introSub;
+      if (bossData && bossData.names && bossData.names[currentLang]) {
+        document.getElementById('bossName').textContent = bossData.names[currentLang];
+      }
+      renderGrowthBulletin();
+    }
+
+    async function fetchRaidTicket() {
+      if (!session || !session.accountId) return '';
+      if (ticketFetchPromise) return ticketFetchPromise;
+      ticketFetchPromise = fetch('/api/v1/raid/start', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ accountId: session.accountId })
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          activeRaidTicket = (d && d.raidTicket) || '';
+          return activeRaidTicket;
+        })
+        .catch(() => '')
+        .finally(() => {
+          ticketFetchPromise = null;
+        });
+      return ticketFetchPromise;
+    }
+
+    function initSession(forceChain = '') {
+      const runOnboard = async () => {
+        const tgUser = (isInsideTelegramMiniApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user)
+          ? tgWebApp.initDataUnsafe.user
+          : null;
+        const defaultTgHandle = tgUser
+          ? String(tgUser.username || tgUser.first_name || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24)
+          : '';
+        const savedHandle =
+          localStorage.getItem('chronoraid_handle') ||
+          defaultTgHandle ||
+          ('Raider-' + Math.floor(1000 + Math.random() * 8999));
+        localStorage.setItem('chronoraid_handle', savedHandle);
+        document.getElementById('inpHandle').value = savedHandle;
+
+        const savedPactInviter = localStorage.getItem('chronoraid_pact_inviter') || (/^0x[0-9a-fA-F]{40}$/.test(referrerParam) ? referrerParam : '');
+        const savedAcctId = sessionStorage.getItem('chronoraid_aid') || '';
+        const res = await fetch('/api/v1/session/onboard', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: savedAcctId,
+            handle: savedHandle,
+            locale: navigator.language,
+            forceChain,
+            pactInviter: savedPactInviter,
+            surface: isInsideTelegramMiniApp ? 'telegram_miniapp' : 'web',
+            tgInitData: (tgWebApp && tgWebApp.initData) ? String(tgWebApp.initData) : ''
+          })
+        });
+        session = await res.json();
+        if (session && session.sessionToken) {
+          sessionToken = session.sessionToken;
+          sessionStorage.setItem('chronoraid_st', sessionToken);
+        }
+        if (session && session.accountId) {
+          sessionStorage.setItem('chronoraid_aid', session.accountId);
+        }
+        // Pre-warm HMAC raidTicket immediately without waiting on secondary RPC/leaderboard calls
+        const ticketTask = fetchRaidTicket();
+
+        if (session.payoutWallet && !connectedEvmAccount) {
+          document.getElementById('inpVictoryWallet').value = session.payoutWallet;
+          const aw = document.getElementById('inpAirdropWallet');
+          if (aw && !aw.value) aw.value = session.payoutWallet;
+        }
+        if (session.pactOverdriveActive) {
+          squadAuraActive = true;
+        }
+        const surfaceTag = isInsideTelegramMiniApp ? ' • ✈️ TG Mini App' : '';
+        document.getElementById('railStatus').textContent = '🟢 ' + session.settlementRail + surfaceTag;
+        document.getElementById('raiderTag').textContent = session.handle + ' (' + session.accountId.slice(0, 6) + '…)';
+        updateQuotaBadge(session);
+        renderWalletPills();
+        syncAirdropQuickStepPills();
+        schedulePassiveLanderIntroPrompt();
+
+        if (Number(session.preRaidBonusDmg || 0) > 0) {
+          document.getElementById('statusToast').style.color = 'var(--gold)';
+          document.getElementById('statusToast').textContent = `⚡ +${session.preRaidBonusDmg} Group Chat Strike Bonus Loaded! Tap Boss once to lock score!`;
+        } else if (Number.isFinite(targetDmgParam) && targetDmgParam > 0) {
+          document.getElementById('statusToast').style.color = 'var(--gold)';
+          document.getElementById('statusToast').textContent = `🎯 Bounty Target: Deal >${targetDmgParam.toLocaleString()} DMG in 90s to enter Tonight's Top-3 Payout!`;
+        }
+
+        // Hydrate boss, leaderboard, growth bulletin, and on-chain RPC counters asynchronously so 1st-tap combat is never blocked
+        Promise.allSettled([
+          loadBoss(),
+          loadLeaderboard(),
+          loadGrowthDrop(),
+          loadContractsMeta(),
+          loadOnChainVaultState(),
+          refreshAirdropSpotsOverview()
+        ]).then(() => {
+          if (badgeUrlWallet) {
+            const aw = document.getElementById('inpAirdropWallet');
+            if (aw) aw.value = badgeUrlWallet;
+            checkChronoAirdropEligibility(badgeUrlWallet);
+          }
+        });
+
+        await ticketTask;
+        return session;
+      };
+      sessionReadyPromise = runOnboard().catch(() => null);
+      return sessionReadyPromise;
+    }
+
+    function dismissIntroPrompt() {
+      if (introPromptTimer) { clearTimeout(introPromptTimer); introPromptTimer = null; }
+      const p = document.getElementById('introStrikePrompt');
+      const c = document.getElementById('bossCore');
+      if (p) p.classList.remove('open');
+      if (c) c.classList.remove('intro-pulse');
+    }
+
+    function schedulePassiveLanderIntroPrompt() {
+      if (introPromptTimer) clearTimeout(introPromptTimer);
+      if (!session || Number(session.sponsoredMovesUsed || 0) > 0 || session.seasonPassActive) {
+        dismissIntroPrompt();
+        return;
+      }
+      const promptEl = document.getElementById('introStrikePrompt');
+      const coreEl = document.getElementById('bossCore');
+      const headEl = document.getElementById('lblIntroHeadline');
+      if (promptEl) promptEl.classList.add('open');
+      if (coreEl) coreEl.classList.add('intro-pulse');
+      // v056 Auto-Start Opening Boss Encounter: fire 2 cinematic preview strikes so cold visitors land inside a live battle!
+      introPromptTimer = setTimeout(() => {
+        if (!timerActive && bufferedDamage === 0 && session && Number(session.sponsoredMovesUsed || 0) === 0) {
+          if (coreEl) {
+            coreEl.style.transform = 'scale(0.92)';
+            setTimeout(() => { coreEl.style.transform = ''; }, 140);
+          }
+          spawnPopup('⚡ VANGUARD BOLT -920!');
+          setTimeout(() => {
+            if (!timerActive && bufferedDamage === 0) {
+              if (coreEl) {
+                coreEl.style.transform = 'scale(0.94)';
+                setTimeout(() => { coreEl.style.transform = ''; }, 130);
+              }
+              spawnPopup('🗡️ CORE EXPOSED -1,140!');
+              if (headEl) {
+                headEl.textContent = '🔥 WARDEN STAGGERED (2/3 HITS) — TAP BOSS TO FINISH & LOCK 1.0125 BOUNTY!';
+              }
+            }
+          }, 390);
+        }
+      }, 260);
+    }
+
+    async function runInstantThreeHitCombo(source = 'arena') {
+      if (comboBurstInFlight || isSettlingRaid) return;
+      comboBurstInFlight = true;
+      dismissIntroPrompt();
+      const heroBtn = document.getElementById('btnAirdropHeroStrike');
+      const heroSub = document.getElementById('lblAirdropPlayFirstSub');
+      const box = document.getElementById('airdropCheckResult');
+      const toast = document.getElementById('statusToast');
+      if (heroBtn && !heroBtn.classList.contains('unlocked')) {
+        heroBtn.textContent = '⚡ FIRING 3-STRIKE ELEMENTAL BOSS COMBO...';
+      }
+      if (heroSub) {
+        heroSub.textContent = 'Executing Void Bolt → Chrono Slash → Nova Burst (0 Wallet Popups)...';
+      }
+      if (source.startsWith('airdrop') && box) {
+        box.style.color = 'var(--cyan)';
+        box.textContent = '⚡ Firing 3-Strike Elemental Boss Combo (0 Wallet Popups)...';
+      }
+      if (toast) {
+        toast.style.color = 'var(--cyan)';
+        toast.textContent = '⚡ Firing 3-Strike Boss Combo (Session Key • 0 Popups)...';
+      }
+      try {
+        if ((!session || !session.accountId) && sessionReadyPromise) {
+          await sessionReadyPromise;
+        }
+        if (!session || !session.accountId) {
+          await initSession('');
+        }
+        if (!activeRaidTicket) {
+          await fetchRaidTicket();
+        }
+      } catch (_) {}
+      if (!session || !session.accountId) {
+        comboBurstInFlight = false;
+        return;
+      }
+      triggerAttack('lightning', true);
+      setTimeout(() => triggerAttack('blade', true), 210);
+      setTimeout(() => {
+        comboBurstInFlight = false;
+        triggerAttack('nova', true);
+      }, 450);
+    }
+
+    function launchIntroFirstStrike() {
+      runInstantThreeHitCombo('introPrompt');
+    }
+
+    function setTextSafe(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function updateQuotaBadge(q) {
+      if (!q || typeof q !== 'object') return;
+      const bonusMoves = Number((q.bonusFreeMoves != null) ? q.bonusFreeMoves : (session && session.bonusFreeMoves) || 0);
+      const relicMoves = Number((q.relicBonusMoves != null) ? q.relicBonusMoves : (session && session.relicBonusMoves) || 0);
+      if (session) {
+        if (q.bonusFreeMoves != null) session.bonusFreeMoves = bonusMoves;
+        if (q.relicBonusMoves != null) session.relicBonusMoves = relicMoves;
+      }
+      const cap = Number(q.effectiveFreeCap || (5 + bonusMoves + relicMoves));
+      if (q.seasonPassActive) {
+        setTextSafe('valMoves', '∞ PASS');
+        const btnP = document.getElementById('btnPass');
+        if (btnP) {
+          btnP.textContent = '✓ Active';
+          btnP.disabled = true;
+        }
+      } else {
+        setTextSafe('valMoves', Number(q.remainingFreeMoves || 0) + ' / ' + cap);
+      }
+      if (Array.isArray(q.claimedQuests)) {
+        if (q.claimedQuests.includes('tg_channel')) {
+          setTextSafe('tagQuestTg', '✓ Claimed');
+          setTextSafe('topPillTg', '✓ Telegram (+3)');
+        }
+        if (q.claimedQuests.includes('x_follow')) {
+          setTextSafe('tagQuestX', '✓ Claimed');
+          setTextSafe('topPillX', '✓ X Followed (+3)');
+        }
+        if (q.claimedQuests.includes('x_repost_ref')) setTextSafe('tagQuestShare', '✓ Active');
+        setTextSafe('questProgressTag', `${q.claimedQuests.length} / 3 Completed`);
+      }
+      syncAirdropQuickStepPills();
+      if (q.raidStreakDays != null || q.raidStreakMult != null) {
+        renderStreakPill(q.raidStreakDays, q.raidStreakMult);
+      }
+      refreshArmoryAndStreakHud();
+    }
+
+    function renderStreakPill(days, mult) {
+      const el = document.getElementById('lblStreakBadge');
+      if (!el) return;
+      const d = Math.max(0, Number(days || 0));
+      const m = Number(mult || 1.0).toFixed(2).replace(/0$/, '');
+      el.textContent = d > 0
+        ? `🔥 Streak: Day ${d} (${m}x DMG • 2.0x D7)`
+        : '🔥 Daily Streak: Raid Today (1.0x → 2.0x D7)';
+    }
+
+    async function refreshArmoryAndStreakHud(explicitWallet = '', forceRefresh = false) {
+      try {
+        const inpW = (document.getElementById('inpAirdropWallet') && document.getElementById('inpAirdropWallet').value.trim()) || '';
+        const w = explicitWallet || connectedEvmAccount || (session && session.payoutWallet) || (/^0x[0-9a-fA-F]{40}$/.test(inpW) ? inpW : '');
+        const qs = new URLSearchParams();
+        if (/^0x[0-9a-fA-F]{40}$/.test(w)) qs.set('wallet', w);
+        if (session && session.accountId) qs.set('accountId', session.accountId);
+        if (session && session.transparentChain) qs.set('chain', session.transparentChain);
+        if (forceRefresh) qs.set('refresh', '1');
+        const res = await fetch('/api/v1/armory/status?' + qs.toString(), {
+          headers: sessionToken ? { 'X-Session-Token': sessionToken } : {}
+        });
+        if (!res.ok) return;
+        const d = await res.json();
+        renderStreakPill(d.raidStreakDays, d.raidStreakMult);
+        if (d.effectiveFreeCap != null && session && !d.seasonPassActive) {
+          if (d.relicBonusMoves != null) session.relicBonusMoves = d.relicBonusMoves;
+          if (d.bonusFreeMoves != null) session.bonusFreeMoves = d.bonusFreeMoves;
+          setTextSafe('valMoves', Number(d.remainingFreeMoves || 0) + ' / ' + Number(d.effectiveFreeCap));
+        }
+        const armEl = document.getElementById('lblArmoryBadge');
+        if (armEl && d.armory) {
+          const a = d.armory;
+          const bTag = a.beaconHolderActive ? ' • 🟢 +10% Beacon' : '';
+          armEl.textContent = `⚡ OD Lv.${a.chronoOverdriveLevel || 0} • 🗡️ Relic Lv.${a.power || 0} (${Number(a.bonusMult || 1).toFixed(2)}x)${bTag}`;
+        }
+      } catch (_) {}
+    }
+
+    function syncAirdropQuickStepPills(explicitChecklist = null) {
+      const raidBtn = document.getElementById('btnAirdropQuickRaid');
+      const questBtn = document.getElementById('btnAirdropQuickQuest');
+      const heroBtn = document.getElementById('btnAirdropHeroStrike');
+      const heroSub = document.getElementById('lblAirdropPlayFirstSub');
+      const raidDone = Boolean(
+        (explicitChecklist && explicitChecklist.raidVerified) ||
+        lastSettledDamage > 0 ||
+        (session && Number(session.sponsoredMovesUsed || 0) >= 1)
+      );
+      const claimed = (session && Array.isArray(session.claimed_quests || session.claimedQuests))
+        ? (session.claimed_quests || session.claimedQuests)
+        : [];
+      const questDone = Boolean(
+        (explicitChecklist && explicitChecklist.vanguardQuestDone) ||
+        claimed.includes('tg_channel') ||
+        claimed.includes('x_follow')
+      );
+      if (raidBtn) {
+        raidBtn.classList.toggle('done', raidDone);
+        raidBtn.textContent = raidDone
+          ? '✓ Step 1: Boss Raid Verified!'
+          : '⚡ Step 1: 1-Tap Boss Strike (0 Wallet)';
+      }
+      if (questBtn) {
+        questBtn.classList.toggle('done', questDone);
+        questBtn.textContent = questDone
+          ? '✓ Step 2: Vanguard Quest Verified!'
+          : '✈️ Step 2: 1-Tap Join TG (+3 Moves)';
+      }
+      if (heroBtn) {
+        heroBtn.classList.toggle('unlocked', raidDone);
+        const dmgSuffix = lastSettledDamage > 0 ? ` (+${lastSettledDamage.toLocaleString()} DMG)` : '';
+        heroBtn.textContent = raidDone
+          ? `✓ BOSS RAID VERIFIED${dmgSuffix}! PASTE 0x WALLET BELOW ↓`
+          : '⚔️ NO WALLET NEEDED: TAP ONCE TO STRIKE BOSS & UNLOCK 12,500 $CHRONO';
+      }
+      if (heroSub) {
+        heroSub.textContent = raidDone
+          ? (questDone
+              ? 'Steps 1 & 2 Complete! Paste any active Sonic/Kaia 0x wallet below for 2,500 Gas-Free Push or 12,500 5x Claim!'
+              : 'Step 1 Complete! Tap Step 2 (Join TG) below & paste any 0x wallet for 2,500 Gas-Free Push or 12,500 5x Claim!')
+          : '0 Popups • 0 Signatures • Fires Instant 3-Hit Combo & Ranks You on Global Leaderboard in <1s!';
+      }
+    }
+
+    async function executeOneTapAirdropRaidUnlock() {
+      await runInstantThreeHitCombo('airdropStep');
+    }
+
+    async function completeVanguardQuest(questId) {
+      const refUrl = getActiveReferralUrl();
+      if (questId === 'tg_channel') {
+        if (isInsideTelegramMiniApp && tgWebApp.openTelegramLink) {
+          tgWebApp.openTelegramLink('https://t.me/ChronoRaidArena');
+        } else {
+          window.open('https://t.me/ChronoRaidArena', '_blank', 'noopener,noreferrer');
+        }
+      } else if (questId === 'x_follow') {
+        window.open('https://x.com/intent/follow?screen_name=chronoraidarena', '_blank', 'noopener,noreferrer');
+      } else if (questId === 'x_repost_ref') {
+        const msg = '⚔️ Raiding the ChronoRaid Arena Mainnet World Boss (20.25 $KAIA + 20.25 $S live bounty pool, 0 gas popups & 15% instant on-chain referrals)! #Kaia #Sonic #Web3Gaming';
+        window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(refUrl), '_blank', 'noopener,noreferrer');
+      }
+      if (!session || !session.accountId) return;
+      try {
+        const res = await fetch('/api/v1/quests/claim', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ accountId: session.accountId, questId })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          session.bonusFreeMoves = data.bonusFreeMoves;
+          session.claimedQuests = data.claimedQuests;
+          updateQuotaBadge(data);
+          document.getElementById('statusToast').style.color = 'var(--success)';
+          document.getElementById('statusToast').textContent = '✓ Vanguard Quest Unlocked! Free Raid Moves Credited.';
+          const inpAw = document.getElementById('inpAirdropWallet');
+          if (inpAw && /^0x[0-9a-fA-F]{40}$/.test(inpAw.value.trim())) {
+            checkChronoAirdropEligibility(inpAw.value.trim());
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function loadBoss() {
+      const res = await fetch('/api/v1/boss/today');
+      bossData = await res.json();
+      applyTranslations();
+      renderBossHp(bossData.current_hp, bossData.max_hp);
+      document.getElementById('valPool').textContent = '$' + bossData.active_prize_pool_usd.toFixed(2);
+      document.getElementById('waitlistCounter').textContent = bossData.waitlist_count + ' Raiders';
+      if (bossData.elemental_weakness) {
+        document.getElementById('bossWeakness').textContent = 'Weak: ' + bossData.elemental_weakness;
+      }
+      if (bossData.day_index) {
+        document.getElementById('heroSeasonTag').textContent = `ERA 2149 • S${bossData.season_id || 1}·D${bossData.day_index}`;
+      }
+      const bTag = ((bossData.boss_id || '') + ' ' + (bossData.elemental_weakness || '') + ' ' + ((bossData.names && bossData.names.en) || '')).toLowerCase();
+      const isCryo = bTag.includes('glacier') || bTag.includes('cryo') || bTag.includes('frost') || bTag.includes('ice') || bTag.includes('solar');
+      document.getElementById('bossPortraitImg').src = isCryo ? '/boss-cryo.jpg' : '/boss-void.jpg';
+      document.getElementById('bossLoreEpigraph').textContent = isCryo
+        ? '"Sub-zero Temporal Colossus — armor fractures under Solar-Flame & Chrono strikes."'
+        : '"Abyssal Clockwork Leviathan — temporal core destabilizes under Void-Lightning bursts."';
+    }
+
+    function renderBossHp(curr, max) {
+      const pct = Math.max(2, Math.min(100, (curr / max) * 100));
+      document.getElementById('hpFill').style.width = pct + '%';
+      document.getElementById('hpText').textContent = curr.toLocaleString() + ' / ' + max.toLocaleString() + ' HP';
+    }
+
+    function startMidnightCountdown(targetEpochMs) {
+      if (targetEpochMs) nextUnlockEpochMs = targetEpochMs;
+      if (!nextUnlockEpochMs) {
+        const now = new Date();
+        nextUnlockEpochMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
+      }
+      const updateClock = () => {
+        const sec = Math.max(0, Math.floor((nextUnlockEpochMs - Date.now()) / 1000));
+        const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        const el = document.getElementById('lblMidnightCountdown');
+        if (el) el.textContent = `⏳ 00:00 UTC IN ${h}:${m}:${s}`;
+      };
+      updateClock();
+      if (!midnightTicker) midnightTicker = setInterval(updateClock, 1000);
+    }
+
+    async function loadLeaderboard() {
+      const res = await fetch('/api/v1/leaderboard');
+      const data = await res.json();
+      if (data.next_unlock_epoch_ms) startMidnightCountdown(data.next_unlock_epoch_ms);
+      if (data.bounty_podium) {
+        const openTot = Number(data.bounty_podium.open_slots_total ?? 6);
+        const openK = Number(data.bounty_podium.open_slots_kaia ?? 3);
+        const openS = Number(data.bounty_podium.open_slots_sonic ?? 3);
+        const slotEl = document.getElementById('lblOpenSlotsBadge');
+        if (slotEl) {
+          slotEl.textContent = openTot > 0
+            ? `🔥 ${openTot}/6 PAYOUTS OPEN (${openK}/3 KAIA • ${openS}/3 SONIC)`
+            : `⚔️ TOP-3 PODIUM LIVE — BEAT ${Number(data.bounty_podium.damage_to_take_top3_sonic || 1).toLocaleString()} DMG!`;
+        }
+      }
+      const box = document.getElementById('lbContainer');
+      if (!box) return;
+      box.replaceChildren();
+      (data.leaders || []).slice(0, 6).forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'lb-row';
+
+        const left = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = `#${idx + 1} ${String(item.handle || 'Raider').slice(0, 28)}`;
+        left.appendChild(strong);
+
+        const railBadge = document.createElement('span');
+        railBadge.className = 'chain-dot';
+        railBadge.textContent = item.chain === 'kaia' ? 'LINE • Kaia' : 'Passkey • Sonic';
+        left.appendChild(railBadge);
+
+        if (item.payout_wallet) {
+          const vBadge = document.createElement('span');
+          vBadge.className = 'chain-dot';
+          vBadge.style.color = 'var(--success)';
+          vBadge.style.border = '1px solid rgba(32,227,149,0.4)';
+          vBadge.textContent = '🔒 Bounty Verified';
+          left.appendChild(vBadge);
+        }
+
+        const right = document.createElement('div');
+        right.style.color = 'var(--gold)';
+        right.style.fontWeight = '800';
+        right.textContent = `${Number(item.damage || 0).toLocaleString()} DMG`;
+
+        row.appendChild(left);
+        row.appendChild(right);
+        box.appendChild(row);
+      });
+    }
+
+    function triggerAttack(kind, fromBurst = false) {
+      if (!session && sessionReadyPromise) {
+        dismissIntroPrompt();
+        sessionReadyPromise.then(() => {
+          if (session) triggerAttack(kind, fromBurst);
+        });
+        return;
+      }
+      // On a new visitor's very first direct tap on the Boss or Skill button, fire the full 3-hit instant combo so 1 tap settles a verified raid!
+      if (!fromBurst && !comboBurstInFlight && combatLog.length === 0 && session && Number(session.sponsoredMovesUsed || 0) === 0 && lastSettledDamage === 0) {
+        runInstantThreeHitCombo('firstSkillTap');
+        return;
+      }
+      const nowMs = Date.now();
+      if (lastStrikeAtMs > 0 && nowMs - lastStrikeAtMs < 50) {
+        return; // Debounce touch+click synthetic duplicates so legitimate taps satisfy >=40ms anti-cheat cadence
+      }
+      lastStrikeAtMs = nowMs;
+      dismissIntroPrompt();
+
+      if (!timerActive) {
+        timerActive = true;
+        raidStartedAtMs = nowMs;
+        combatLog = [];
+        if (!activeRaidTicket) fetchRaidTicket();
+        const iv = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          document.getElementById('timerVal').textContent = timeLeft.toFixed(1) + 's';
+          if (timeLeft <= 0) {
+            clearInterval(iv);
+            timerActive = false;
+            timeLeft = 90.0;
+            if (bufferedDamage > 0 && !isSettlingRaid) settleRaidBurst(true);
+          }
+        }, 100);
+      }
+
+      if (combatLog.length < 250) {
+        combatLog.push({ tMs: Math.max(0, nowMs - raidStartedAtMs), skill: kind });
+      }
+
+      let base = 420;
+      if (kind === 'lightning') base = 860;
+      if (kind === 'blade') { base = 510; combo = Math.min(3.5, combo + 0.3); }
+      if (kind === 'nova') base = 1050;
+
+      const auraMult = squadAuraActive ? 1.25 : 1.0;
+      const hit = Math.round(base * combo * auraMult * (0.9 + Math.random() * 0.25));
+      bufferedDamage = Math.min(9500, bufferedDamage + hit);
+      document.getElementById('bufferedDmg').textContent = bufferedDamage.toLocaleString();
+      document.getElementById('comboMult').textContent = 'x' + combo.toFixed(1);
+
+      playRaidSynthSfx(kind);
+      triggerTactileHaptic(kind === 'nova' ? 'heavy' : kind === 'lightning' ? 'medium' : 'light');
+      spawnPopup('+' + hit.toLocaleString());
+
+      const isFirstSortie = session && Number(session.sponsoredMovesUsed || 0) === 0;
+      const strikeThreshold = isFirstSortie ? 3 : 6;
+      const idleMs = isFirstSortie ? 1400 : 2200;
+      if (autoSettleTimer) clearTimeout(autoSettleTimer);
+      if (combatLog.length >= strikeThreshold && !isSettlingRaid) {
+        settleRaidBurst(true);
+      } else {
+        autoSettleTimer = setTimeout(() => {
+          if (bufferedDamage > 0 && !isSettlingRaid) settleRaidBurst(true);
+        }, idleMs);
+      }
+    }
+
+    let raidAudioCtx = null;
+    let sfxMuted = false;
+    let lastSfxAtMs = 0;
+    let lastHapticAtMs = 0;
+    let activeSfxVoices = 0;
+    try { sfxMuted = localStorage.getItem('chronoraid_sfx_muted') === '1'; } catch (_) {}
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && raidAudioCtx && raidAudioCtx.state === 'running') {
+        raidAudioCtx.suspend().catch(() => {});
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (raidAudioCtx && raidAudioCtx.state === 'running') {
+        raidAudioCtx.suspend().catch(() => {});
+      }
+    });
+
+    function syncSfxButtonUi() {
+      const btn = document.getElementById('btnToggleSfx');
+      if (btn) btn.textContent = sfxMuted ? '🔇 Mute' : '🔊 SFX';
+    }
+
+    function toggleRaidSfx() {
+      sfxMuted = !sfxMuted;
+      try { localStorage.setItem('chronoraid_sfx_muted', sfxMuted ? '1' : '0'); } catch (_) {}
+      syncSfxButtonUi();
+      if (!sfxMuted) playRaidSynthSfx('blade');
+    }
+
+    function triggerTactileHaptic(weight = 'light') {
+      const nowMs = Date.now();
+      if (weight !== 'victory' && nowMs - lastHapticAtMs < 55) return;
+      lastHapticAtMs = nowMs;
+      if (isInsideTelegramMiniApp && tgWebApp && tgWebApp.HapticFeedback) {
+        try {
+          if (weight === 'victory' && tgWebApp.HapticFeedback.notificationOccurred) {
+            tgWebApp.HapticFeedback.notificationOccurred('success');
+            return;
+          }
+          if (tgWebApp.HapticFeedback.impactOccurred) {
+            tgWebApp.HapticFeedback.impactOccurred(weight === 'heavy' ? 'heavy' : weight === 'medium' ? 'medium' : 'light');
+            return;
+          }
+        } catch (_) {}
+      }
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(weight === 'heavy' ? 22 : weight === 'victory' ? [14, 30, 20] : 10); } catch (_) {}
+      }
+    }
+
+    function playRaidSynthSfx(kind) {
+      if (sfxMuted) return;
+      const nowMs = Date.now();
+      if (kind !== 'victory' && (nowMs - lastSfxAtMs < 55 || activeSfxVoices >= 6)) return;
+      lastSfxAtMs = nowMs;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!raidAudioCtx) raidAudioCtx = new Ctx();
+        if (raidAudioCtx.state === 'suspended') raidAudioCtx.resume().catch(() => {});
+        const now = raidAudioCtx.currentTime;
+        const bindCleanDisconnect = (oscNode, gainNode) => {
+          activeSfxVoices += 1;
+          oscNode.onended = () => {
+            activeSfxVoices = Math.max(0, activeSfxVoices - 1);
+            try { oscNode.disconnect(); gainNode.disconnect(); } catch (_) {}
+          };
+        };
+        if (kind === 'victory') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = raidAudioCtx.createOscillator();
+            const g = raidAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            g.gain.setValueAtTime(0.06, now + i * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.055 + 0.16);
+            osc.connect(g);
+            g.connect(raidAudioCtx.destination);
+            bindCleanDisconnect(osc, g);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.17);
+          });
+          return;
+        }
+        const osc = raidAudioCtx.createOscillator();
+        const gain = raidAudioCtx.createGain();
+        bindCleanDisconnect(osc, gain);
+        if (kind === 'nova') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.15);
+          gain.gain.setValueAtTime(0.085, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+          osc.connect(gain);
+          gain.connect(raidAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.165);
+        } else if (kind === 'blade') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1320, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.065);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
+          osc.connect(gain);
+          gain.connect(raidAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(185, now + 0.085);
+          gain.gain.setValueAtTime(0.065, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+          osc.connect(gain);
+          gain.connect(raidAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+        }
+      } catch (_) {}
+    }
+
+    function spawnPopup(text) {
+      const stage = document.getElementById('bossStage');
+      if (!stage) return;
+      const existing = stage.querySelectorAll('.dmg-pop');
+      if (existing.length >= 12 && existing[0]) existing[0].remove();
+      const el = document.createElement('div');
+      el.className = 'dmg-pop';
+      el.textContent = text;
+      el.style.left = (38 + Math.random() * 24) + '%';
+      el.style.top = (28 + Math.random() * 24) + '%';
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 650);
+    }
+
+    async function settleRaidBurst(isAuto = false) {
+      if (!session || isSettlingRaid) return;
+      if (combatLog.length === 0) {
+        if (isAuto) return;
+        triggerAttack('lightning');
+        return;
+      }
+      if (autoSettleTimer) { clearTimeout(autoSettleTimer); autoSettleTimer = null; }
+      isSettlingRaid = true;
+
+      try {
+        if (!activeRaidTicket) {
+          await fetchRaidTicket();
+        }
+      } catch (_) {
+        isSettlingRaid = false;
+        return;
+      }
+      if (!activeRaidTicket) {
+        isSettlingRaid = false;
+        return;
+      }
+      const dmg = bufferedDamage > 0 ? bufferedDamage : 860;
+      const snapshotLog = [...combatLog];
+      const snapshotTicket = activeRaidTicket;
+      activeRaidTicket = '';
+      combatLog = [];
+      timerActive = false;
+      timeLeft = 90.0;
+
+      const toast = document.getElementById('statusToast');
+      toast.style.color = 'var(--cyan)';
+      toast.textContent = isAuto ? '⚡ Auto-committing raid combo on-chain/session...' : 'Signing via Session Key...';
+
+      let res, data;
+      try {
+        res = await fetch('/api/v1/raid/submit', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: session.accountId,
+            handle: session.handle,
+            chain: session.transparentChain,
+            damage: dmg,
+            payoutWallet: connectedEvmAccount || '',
+            squadAura: squadAuraActive,
+            raidTicket: snapshotTicket,
+            combatLog: snapshotLog
+          })
+        });
+        data = await res.json();
+      } catch (err) {
+        isSettlingRaid = false;
+        fetchRaidTicket();
+        return;
+      }
+      isSettlingRaid = false;
+      fetchRaidTicket();
+
+      if (!res.ok) {
+        const isCapHit = Boolean(data && ((data.code === 'FREE_GAS_CAP_REACHED') || (data.error && String(data.error).includes('FREE_GAS_CAP'))));
+        if (isCapHit) {
+          bufferedDamage = dmg;
+          combatLog = snapshotLog;
+          document.getElementById('bufferedDmg').textContent = String(dmg);
+          toast.style.color = 'var(--gold)';
+          toast.textContent = '⚡ Free Sorties Used — Forge a 0.001 S/KAIA Relic (+5 Instant Raids & +8% DMG) or tap TG/X (+6)!';
+          const vh = document.getElementById('victoryHeadline');
+          const vs = document.getElementById('victorySubtext');
+          if (vh) {
+            vh.style.color = 'var(--gold)';
+            vh.textContent = '⚡ OUT OF FREE SORTIES — REFILL +5 RAIDS FOR 0.001 S / KAIA (<$0.0005)!';
+          }
+          if (vs) {
+            vs.textContent = 'Forge an on-chain Elemental Relic (0.001 S / 0.001 KAIA • 0 Approvals) below to unlock +5 Instant Overdrive Raids & +8% Raid DMG and auto-settle your strike — or tap ✈️ TG (+3) / 𝕏 (+3) above for +6 free sorties!';
+          }
+        } else {
+          toast.style.color = 'var(--danger)';
+          toast.textContent = '⚠️ ' + ((data && data.error) || 'Raid submission rejected');
+        }
+        document.getElementById('victoryModal').classList.add('open');
+        return;
+      }
+
+      bufferedDamage = 0;
+      combo = 1.0;
+      document.getElementById('bufferedDmg').textContent = '0';
+      document.getElementById('comboMult').textContent = 'x1.0';
+      renderBossHp(data.bossRemainingHp, bossData ? bossData.max_hp : 250000);
+      document.getElementById('valPool').textContent = '$' + data.activePrizePoolUsd.toFixed(2);
+      updateQuotaBadge(data.quota);
+      if (data.rewardVoucher) {
+        latestVoucher = data.rewardVoucher;
+        document.getElementById('web3Inspector').textContent =
+          `EIP-712 Voucher Ready (${latestVoucher.network}) • Voucher ${latestVoucher.voucherId.slice(0, 18)}… • Amount ${latestVoucher.message.amount} wei`;
+      }
+      lastSettledDamage = data.damageDealt;
+      lastSettledRank = data.bountyQualifiedRank || data.playerRank || 0;
+      if (session) session.sponsoredMovesUsed = data.quota.sponsoredMovesUsed;
+      if (data.raidStreakDays != null) renderStreakPill(data.raidStreakDays, data.raidStreakMult);
+      if (data.relicOverclock) {
+        const armEl = document.getElementById('lblArmoryBadge');
+        if (armEl) {
+          const a = data.relicOverclock;
+          const bTag = a.beaconHolderActive ? ' • 🟢 +10% Beacon' : '';
+          armEl.textContent = `⚡ OD Lv.${a.chronoOverdriveLevel || 0} • 🗡️ Relic Lv.${a.power || 0} (${Number(a.bonusMult || 1).toFixed(2)}x)${bTag}`;
+        }
+      }
+      syncAirdropQuickStepPills({ raidVerified: true });
+      const inpAwAfterRaid = document.getElementById('inpAirdropWallet');
+      if (inpAwAfterRaid && /^0x[0-9a-fA-F]{40}$/.test(inpAwAfterRaid.value.trim())) {
+        checkChronoAirdropEligibility(inpAwAfterRaid.value.trim());
+      } else if (window.location.pathname === '/airdrop' || document.querySelector('.phone-frame.airdrop-first')) {
+        const abox = document.getElementById('airdropCheckResult');
+        if (abox) {
+          abox.style.color = 'var(--success)';
+          abox.textContent = `✓ Step 1 Verified (+${data.damageDealt.toLocaleString()} Boss DMG)! Now tap Step 2 (Join TG) & paste your 0x address above to claim 12,500 $CHRONO!`;
+        }
+        if (inpAwAfterRaid && !inpAwAfterRaid.value) {
+          try { inpAwAfterRaid.focus({ preventScroll: true }); } catch (_) {}
+        }
+      }
+      const rankLabel = data.playerRank ? ` • Global Rank #${data.playerRank}` : '';
+      const pactNote = data.pactAssist ? ` • +${data.pactAssist.assistDamageMirrored} Co-Op Assist Mirrored!` : '';
+      toast.style.color = 'var(--success)';
+      toast.textContent = `✓ Settled ${data.damageDealt.toLocaleString()} DMG${rankLabel}${pactNote}`;
+      playRaidSynthSfx('victory');
+      triggerTactileHaptic('victory');
+      const podiumNote = data.bountyQualifiedRank
+        ? ` — BOUNTY PODIUM #${data.bountyQualifiedRank} (${data.projectedDailyPayout})!`
+        : (data.playerRank ? ` — GLOBAL RANK #${data.playerRank}!` : '!');
+      const vhOk = document.getElementById('victoryHeadline');
+      const vsOk = document.getElementById('victorySubtext');
+      if (vhOk) {
+        vhOk.style.color = 'var(--success)';
+        vhOk.textContent = `🏆 +${data.damageDealt.toLocaleString()} DMG RECORDED${podiumNote}`;
+      }
+      if (vsOk) {
+        vsOk.textContent = 'Bind your 0x EVM Address to lock a 00:00 UTC Top-3 Mainnet Payout (2.025 KAIA + 2.025 S) & claim your 0.05 Instant First-Blood Bounty:';
+      }
+      if (connectedEvmAccount) {
+        document.getElementById('inpVictoryWallet').value = connectedEvmAccount;
+      }
+      document.getElementById('victoryModal').classList.add('open');
+      await loadLeaderboard();
+    }
+
+    async function bindPayoutAndClaimFirstBlood() {
+      if (!session || !session.accountId) return;
+      const inp = document.getElementById('inpVictoryWallet');
+      const wallet = String((inp && inp.value) || connectedEvmAccount || '').trim();
+      const statusEl = document.getElementById('bountyLockStatus');
+      statusEl.style.display = 'block';
+      if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
+        statusEl.style.color = 'var(--danger)';
+        statusEl.textContent = 'Paste a valid 42-char 0x EVM address (or click Connect EVM Wallet below) to lock your Mainnet payout!';
+        return;
+      }
+      statusEl.style.color = 'var(--cyan)';
+      statusEl.textContent = '⏳ Locking Top-3 Podium Rank & checking 0.05 First-Blood Mainnet Voucher...';
+      try {
+        const fbRes = await fetch('/api/v1/bounty/first-blood', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: session.accountId,
+            handle: session.handle,
+            chain: session.transparentChain,
+            payoutWallet: wallet
+          })
+        });
+        const fbData = await fbRes.json();
+        const bindRes = await fetch('/api/v1/session/bind-wallet', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: session.accountId,
+            handle: session.handle,
+            chain: session.transparentChain,
+            payoutWallet: wallet
+          })
+        });
+        const bindData = await bindRes.json();
+        if (!bindRes.ok) {
+          throw new Error((bindData && bindData.error) || 'WALLET_BIND_REJECTED');
+        }
+        session.payoutWallet = bindData.payoutWallet || wallet;
+        statusEl.style.color = 'var(--success)';
+        const proj = bindData.projectedDailyPayout ? `Projected 00:00 UTC Payout: ${bindData.projectedDailyPayout} (#${bindData.bountyQualifiedRank})` : 'Wallet bound to leaderboard';
+        const vBtn = document.getElementById('btnVictoryClaimBounty');
+        if (fbData && fbData.instantPushTxHash && /^0x[0-9a-fA-F]{64}$/.test(String(fbData.instantPushTxHash))) {
+          const expBase = (session && session.transparentChain === 'kaia') ? 'https://kaiascan.io' : 'https://sonicscan.org';
+          renderConfirmedTxNotice(
+            statusEl,
+            `🎉 Sent ${fbData.instantPushAmountHuman || '0.01'} Gas-Free Welcome Drop + ${proj} (+0.05 First-Blood Voucher)!`,
+            expBase,
+            String(fbData.instantPushTxHash)
+          );
+          if (vBtn && fbData.voucher) {
+            vBtn.style.display = 'block';
+            vBtn.textContent = `💰 Also Claim ${fbData.voucher.amount_human || '0.05'} First-Blood Voucher On-Chain!`;
+          }
+        } else if (fbData && fbData.voucher) {
+          statusEl.textContent = `✓ ${proj} • 0.05 First-Blood Voucher Signed! Tap below to claim & withdraw on-chain now!`;
+          if (vBtn) {
+            vBtn.style.display = 'block';
+            vBtn.textContent = `💰 Claim ${fbData.voucher.amount_human || '0.05'} Mainnet Bounty On-Chain Now!`;
+          }
+        } else {
+          statusEl.textContent = `✓ ${proj}! ${fbData && fbData.note ? fbData.note : ''}`;
+          try {
+            const cRes = await fetch('/api/v1/bounty/claimable?wallet=' + encodeURIComponent(wallet));
+            const cJson = await cRes.json();
+            if (vBtn && Array.isArray(cJson.vouchers) && cJson.vouchers.length > 0) {
+              vBtn.style.display = 'block';
+              vBtn.textContent = `💰 Claim ${cJson.vouchers[0].amount_human || 'Mainnet'} Bounty Voucher On-Chain Now!`;
+            }
+          } catch (_) {}
+        }
+        await loadLeaderboard();
+      } catch (err) {
+        statusEl.style.color = 'var(--danger)';
+        statusEl.textContent = 'Bind error: ' + (err.message || String(err));
+      }
+    }
+
+    function shareBattleReceiptCard() {
+      const shareLink = getPersonalizedReceiptUrl();
+      const dmgTxt = lastSettledDamage > 0 ? `${lastSettledDamage.toLocaleString()} DMG` : 'a critical combo';
+      const msg = `⚔️ Just dealt ${dmgTxt} to the ChronoRaid Mainnet Boss! Join my 2-Player Co-Op Pact (+20% Assist DMG & +5 Free Moves) or try to steal my 2.025 $KAIA + 2.025 S Top-3 Bounty! #Kaia #Sonic #Web3Gaming`;
+      if (navigator.share && !isInsideTelegramMiniApp) {
+        navigator.share({ title: 'ChronoRaid Co-Op Bounty Pact', text: msg, url: shareLink }).catch(() => {});
+        return;
+      }
+      if (isInsideTelegramMiniApp) {
+        const tgTarget = 'https://t.me/share/url?url=' + encodeURIComponent(shareLink) + '&text=' + encodeURIComponent(msg);
+        if (tgWebApp && tgWebApp.openTelegramLink) tgWebApp.openTelegramLink(tgTarget);
+        else window.open(tgTarget, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(shareLink), '_blank', 'noopener,noreferrer');
+    }
+
+    async function activatePass(txHash, chainId) {
+      if (!session || !/^0x[0-9a-fA-F]{64}$/.test(String(txHash || ''))) return;
+      const res = await fetch('/api/v1/session/activate-pass', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          accountId: session.accountId,
+          txHash,
+          chainId,
+          payerWallet: connectedEvmAccount || ''
+        })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        session.seasonPassActive = true;
+        updateQuotaBadge({ seasonPassActive: true });
+        document.getElementById('valPool').textContent = '$' + data.active_prize_pool_usd.toFixed(2);
+        const toast = document.getElementById('statusToast');
+        toast.style.color = 'var(--gold)';
+        toast.textContent = '★ Season Raider Pass Verified On-Chain! (81% Pool / 15% Referrer / 4% Treasury)';
+      }
+    }
+
+    async function registerReferral() {
+      const handle = document.getElementById('inpHandle').value.trim();
+      const contact = document.getElementById('inpContact').value.trim();
+      if (!handle) return;
+      localStorage.setItem('chronoraid_handle', handle);
+
+      const res = await fetch('/api/v1/waitlist/register', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          handle,
+          contact,
+          referrer: referrerParam,
+          chain: session ? session.transparentChain : 'sonic'
+        })
+      });
+      const data = await res.json();
+      if (res.ok && /^0x[0-9a-fA-F]{40}$/.test(String(data.founderWallet || ''))) {
+        const link = window.location.origin + '/?ref=' + data.founderWallet;
+        const box = document.getElementById('refBox');
+        box.style.display = 'block';
+        box.replaceChildren();
+        const strong = document.createElement('strong');
+        strong.textContent = '✓ 15% On-Chain Referral Link Ready (Tap to Copy):';
+        const br = document.createElement('br');
+        const span = document.createElement('span');
+        span.textContent = link;
+        box.appendChild(strong);
+        box.appendChild(br);
+        box.appendChild(span);
+        currentRefCopyUrl = link;
+        document.getElementById('waitlistCounter').textContent = data.totalWaitlistCount + ' Raiders';
+      }
+    }
+
+    function getActiveReferralUrl() {
+      const refAddr = connectedEvmAccount || (session && (session.payoutWallet || session.accountId)) || '';
+      return window.location.origin + (/^0x[0-9a-fA-F]{40}$/.test(refAddr) ? '/?pact=' + refAddr : '/');
+    }
+
+    function getPersonalizedReceiptUrl() {
+      const refAddr = (session && session.accountId) || connectedEvmAccount || '';
+      if (!/^0x[0-9a-fA-F]{40}$/.test(refAddr)) return getActiveReferralUrl();
+      const qs = new URLSearchParams();
+      if (session && session.handle) qs.set('raider', session.handle);
+      if (lastSettledDamage > 0) qs.set('dmg', String(lastSettledDamage));
+      if (lastSettledRank > 0) qs.set('rk', String(lastSettledRank));
+      return `${window.location.origin}/r/${refAddr}${qs.toString() ? '?' + qs.toString() : ''}`;
+    }
+
+    async function loadGrowthDrop() {
+      try {
+        const res = await fetch('/api/v1/growth/latest');
+        growthDrop = await res.json();
+        renderGrowthBulletin();
+      } catch (_) {}
+    }
+
+    function renderGrowthBulletin() {
+      if (!growthDrop || !growthDrop.posts) return;
+      const post = growthDrop.posts[currentLang] || growthDrop.posts.en || '';
+      document.getElementById('growthPostText').textContent = post;
+      document.getElementById('growthBadge').textContent =
+        growthDrop.source === 'firestore-growth-localizer' ? '🟢 Live AI Drop' : '⚡ Ready';
+    }
+
+    function shareViral(channel) {
+      squadAuraActive = true;
+      localStorage.setItem('chronoraid_squad_aura', '1');
+      document.getElementById('statusToast').style.color = 'var(--gold)';
+      document.getElementById('statusToast').textContent = '🔥 +25% Squad Referral Damage Aura Activated!';
+      const baseText = (growthDrop && growthDrop.posts && (growthDrop.posts[currentLang] || growthDrop.posts.en))
+        || '⚡ Raid the ChronoRaid Arena World Boss in 90s (Kaia + Sonic) & earn 15% instant on-chain referrals!';
+      const shareUrl = getActiveReferralUrl();
+      const fullText = `${baseText} ${shareUrl}`;
+      let target = '';
+      if (channel === 'x') {
+        target = 'https://x.com/intent/tweet?text=' + encodeURIComponent(baseText) + '&url=' + encodeURIComponent(shareUrl);
+      } else if (channel === 'telegram') {
+        target = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(baseText);
+      } else if (channel === 'line') {
+        target = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(fullText);
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullText).catch(() => {});
+      }
+      if (channel === 'telegram' && isInsideTelegramMiniApp && tgWebApp.openTelegramLink) {
+        tgWebApp.openTelegramLink(target);
+        return;
+      }
+      if (target) window.open(target, '_blank', 'noopener,noreferrer');
+    }
+
+    async function loadContractsMeta() {
+      try {
+        const res = await fetch('/api/v1/contracts/meta');
+        contractsMeta = await res.json();
+        // Q4M-FE-22: Runtime cross-check of PINNED_SELECTORS against server keccak CONTRACT_SELECTORS
+        if (contractsMeta && contractsMeta.selectors) {
+          for (const [selName, pinnedHex] of Object.entries(PINNED_SELECTORS)) {
+            if (contractsMeta.selectors[selName] && contractsMeta.selectors[selName] !== pinnedHex) {
+              throw new Error(`ABI_SELECTOR_DRIFT_DETECTED: ${selName}`);
+            }
+          }
+        }
+        const isMain = contractsMeta.networkMode === 'mainnet';
+        const modeTag = isMain ? '🟢 MAINNET' : 'TESTNET';
+        document.getElementById('solcBadge').textContent = `${String(contractsMeta.compiler || 'solc 0.8.24').split('+')[0]} • ${modeTag}`;
+        document.getElementById('lblKaiaVaultPool').textContent = isMain ? 'Kaia Mainnet Pool (8217)' : 'Kaia Vault Pool (1001)';
+        document.getElementById('lblSonicVaultPool').textContent = isMain ? 'Sonic Mainnet Pool (146)' : 'Sonic Vault Pool (14601)';
+        document.getElementById('btnSwitchKaia').textContent = isMain ? 'Switch Kaia Mainnet (8217)' : 'Switch Kaia Kairos (1001)';
+        document.getElementById('btnSwitchSonic').textContent = isMain ? 'Switch Sonic Mainnet (146)' : 'Switch Sonic Testnet (14601)';
+
+        if (isMain) {
+          const pinnedVault = PINNED_CHAIN_CONFIG[8217].vaultAddress;
+          document.getElementById('heroMainnetBadge').textContent = '🟢 MAINNET LIVE • KAIA 8217 × SONIC 146';
+          const sub = document.getElementById('vaultSubtitle');
+          sub.replaceChildren();
+          sub.appendChild(document.createTextNode('Live on '));
+          const kLink = document.createElement('a');
+          kLink.href = `https://kaiascan.io/address/${pinnedVault}`;
+          kLink.target = '_blank';
+          kLink.rel = 'noopener noreferrer';
+          kLink.style.color = 'var(--cyan)';
+          kLink.textContent = 'Kaia Mainnet ↗';
+          sub.appendChild(kLink);
+          sub.appendChild(document.createTextNode(' & '));
+          const sLink = document.createElement('a');
+          sLink.href = `https://sonicscan.org/address/${pinnedVault}`;
+          sLink.target = '_blank';
+          sLink.rel = 'noopener noreferrer';
+          sLink.style.color = 'var(--success)';
+          sLink.textContent = 'Sonic Mainnet ↗';
+          sub.appendChild(sLink);
+          sub.appendChild(document.createTextNode(' at '));
+          const stAddr = document.createElement('strong');
+          stAddr.style.color = 'var(--gold)';
+          stAddr.textContent = `${pinnedVault.slice(0, 6)}…${pinnedVault.slice(-4)}`;
+          sub.appendChild(stAddr);
+          sub.appendChild(document.createTextNode('. Atomic 81% / 15% / 4% split.'));
+        }
+        document.getElementById('web3Inspector').textContent =
+          `Kaia (8217): ${PINNED_CHAIN_CONFIG[8217].vaultAddress} • Sonic (146): ${PINNED_CHAIN_CONFIG[146].vaultAddress}`;
+      } catch (_) {}
+    }
+
+    function switchActiveChain(family) {
+      const isMain = !contractsMeta || contractsMeta.networkMode === 'mainnet';
+      const cid = family === 'kaia' ? (isMain ? 8217 : 1001) : (isMain ? 146 : 14601);
+      return switchPinnedNetwork(cid);
+    }
+
+    async function connectExternalWallet() {
+      const box = document.getElementById('web3Inspector');
+      const prov = getProvider();
+      if (!prov) {
+        renderWalletPills();
+        box.textContent = 'No injected browser wallet detected — use the 1-tap MetaMask / OKX buttons above or paste any 0x address in the Victory Modal!';
+        return;
+      }
+      attachProviderEvents(prov);
+      try {
+        const accounts = await prov.request({ method: 'eth_requestAccounts' });
+        const cand = (accounts && accounts[0]) ? String(accounts[0]).trim() : '';
+        if (!/^0x[0-9a-fA-F]{40}$/.test(cand)) {
+          throw new Error('INVALID_ACCOUNT_FROM_PROVIDER');
+        }
+        connectedEvmAccount = cand;
+        const chainHex = await prov.request({ method: 'eth_chainId' });
+        const cid = parseInt(String(chainHex || '0x0'), 16);
+        document.getElementById('btnConnectWeb3').textContent =
+          `🟢 Connected ${connectedEvmAccount.slice(0, 6)}…${connectedEvmAccount.slice(-4)} (Chain ${cid})`;
+        const vInp = document.getElementById('inpVictoryWallet');
+        if (vInp && !vInp.value) vInp.value = connectedEvmAccount;
+        const aInp = document.getElementById('inpAirdropWallet');
+        if (aInp && !aInp.value) aInp.value = connectedEvmAccount;
+        if (session && session.accountId && connectedEvmAccount && !session.payoutWallet) {
+          fetch('/api/v1/session/bind-wallet', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({
+              accountId: session.accountId,
+              handle: session.handle,
+              chain: session.transparentChain,
+              payoutWallet: connectedEvmAccount
+            })
+          }).then(() => loadLeaderboard()).catch(() => {});
+        }
+        box.textContent = `Active Web3 Signer: ${connectedEvmAccount} on chainId ${cid}. Bound for Midnight Top-3 & First-Blood Bounties!`;
+        await Promise.all([loadOnChainVaultState(), checkChronoAirdropEligibility(connectedEvmAccount)]);
+      } catch (err) {
+        box.textContent = 'Wallet connect cancelled: ' + (err.message || String(err));
+      }
+    }
+
+    async function switchPinnedNetwork(chainIdNum) {
+      const box = document.getElementById('web3Inspector');
+      const prov = getProvider();
+      const net = PINNED_CHAIN_CONFIG[chainIdNum];
+      if (!prov || !net) {
+        box.textContent = 'Connect an EVM browser wallet (Rabby / MetaMask / Kaia / OKX) to switch networks.';
+        return;
+      }
+      try {
+        await prov.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: net.chainIdHex }]
+        });
+        box.textContent = `✓ Switched wallet to ${net.name} (chainId ${net.chainId})`;
+      } catch (switchErr) {
+        if (switchErr.code === 4902 || String(switchErr.message || '').includes('Unrecognized')) {
+          try {
+            await prov.request({
+              method: 'wallet_addEthereumChain',
+              params: [{
+                chainId: net.chainIdHex,
+                chainName: net.name,
+                nativeCurrency: net.nativeCurrency,
+                rpcUrls: [...net.rpcUrls],
+                blockExplorerUrls: [...net.blockExplorerUrls]
+              }]
+            });
+            box.textContent = `✓ Added & switched to ${net.name} (${net.chainId})`;
+          } catch (addErr) {
+            box.textContent = 'Network add rejected: ' + (addErr.message || String(addErr));
+          }
+        } else {
+          box.textContent = 'Switch failed: ' + (switchErr.message || String(switchErr));
+        }
+      }
+    }
+
+    async function signLatestVoucher() {
+      const box = document.getElementById('web3Inspector');
+      if (!latestVoucher || !latestVoucher.message) {
+        box.textContent = 'Commit at least one Raid Burst above first to mint an EIP-712 RewardClaim voucher.';
+        return;
+      }
+      const prov = getProvider();
+      if (!prov || !connectedEvmAccount) {
+        box.textContent = `Preview EIP-712 Digest: ${String(latestVoucher.voucherId || '')} (Connect wallet to sign with eth_signTypedData_v4)`;
+        return;
+      }
+      try {
+        const chainHex = await prov.request({ method: 'eth_chainId' });
+        const cid = parseInt(String(chainHex || '0x0'), 16);
+        const net = PINNED_CHAIN_CONFIG[cid];
+        if (!net || !net.vaultAddress) {
+          box.textContent = 'Switch to Kaia Mainnet (8217) or Sonic Mainnet (146) before signing EIP-712 RewardClaim.';
+          return;
+        }
+        // Strict pinned EIP-712 domain & schema validation (remediates Q4M-FE-12 & Q4M-FE-22)
+        const typedData = {
+          types: {
+            EIP712Domain: [
+              { name: 'name', type: 'string' },
+              { name: 'version', type: 'string' },
+              { name: 'chainId', type: 'uint256' },
+              { name: 'verifyingContract', type: 'address' }
+            ],
+            RewardClaim: [
+              { name: 'raidDay', type: 'uint256' },
+              { name: 'player', type: 'address' },
+              { name: 'token', type: 'address' },
+              { name: 'amount', type: 'uint256' },
+              { name: 'nonce', type: 'uint256' }
+            ]
+          },
+          primaryType: 'RewardClaim',
+          domain: {
+            name: 'ChronoRaidArena',
+            version: '1',
+            chainId: net.chainId,
+            verifyingContract: net.vaultAddress
+          },
+          message: {
+            raidDay: String(BigInt(latestVoucher.message.raidDay)),
+            player: connectedEvmAccount,
+            token: '0x0000000000000000000000000000000000000000',
+            amount: String(BigInt(latestVoucher.message.amount)),
+            nonce: String(BigInt(latestVoucher.message.nonce))
+          }
+        };
+        const sig = await prov.request({
+          method: 'eth_signTypedData_v4',
+          params: [connectedEvmAccount, JSON.stringify(typedData)]
+        });
+        box.textContent = `✓ Signed EIP-712 RewardClaim: ${String(sig).slice(0, 26)}…`;
+      } catch (err) {
+        box.textContent = 'Signature cancelled: ' + (err.message || String(err));
+      }
+    }
+
+    async function loadOnChainVaultState() {
+      try {
+        const q = /^0x[0-9a-fA-F]{40}$/.test(connectedEvmAccount) ? '?player=' + encodeURIComponent(connectedEvmAccount) : '';
+        const res = await fetch('/api/v1/contracts/onchain' + q);
+        const st = await res.json();
+        if (st.kaia && st.kaia.reachable) {
+          document.getElementById('valKaiaOnchain').textContent = st.kaia.activePrizePoolFormatted;
+        }
+        if (st.sonic && st.sonic.reachable) {
+          document.getElementById('valSonicOnchain').textContent = st.sonic.activePrizePoolFormatted;
+        }
+        if (connectedEvmAccount && ((st.kaia && st.kaia.reachable) || (st.sonic && st.sonic.reachable))) {
+          const kClaim = st.kaia && st.kaia.reachable ? st.kaia.playerClaimableFormatted : '0 KAIA';
+          const sClaim = st.sonic && st.sonic.reachable ? st.sonic.playerClaimableFormatted : '0 S';
+          document.getElementById('web3Inspector').textContent =
+            `Vault: ${PINNED_CHAIN_CONFIG[146].vaultAddress} • Your Pull-Claimable Balance: ${kClaim} | ${sClaim}`;
+        }
+      } catch (_) {}
+    }
+
+    function resolvePinnedNetwork(chainIdNum) {
+      const pinned = PINNED_CHAIN_CONFIG[chainIdNum];
+      if (!pinned || !pinned.vaultAddress) return null;
+      return pinned;
+    }
+
+    function resolveReferrerWord() {
+      if (
+        /^0x[0-9a-fA-F]{40}$/.test(referrerParam) &&
+        referrerParam.toLowerCase() !== connectedEvmAccount.toLowerCase() &&
+        !BLOCKED_REFERRER_CONTRACTS.has(referrerParam.toLowerCase())
+      ) {
+        return encAddress(referrerParam);
+      }
+      return '0'.repeat(64);
+    }
+
+    function renderConfirmedTxNotice(targetBox, prefixText, explorerBase, txHash) {
+      targetBox.replaceChildren();
+      const strong = document.createElement('strong');
+      strong.textContent = prefixText;
+      targetBox.appendChild(strong);
+      if (/^0x[0-9a-fA-F]{64}$/.test(String(txHash || ''))) {
+        const validHref = safeHttpsUrl(`${explorerBase}/tx/${txHash}`);
+        if (validHref) {
+          targetBox.appendChild(document.createTextNode(' '));
+          const a = document.createElement('a');
+          a.href = validHref;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.style.color = 'var(--gold)';
+          a.textContent = 'View on Explorer ↗';
+          targetBox.appendChild(a);
+        }
+      }
+    }
+
+    async function sendContractTx({ targetKind, data, valueWei, label, onConfirmed }) {
+      const box = document.getElementById('web3Inspector');
+      const prov = getProvider();
+      if (!prov || !connectedEvmAccount) {
+        await connectExternalWallet();
+        if (!getProvider() || !connectedEvmAccount) {
+          box.textContent = 'Click "Connect EVM Wallet" first, then switch to Kaia Mainnet (8217) or Sonic Mainnet (146).';
+          return;
+        }
+      }
+      const activeProv = getProvider();
+      const chainHex = await activeProv.request({ method: 'eth_chainId' });
+      const cid = parseInt(String(chainHex || '0x0'), 16);
+      const net = resolvePinnedNetwork(cid);
+      if (!net) {
+        box.textContent = `Wallet is on chainId ${cid} — click "Switch Kaia Mainnet (8217)" or "Switch Sonic Mainnet (146)" first!`;
+        return;
+      }
+      const to = targetKind === 'relic' ? net.relicAddress : (targetKind === 'chrono' ? net.chronoAddress : net.vaultAddress);
+      if (!/^0x[0-9a-fA-F]{40}$/.test(to)) {
+        box.textContent = `${label} contract address unavailable on ${net.name}.`;
+        return;
+      }
+      const valHex = '0x' + BigInt(valueWei).toString(16);
+      try {
+        box.textContent = `Confirm ${label} on ${net.name} in your wallet...`;
+        const rawTxHash = await activeProv.request({
+          method: 'eth_sendTransaction',
+          params: [{ from: connectedEvmAccount, to, value: valHex, data }]
+        });
+        const txHash = String(rawTxHash || '').trim();
+        if (!/^0x[0-9a-fA-F]{64}$/.test(txHash)) {
+          throw new Error('INVALID_TX_HASH_FROM_PROVIDER');
+        }
+        box.textContent = `⏳ Broadcast ${label}! Waiting for block confirmation... (${txHash.slice(0, 16)}…)`;
+        for (let i = 0; i < 22; i++) {
+          await new Promise((r) => setTimeout(r, 2000));
+          const receipt = await activeProv.request({
+            method: 'eth_getTransactionReceipt',
+            params: [txHash]
+          });
+          if (receipt) {
+            if (parseInt(String(receipt.status || '0x0'), 16) === 1) {
+              renderConfirmedTxNotice(box, `✓ ${label} Confirmed On-Chain!`, net.blockExplorerUrls[0], txHash);
+              if (onConfirmed) await onConfirmed(net, txHash);
+              await loadOnChainVaultState();
+            } else {
+              box.textContent = `⚠️ Transaction reverted: ${txHash}`;
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        box.textContent = `${label} cancelled/failed: ` + (err.message || String(err));
+      }
+    }
+
+    async function txPurchasePassOnChain() {
+      const amountWei = 50_000_000_000_000_000n; // 0.05 KAIA or S
+      const data = assertCalldataWords(
+        PINNED_SELECTORS.purchaseSeasonPass +
+          encAddress('0x0000000000000000000000000000000000000000') +
+          encUint256(amountWei) +
+          resolveReferrerWord(),
+        3
+      );
+      await sendContractTx({
+        targetKind: 'vault',
+        data,
+        valueWei: amountWei,
+        label: 'Season Raider Pass (0.05 • 81/15/4 Split)',
+        onConfirmed: async (net, txHash) => { await activatePass(txHash, net.chainId); }
+      });
+    }
+
+    async function txEnterRaidOnChain() {
+      const amountWei = 10_000_000_000_000_000n; // 0.01 KAIA or S
+      const raidDay = BigInt(bossData && bossData.day_index ? bossData.day_index : 1);
+      const data = assertCalldataWords(
+        PINNED_SELECTORS.enterBossRaid +
+          encUint256(raidDay) +
+          encAddress('0x0000000000000000000000000000000000000000') +
+          encUint256(amountWei) +
+          resolveReferrerWord(),
+        4
+      );
+      await sendContractTx({
+        targetKind: 'vault',
+        data,
+        valueWei: amountWei,
+        label: 'Ranked Boss Raid Entry (0.01)',
+        onConfirmed: async () => { await settleRaidBurst(false); }
+      });
+    }
+
+    async function txForgeRelicOnChain(preferredChain = '') {
+      const feeWei = 1_000_000_000_000_000n; // 0.001 KAIA/S on Mainnet (<$0.0005)
+      const wk = String((bossData && bossData.elemental_weakness) || '').toLowerCase();
+      const relicId = wk.includes('solar') ? 2 : wk.includes('frost') ? 3 : wk.includes('chrono') ? 4 : 1;
+      const toast = document.getElementById('statusToast');
+      const vSub = document.getElementById('lblVictoryRelicSub');
+      const aBox = document.getElementById('airdropCheckResult');
+
+      const prov = getProvider();
+      if (!prov) {
+        renderWalletPills();
+        const hint = 'Open in MetaMask / Rabby / OKX / Kaia Wallet to forge your 0.001 S / 0.001 KAIA (+8% DMG) Elemental Relic!';
+        if (toast) { toast.style.color = 'var(--gold)'; toast.textContent = hint; }
+        if (vSub) vSub.textContent = hint;
+        if (aBox) { aBox.style.color = 'var(--gold)'; aBox.textContent = hint; }
+        return;
+      }
+      if (!connectedEvmAccount) {
+        await connectExternalWallet();
+        if (!connectedEvmAccount) return;
+      }
+      const activeProv = getProvider();
+      try {
+        const chainHex = await activeProv.request({ method: 'eth_chainId' });
+        const curCid = parseInt(String(chainHex || '0x0'), 16);
+        const wantChain = preferredChain || (session && session.transparentChain) || 'sonic';
+        const targetCid = wantChain === 'kaia' ? 8217 : 146;
+        if (!resolvePinnedNetwork(curCid) || (preferredChain && curCid !== targetCid)) {
+          await switchPinnedNetwork(targetCid);
+        }
+      } catch (_) {}
+
+      const data = assertCalldataWords(PINNED_SELECTORS.forgeRelic + encUint256(relicId), 1);
+      if (toast) {
+        toast.style.color = 'var(--cyan)';
+        toast.textContent = '⏳ Confirm 0.001 Elemental Relic Forge (+8% DMG, 0 Approvals) in your wallet...';
+      }
+      if (vSub) vSub.textContent = '⏳ Confirm 0.001 S / 0.001 KAIA RelicItems.forgeRelic in your wallet...';
+      await sendContractTx({
+        targetKind: 'relic',
+        data,
+        valueWei: feeWei,
+        label: `RelicItems.forgeRelic(#${relicId} • +8% Elemental Overclock)`,
+        onConfirmed: async (net, txHash) => {
+          playRaidSynthSfx('victory');
+          triggerTactileHaptic('victory');
+          const vBtn = document.getElementById('btnVictoryForgeRelic');
+          const aBtn = document.getElementById('btnAirdropForgeRelic');
+          if (vBtn) {
+            vBtn.classList.add('forged');
+            vBtn.textContent = '✓ RELIC FORGED (+5 OVERDRIVE RAIDS, +8% DMG & AIRDROP QUALIFIED)!';
+          }
+          if (vSub) {
+            vSub.textContent = `Confirmed on ${net.name} (${txHash.slice(0, 12)}…)! +5 Overdrive Raids unlocked & 12,500 $CHRONO qualified!`;
+          }
+          if (aBtn) {
+            aBtn.style.borderColor = 'var(--success)';
+            aBtn.style.color = 'var(--success)';
+            aBtn.textContent = '✓ Elemental Relic Forged (+5 Raids • +8% DMG • Airdrop Active)!';
+          }
+          if (toast) {
+            toast.style.color = 'var(--success)';
+            toast.textContent = `✓ Forged Elemental Relic #${relicId} (+5 Instant Raids & +8% Raid DMG) on ${net.name}!`;
+          }
+          const aw = document.getElementById('inpAirdropWallet');
+          if (aw && !aw.value && connectedEvmAccount) aw.value = connectedEvmAccount;
+          const vw = document.getElementById('inpVictoryWallet');
+          if (vw && !vw.value && connectedEvmAccount) vw.value = connectedEvmAccount;
+          await refreshArmoryAndStreakHud(connectedEvmAccount, true);
+          await checkChronoAirdropEligibility(connectedEvmAccount, true);
+          if (combatLog.length > 0 && bufferedDamage > 0 && !isSettlingRaid) {
+            await settleRaidBurst(false);
+          }
+        }
+      });
+    }
+
+    async function txClaimDailyBountyOnChain() {
+      const box = document.getElementById('web3Inspector');
+      const prov = getProvider();
+      if (!prov || !connectedEvmAccount) {
+        box.textContent = 'Connect your EVM wallet first! Claim Instant 0.05 First-Blood or Midnight Top-3 (2.025 KAIA & 2.025 S) EIP-712 bounty vouchers.';
+        return;
+      }
+      try {
+        const res = await fetch('/api/v1/bounty/claimable?wallet=' + encodeURIComponent(connectedEvmAccount));
+        const payload = await res.json();
+        const chainHex = await prov.request({ method: 'eth_chainId' });
+        const cid = parseInt(String(chainHex || '0x0'), 16);
+        const match = (payload.vouchers || []).find((v) => Number(v.chain_id) === cid) || (payload.vouchers || [])[0];
+        if (!match) {
+          box.textContent = `No unclaimed EIP-712 voucher yet for ${connectedEvmAccount.slice(0, 8)}… — complete 1 Boss Raid above and click "Lock Bounty" to request your 0.05 Instant First-Blood or Midnight Top-3 Voucher!`;
+          return;
+        }
+        if (Number(match.chain_id) !== cid) {
+          box.textContent = `Voucher ready on ${match.network} (${match.amount_human}) — click Switch ${match.network} first!`;
+          return;
+        }
+        const data = assertCalldataWords(
+          PINNED_SELECTORS.claimRaidReward +
+            encUint256(match.raid_day) +
+            encAddress(match.token) +
+            encUint256(match.amount_wei) +
+            encUint8(match.v) +
+            encBytes32(match.r) +
+            encBytes32(match.s),
+          6
+        );
+        await sendContractTx({
+          targetKind: 'vault',
+          data,
+          valueWei: 0n,
+          label: `Claim Bounty Voucher (${match.amount_human})`,
+          onConfirmed: async () => { await txWithdrawOnChain(); }
+        });
+      } catch (err) {
+        box.textContent = 'Bounty check error: ' + (err.message || String(err));
+      }
+    }
+
+    async function txWithdrawOnChain() {
+      const data = assertCalldataWords(
+        PINNED_SELECTORS.withdraw + encAddress('0x0000000000000000000000000000000000000000'),
+        1
+      );
+      await sendContractTx({
+        targetKind: 'vault',
+        data,
+        valueWei: 0n,
+        label: 'ArenaVault.withdraw(native)'
+      });
+    }
+
+    function scrollToAirdropPortal() {
+      const card = document.getElementById('airdropPortalCard');
+      if (card) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+      }
+    }
+
+    function renderDexPoolPills(dexPools) {
+      const bar = document.getElementById('chronoDexLinksBar');
+      if (!bar || !dexPools) return;
+      bar.replaceChildren();
+      const specs = [
+        { url: dexPools.sonicDexScreener, label: '📈 DexScreener (Sonic)', border: 'rgba(32,227,149,0.5)' },
+        { url: dexPools.sonicGeckoTerminal, label: '🦎 GeckoTerminal (Sonic)', border: 'rgba(24,224,217,0.45)' },
+        { url: dexPools.kaiaGeckoTerminal, label: '🦎 GeckoTerminal (Kaia)', border: 'rgba(255,184,48,0.45)' },
+        { url: dexPools.sonicSwapUrl, label: '👻 Trade Sonic', border: '' },
+        { url: dexPools.kaiaSwapUrl, label: '🐉 Trade Kaia', border: '' }
+      ];
+      specs.forEach((sp) => {
+        const cleanHref = safeHttpsUrl(sp.url);
+        if (!cleanHref) return;
+        const a = document.createElement('a');
+        a.className = 'mini-btn';
+        a.style.fontSize = '10.5px';
+        a.style.padding = '5px 8px';
+        if (sp.border) a.style.borderColor = sp.border;
+        a.href = cleanHref;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = sp.label;
+        bar.appendChild(a);
+      });
+    }
+
+    async function refreshAirdropSpotsOverview() {
+      try {
+        const w = connectedEvmAccount || (document.getElementById('inpAirdropWallet') && document.getElementById('inpAirdropWallet').value.trim()) || '';
+        const qs = new URLSearchParams();
+        if (/^0x[0-9a-fA-F]{40}$/.test(w)) qs.set('wallet', w);
+        if (session && session.accountId) qs.set('accountId', session.accountId);
+        if (/^0x[0-9a-fA-F]{40}$/.test(referrerParam)) qs.set('referrer', referrerParam);
+        const res = await fetch('/api/v1/airdrop/check' + (qs.toString() ? '?' + qs.toString() : ''), {
+          headers: sessionToken ? { 'X-Session-Token': sessionToken } : {}
+        });
+        const data = await res.json();
+        if (data && data.dexPools) renderDexPoolPills(data.dexPools);
+        if (data && data.chains) {
+          const sSpots = Math.max(0, Number(data.chains.sonic ? data.chains.sonic.foundingSpotsRemaining : 100) || 0);
+          const kSpots = Math.max(0, Number(data.chains.kaia ? data.chains.kaia.foundingSpotsRemaining : 100) || 0);
+          setTextSafe('valSonicFoundingSpots', `${sSpots} / 100 Left`);
+          setTextSafe('valKaiaFoundingSpots', `${kSpots} / 100 Left`);
+          setTextSafe('topFoundingSpotsPill', `🔥 Sonic ${sSpots}/100 • Kaia ${kSpots}/100`);
+          setTextSafe('airdropSpotsBadge', `5x Founding (${sSpots + kSpots}/200 Left)`);
+        }
+      } catch (_) {}
+    }
+
+    async function checkChronoAirdropEligibility(explicitWallet = '', forceRefresh = false) {
+      const inp = document.getElementById('inpAirdropWallet');
+      const box = document.getElementById('airdropCheckResult');
+      const w = String(explicitWallet || (inp && inp.value) || connectedEvmAccount || '').trim();
+      if (inp && /^0x[0-9a-fA-F]{40}$/.test(w)) inp.value = w;
+      if (!/^0x[0-9a-fA-F]{40}$/.test(w)) {
+        box.style.color = 'var(--gold)';
+        box.textContent = 'Paste any 42-character 0x EVM address above to check live Sonic (146) & Kaia (8217) $CHRONO Genesis Airdrop eligibility (0 signature needed)!';
+        return null;
+      }
+      box.style.color = 'var(--cyan)';
+      box.textContent = `⏳ Scanning Sonic (146) & Kaia (8217) Mainnet RPC liveness for ${w.slice(0, 8)}…`;
+      try {
+        const qs = new URLSearchParams({ wallet: w });
+        if (forceRefresh) qs.set('refresh', '1');
+        if (session && session.accountId) qs.set('accountId', session.accountId);
+        if (/^0x[0-9a-fA-F]{40}$/.test(referrerParam)) qs.set('referrer', referrerParam);
+        const res = await fetch('/api/v1/airdrop/check?' + qs.toString(), {
+          headers: sessionToken ? { 'X-Session-Token': sessionToken } : {}
+        });
+        const data = await res.json();
+        if (data && data.dexPools) renderDexPoolPills(data.dexPools);
+        const s = data.chains.sonic;
+        const k = data.chains.kaia;
+        document.getElementById('valSonicFoundingSpots').textContent = `${s.foundingSpotsRemaining} / 100 Left`;
+        document.getElementById('valKaiaFoundingSpots').textContent = `${k.foundingSpotsRemaining} / 100 Left`;
+        const raidOk = data.questChecklist && data.questChecklist.raidVerified;
+        const questOk = data.questChecklist && data.questChecklist.vanguardQuestDone;
+        syncAirdropQuickStepPills({ raidVerified: raidOk, vanguardQuestDone: questOk });
+        const sBeacon = !s.hasClaimedGenesis && BigInt(s.chronoBalanceWei || '0') >= 500_000_000_000_000_000_000n;
+        const kBeacon = !k.hasClaimedGenesis && BigInt(k.chronoBalanceWei || '0') >= 500_000_000_000_000_000_000n;
+        const beaconPrefix = (sBeacon || kBeacon)
+          ? '🟢 VANGUARD BEACON HOLDER DETECTED (500 CHRONO)! '
+          : '';
+        const sTag = s.hasClaimedGenesis
+          ? `✓ CLAIMED (${s.chronoBalanceHuman})`
+          : (s.walletLivenessOk ? `🟢 ELIGIBLE: ${s.totalAllocationChrono.toLocaleString()} CHRONO` : `⚪ ${s.livenessReason}`);
+        const kTag = k.hasClaimedGenesis
+          ? `✓ CLAIMED (${k.chronoBalanceHuman})`
+          : (k.walletLivenessOk ? `🟢 ELIGIBLE: ${k.totalAllocationChrono.toLocaleString()} CHRONO` : `⚪ ${k.livenessReason}`);
+        const stepTag = `Steps: [1: ${raidOk ? '✓ Raid' : 'Tap Step 1 Below'}] [2: ${questOk ? '✓ Quest' : 'Tap Step 2 Below'}]`;
+        box.style.color = (s.walletLivenessOk || k.walletLivenessOk) ? 'var(--success)' : 'var(--gold)';
+        box.textContent = `${beaconPrefix}Sonic (146): ${sTag} | Kaia (8217): ${kTag} • ${stepTag}`;
+        refreshArmoryAndStreakHud(w);
+        return data;
+      } catch (err) {
+        box.style.color = 'var(--danger)';
+        box.textContent = 'Eligibility check error: ' + (err.message || String(err));
+        return null;
+      }
+    }
+
+    async function requestGaslessChronoPush(targetChain = 'sonic') {
+      const inp = document.getElementById('inpAirdropWallet');
+      const box = document.getElementById('airdropCheckResult');
+      const w = String((inp && inp.value) || connectedEvmAccount || '').trim();
+      if (!/^0x[0-9a-fA-F]{40}$/.test(w)) {
+        box.style.color = 'var(--gold)';
+        box.textContent = 'Paste your active 42-char 0x Sonic or Kaia wallet address above first (0 wallet connection needed)!';
+        return;
+      }
+      box.style.color = 'var(--cyan)';
+      box.textContent = `⏳ Sending 2,500 $CHRONO gas-free straight to ${w.slice(0, 8)}… on ${targetChain.toUpperCase()} (0 Wallet Connect • 0 Signature)...`;
+      try {
+        const res = await fetch('/api/v1/airdrop/gasless-push', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: session ? session.accountId : '',
+            chain: targetChain,
+            payoutWallet: w
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.tx_hash || !/^0x[0-9a-fA-F]{64}$/.test(String(data.tx_hash))) {
+          box.style.color = 'var(--gold)';
+          box.textContent = '⚠️ ' + ((data && data.error) || 'Complete Step 1 (1-Tap Boss Strike) & Step 2 (1-Tap Join TG) below first!');
+          return;
+        }
+        const explorerBase = targetChain === 'kaia' ? 'https://kaiascan.io' : 'https://sonicscan.org';
+        box.style.color = 'var(--success)';
+        renderConfirmedTxNotice(
+          box,
+          `🎉 Sent 2,500 CHRONO Gas-Free to ${w.slice(0, 6)}…${w.slice(-4)} (0 Wallet Connect)!`,
+          explorerBase,
+          String(data.tx_hash)
+        );
+      } catch (err) {
+        box.style.color = 'var(--danger)';
+        box.textContent = 'Gasless push error: ' + (err.message || String(err));
+      }
+    }
+
+    async function txClaimChronoGenesisOnChain(targetChain = 'sonic') {
+      const box = document.getElementById('airdropCheckResult');
+      const prov = getProvider();
+      if (!prov) {
+        renderWalletPills();
+        box.style.color = 'var(--gold)';
+        box.textContent = 'Open in MetaMask / OKX / Rabby (or connect browser wallet below) to pull-claim your $CHRONO tokens on-chain!';
+        return;
+      }
+      if (!connectedEvmAccount) {
+        await connectExternalWallet();
+        if (!connectedEvmAccount) return;
+      }
+      const targetCid = targetChain === 'kaia' ? 8217 : 146;
+      const chainHex = await prov.request({ method: 'eth_chainId' });
+      if (parseInt(String(chainHex || '0x0'), 16) !== targetCid) {
+        await switchPinnedNetwork(targetCid);
+      }
+      const afterHex = await prov.request({ method: 'eth_chainId' });
+      if (parseInt(String(afterHex || '0x0'), 16) !== targetCid) {
+        box.style.color = 'var(--danger)';
+        box.textContent = `Please approve switching your wallet to ${targetChain === 'kaia' ? 'Kaia Mainnet (8217)' : 'Sonic Mainnet (146)'} to claim.`;
+        return;
+      }
+
+      box.style.color = 'var(--cyan)';
+      box.textContent = `⏳ Requesting air-gapped EIP-712 $CHRONO Genesis Voucher for ${connectedEvmAccount.slice(0, 8)}… on ${targetChain.toUpperCase()}...`;
+      try {
+        const cleanRef = (/^0x[0-9a-fA-F]{40}$/.test(referrerParam) && referrerParam.toLowerCase() !== connectedEvmAccount.toLowerCase())
+          ? referrerParam
+          : '';
+        const vRes = await fetch('/api/v1/airdrop/claim-voucher', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            accountId: session ? session.accountId : '',
+            chain: targetChain,
+            payoutWallet: connectedEvmAccount,
+            referrer: cleanRef
+          })
+        });
+        const vData = await vRes.json();
+        if (!vRes.ok || !vData.voucher) {
+          box.style.color = 'var(--gold)';
+          box.textContent = '⚠️ ' + ((vData && vData.error) || 'Complete 1 Free Boss Raid + 1 Social Quest above first!');
+          return;
+        }
+        const v = vData.voucher;
+        const data = assertCalldataWords(
+          PINNED_SELECTORS.claimGenesisDrop +
+            encUint256(v.base_amount_wei) +
+            encAddress(v.referrer) +
+            encUint256(v.deadline) +
+            encUint8(v.v) +
+            encBytes32(v.r) +
+            encBytes32(v.s),
+          6
+        );
+        box.textContent = `✓ Voucher Signed (${String(v.total_claimant_human || 'CHRONO')})! Confirm claimGenesisDrop in your wallet (0 token approvals)...`;
+        await sendContractTx({
+          targetKind: 'chrono',
+          data,
+          valueWei: 0n,
+          label: `Claim ${String(v.total_claimant_human || 'CHRONO')} Genesis Drop`,
+          onConfirmed: async (net, txHash) => {
+            box.style.color = 'var(--success)';
+            renderConfirmedTxNotice(
+              box,
+              `🎉 Minted ${String(v.total_claimant_human || 'CHRONO')} to your wallet!`,
+              net.blockExplorerUrls[0],
+              txHash
+            );
+            await checkChronoAirdropEligibility(connectedEvmAccount);
+          }
+        });
+      } catch (err) {
+        box.style.color = 'var(--danger)';
+        box.textContent = 'Airdrop claim error: ' + (err.message || String(err));
+      }
+    }
+
+    async function txBurnChronoForOverdrive() {
+      const box = document.getElementById('airdropCheckResult');
+      if (!connectedEvmAccount) {
+        await connectExternalWallet();
+        if (!connectedEvmAccount) return;
+      }
+      const data = assertCalldataWords(PINNED_SELECTORS.burnForOverdrive + encUint256(1n), 1);
+      await sendContractTx({
+        targetKind: 'chrono',
+        data,
+        valueWei: 0n,
+        label: 'ChronoShard.burnForOverdrive(1 • 500 CHRONO -> +5% Raid DMG)',
+        onConfirmed: async () => {
+          box.style.color = 'var(--gold)';
+          box.textContent = '🔥 500 $CHRONO Burned! Permanent +5% Raid Damage Overdrive unlocked on-chain!';
+          await checkChronoAirdropEligibility(connectedEvmAccount);
+          await refreshArmoryAndStreakHud(connectedEvmAccount);
+        }
+      });
+    }
+
+    function shareAirdropInviteLink() {
+      const inpW = (document.getElementById('inpAirdropWallet') && document.getElementById('inpAirdropWallet').value.trim()) || '';
+      const validChecked = /^0x[0-9a-fA-F]{40}$/.test(inpW) ? inpW : '';
+      const refAddr = connectedEvmAccount || validChecked || (session && (session.payoutWallet || session.accountId)) || '';
+      const link = /^0x[0-9a-fA-F]{40}$/.test(refAddr)
+        ? `${window.location.origin}/airdrop/${refAddr}?pact=${refAddr}`
+        : `${window.location.origin}/airdrop`;
+      const msg = '🪂 Checked my Sonic & Kaia wallet on ChronoRaid Arena — Dual-AI Audited (Qwen 4Max + Gemini, 0 approvals) & active wallets qualify for 12,500 CHRONO (5x Founding 100) + 2,500 CHRONO 2-sided referral bonus! Check your 0x wallet: $S #Kaia #Sonic #Airdrop';
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      document.getElementById('statusToast').style.color = 'var(--success)';
+      document.getElementById('statusToast').textContent = '✓ Copied +2,500 $CHRONO 2-Sided Invite Link!';
+      if (isInsideTelegramMiniApp) {
+        const tgUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(msg);
+        if (tgWebApp && tgWebApp.openTelegramLink) tgWebApp.openTelegramLink(tgUrl);
+        else window.open(tgUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(link), '_blank', 'noopener,noreferrer');
+    }
+
+    // Bind all DOM Event Listeners cleanly under Level-3 Nonce CSP (zero inline onclick attributes)
+    (function wireDomEvents() {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLang = btn.dataset.lang;
+          applyTranslations();
+        });
+      });
+
+      const on = (id, evName, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(evName, fn);
+      };
+
+      on('topHeaderTgPill', 'click', () => {
+        if (session && session.accountId) {
+          fetch('/api/v1/quests/claim', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({ accountId: session.accountId, questId: 'tg_channel' })
+          }).then((r) => r.json()).then((d) => {
+            if (d && d.claimedQuests) {
+              session.bonusFreeMoves = d.bonusFreeMoves;
+              session.claimedQuests = d.claimedQuests;
+              updateQuotaBadge(d);
+            }
+          }).catch(() => {});
+        }
+      });
+      on('topAirdropJumpCard', 'click', () => scrollToAirdropPortal());
+      on('bossStage', 'click', (e) => {
+        if (e && e.target && e.target.id === 'bossCore') return;
+        triggerAttack('lightning');
+      });
+      on('bossCore', 'click', () => triggerAttack('lightning'));
+      on('introStrikePrompt', 'click', () => launchIntroFirstStrike());
+      on('btnSkillLightning', 'click', () => triggerAttack('lightning'));
+      on('btnSkillBlade', 'click', () => triggerAttack('blade'));
+      on('btnSkillNova', 'click', () => triggerAttack('nova'));
+      on('btnToggleSfx', 'click', () => toggleRaidSfx());
+      syncSfxButtonUi();
+      on('btnSettle', 'click', () => settleRaidBurst(false));
+      on('btnArenaBurnOverdrive', 'click', () => txBurnChronoForOverdrive());
+      on('btnArenaForgeRelic', 'click', () => txForgeRelicOnChain());
+      on('btnPass', 'click', () => txPurchasePassOnChain());
+      on('btnLockBounty', 'click', () => bindPayoutAndClaimFirstBlood());
+      on('btnVictoryClaimBounty', 'click', () => txClaimDailyBountyOnChain());
+      on('btnVictoryForgeRelic', 'click', () => txForgeRelicOnChain());
+      on('btnVictoryJumpAirdrop', 'click', () => scrollToAirdropPortal());
+      on('btnVictoryShareReceipt', 'click', () => shareBattleReceiptCard());
+
+      on('btnCheckAirdrop', 'click', () => checkChronoAirdropEligibility());
+      on('btnAirdropUseWallet', 'click', () => connectExternalWallet());
+      on('btnAirdropHeroStrike', 'click', () => {
+        if (lastSettledDamage > 0 || (session && Number(session.sponsoredMovesUsed || 0) >= 1)) {
+          const aw = document.getElementById('inpAirdropWallet');
+          if (aw) { try { aw.focus(); } catch (_) {} }
+          return;
+        }
+        runInstantThreeHitCombo('airdropHero');
+      });
+      on('btnAirdropQuickRaid', 'click', () => executeOneTapAirdropRaidUnlock());
+      on('btnAirdropQuickQuest', 'click', () => completeVanguardQuest('tg_channel'));
+      on('btnGaslessPushSonic', 'click', () => requestGaslessChronoPush('sonic'));
+      on('btnGaslessPushKaia', 'click', () => requestGaslessChronoPush('kaia'));
+      on('btnClaimChronoSonic', 'click', () => txClaimChronoGenesisOnChain('sonic'));
+      on('btnClaimChronoKaia', 'click', () => txClaimChronoGenesisOnChain('kaia'));
+      on('btnAirdropForgeRelic', 'click', () => txForgeRelicOnChain());
+      on('btnBurnChrono', 'click', () => txBurnChronoForOverdrive());
+      on('btnShareAirdropBadge', 'click', () => shareAirdropInviteLink());
+
+      on('topPillTg', 'click', () => completeVanguardQuest('tg_channel'));
+      on('topPillX', 'click', () => completeVanguardQuest('x_follow'));
+      on('btnCodexToggle', 'click', () => toggleLoreCodex());
+      on('btnQuestTg', 'click', () => completeVanguardQuest('tg_channel'));
+      on('btnQuestX', 'click', () => completeVanguardQuest('x_follow'));
+      on('btnQuestShare', 'click', () => completeVanguardQuest('x_repost_ref'));
+
+      on('btnClaimRef', 'click', () => registerReferral());
+      on('refBox', 'click', () => {
+        if (!currentRefCopyUrl) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(currentRefCopyUrl).catch(() => {});
+        document.getElementById('statusToast').textContent = '✓ Copied 15% Referral Link!';
+      });
+      on('btnShareViralX', 'click', () => shareViral('x'));
+      on('btnShareViralTg', 'click', () => shareViral('telegram'));
+      on('btnShareViralLine', 'click', () => shareViral('line'));
+
+      on('btnConnectWeb3', 'click', () => connectExternalWallet());
+      on('btnSwitchKaia', 'click', () => switchActiveChain('kaia'));
+      on('btnSwitchSonic', 'click', () => switchActiveChain('sonic'));
+      on('btnTxPass', 'click', () => txPurchasePassOnChain());
+      on('btnTxRaid', 'click', () => txEnterRaidOnChain());
+      on('btnTxForge', 'click', () => txForgeRelicOnChain());
+      on('btnTxClaimBounty', 'click', () => txClaimDailyBountyOnChain());
+      on('btnTxWithdraw', 'click', () => txWithdrawOnChain());
+      on('btnSignVoucher', 'click', () => signLatestVoucher());
+      on('btnSyncVault', 'click', () => loadOnChainVaultState());
+
+      on('linkRailKaia', 'click', (e) => { e.preventDefault(); initSession('kaia'); });
+      on('linkRailSonic', 'click', (e) => { e.preventDefault(); initSession('sonic'); });
+    })();
+
+    (function bootFromRoute() {
+      const p = window.location.pathname;
+      if (p === '/airdrop' || badgeUrlWallet) {
+        const pf = document.querySelector('.phone-frame');
+        if (pf) pf.classList.add('airdrop-first');
+      }
+      const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      let bootLang = '';
+      let bootChain = '';
+      if (p === '/ko' || qLang === 'ko') { bootLang = 'ko'; bootChain = 'kaia'; }
+      else if (p === '/ja' || qLang === 'ja') { bootLang = 'ja'; bootChain = 'kaia'; }
+      else if (p === '/vi' || qLang === 'vi') { bootLang = 'vi'; bootChain = 'kaia'; }
+      else if (p === '/sonic-game') { bootChain = 'sonic'; }
+      else if (p === '/kaia-game') { bootChain = 'kaia'; }
+      if (bootLang && I18N[bootLang]) {
+        currentLang = bootLang;
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.lang === bootLang);
+        });
+        applyTranslations();
+      }
+      initSession(bootChain);
+    })();
+  </script>
+</body>
+</html>

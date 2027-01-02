@@ -1,0 +1,14 @@
+{
+  "name": "@chronoraid/web-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-portrait Boss Raid UI with invisible Kaia (LINE Mini Dapp) and Sonic (Passkey AA) routing",
+  "scripts": {
+    "dev": "echo 'Run Next.js/Vite dev server on port 3000'",
+    "build": "echo 'Build static bundle for Cloudflare Pages'",
+    "test": "node --test src/chainRouter.test.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}

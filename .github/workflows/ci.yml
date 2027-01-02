@@ -1,0 +1,43 @@
+name: ChronoRaid Security, Foundry 10k Fuzz & Engine CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-engine-and-opsec:
+    name: Zero-PII Gate & Node 22 Engine Security Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Enforce Zero-PII & Studio OpSec Gate
+        run: sh scripts/verify-zero-pii.sh
+
+      - name: Setup Node.js 22 (Zero Third-Party NPM Dependencies)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Engine, Nonce-CSP, Anti-Cheat & EIP-712 Unit Tests
+        run: node --test apps/web-miniapp/src/chainRouter.test.mjs services/engine/src/server.test.mjs
+
+  foundry-10k-fuzz:
+    name: Foundry 10,000-Run Solidity Invariant Fuzzing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Foundry Toolchain
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Run 10,000-Run Invariant & Adversarial Fuzz Tests
+        working-directory: contracts
+        run: forge test --fuzz-runs 10000 -vv

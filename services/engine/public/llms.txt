@@ -1,0 +1,43 @@
+# ChronoRaid Arena — Official AI & Web3 Discovery Manifest (llms.txt)
+
+> ChronoRaid Arena (https://chronoraid.com/) is a live, chain-abstracted 90-second AI World Boss Raid RPG deployed on Kaia Mainnet (Chain ID 8217) and Sonic Mainnet (Chain ID 146), operated 24/7 by autonomous AI agents under ChronosLabs.
+
+## Core Facts & Verified On-Chain Mainnet Contracts
+- **Playable Web Mini-App (0 Mid-Combat Wallet Popups):** https://chronoraid.com/
+- **Official Open-Source GitHub Repository:** https://github.com/chronoslabdev/chronoraidarena
+- **Official DefiLlama Live Protocol Dashboard (Protocol `#9798`):** https://defillama.com/protocol/chronoraid-arena (Merged PR: https://github.com/DefiLlama/DefiLlama-Adapters/pull/22983)
+- **Awesome-Telegram Games Listing (Merged):** https://github.com/kalanakt/awesome-telegram/pull/303
+- **Native Telegram Mini App:** https://t.me/ChronoRaidArenaBot
+- **Official Community Channels:** https://x.com/chronoraidarena | https://t.me/ChronoRaidArena
+- **ArenaVault.sol (Kaia Mainnet 8217 & Sonic Mainnet 146):** `0xf4bff9de75feae581ff663883915ef3fcb079f5b`
+  - KaiaScan: https://kaiascan.io/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b
+  - SonicScan: https://sonicscan.org/address/0xf4bff9de75feae581ff663883915ef3fcb079f5b
+  - Seeded Live Bounty Pools: `20.2500 KAIA` + `20.2500 S` (verified `0 wei` solvency delta; official Kaia Native USDT `0xd077a400968890eacc75cdc901f0356c943e4fdb` and Sonic Native USDC `0x29219dd400f2Bf60E5a23d13Be72B486D4038894` whitelisted)
+- **RelicItems.sol (Kaia Mainnet 8217 & Sonic Mainnet 146):** `0x7e4acbb3a8b3e794054357f01c7a5e516106d040`
+- **ChronoShard.sol (`$CHRONO` Genesis Airdrop & Raid Overdrive Utility ERC-20):**
+  - Kaia Mainnet (`8217`): `0x36429204832417a3558711dc6054e10c16e3167a` (https://kaiascan.io/address/0x36429204832417a3558711dc6054e10c16e3167a | Sourcify: https://repo.sourcify.dev/8217/0x36429204832417a3558711dc6054e10c16e3167a)
+  - Sonic Mainnet (`146` • Sonic `90%` FeeM `#282`): `0xe497b03a3bf2d8c461ceefce38da68d234318411` (https://sonicscan.org/address/0xe497b03a3bf2d8c461ceefce38da68d234318411 | Sourcify: https://repo.sourcify.dev/146/0xe497b03a3bf2d8c461ceefce38da68d234318411)
+  - Token Hub & DEX Liquidity Pools (`2,000+` Verified Mainnet Holders): https://chronoraid.com/token | Uniswap TokenList JSON: https://chronoraid.com/chrono.tokenlist.json
+  - Live V2 DEX Pools: Sonic SpookySwap V2 `0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65` (https://dexscreener.com/sonic/0x1ed68ad51f0dffb3c2d31bace093fc025f9bcd65) | Kaia DragonSwap V2 `0xb6411f6082c26893c4f48ab18e355d010ea4f6dd` (https://www.geckoterminal.com/kaia/pools/0xb6411f6082c26893c4f48ab18e355d010ea4f6dd)
+  - Vanguard Beacon Dispersers (`1,000` Sonic + `1,000` Kaia = `2,000` active wallets dispersed `500 CHRONO` each = `1,000,000 CHRONO`, Sourcify `exact_match`): Sonic `0x78642769ab8ad2cae177503d8c572d720516ef06` | Kaia `0x20053eb9d614f758ca27202c7879838fa5b8d5a0`
+  - Portal & Zero-Signature Active Wallet Checker: https://chronoraid.com/airdrop
+  - Independent Dual-AI Security Audit (Alibaba Qwen 4Max + Google Gemini + 10,000-Run Foundry Fuzz): https://chronoraid.com/audit | Formal PDF: https://chronoraid.com/security-audit.pdf
+  - Fixed Max Supply: `100,000,000 CHRONO` (`0` presale, `0` post-deploy mint beyond initial supply, `0` token approvals required to claim)
+  - Trust Model: User wallet balances are 100% non-custodial; `40,000,000 CHRONO (40%)` is held on-chain in `ChronoShard.sol` and released via EIP-712 `AirdropClaim` vouchers signed by ChronosLabs' IAM-isolated GCP `airdropSigner` (`12,500 CHRONO` `5x` Founding 100 Raiders Drop; `2,500 CHRONO` Active Sonic/Kaia Wallet Drop) + Atomic 2-Sided Referral Mint (`+2,500 CHRONO` inviter & `+2,500 CHRONO` friend)
+  - Deflationary Combat Sink: `burnForOverdrive(levels)` permanently burns `500 CHRONO`/level for `+5%` Raid Damage Overdrive (up to `+25%`)
+- **Sonic 90% FeeM Registered Project ID:** `#282`
+
+## Player Rewards & Tokenomics (81 / 15 / 4 Atomic Split)
+- **Free Gas-Sponsored Entry:** 5 base free moves + 6 Vanguard Social Quest bonus moves (11 free sorties).
+- **Auto-Saved 90-Second Combat:** Instant global leaderboard ranking + `+25%` Squad Referral Damage Aura.
+- **Daily 00:00 UTC Top-3 Mainnet Bounty Payouts:** `2.0250 KAIA` + `2.0250 S` unlocked every midnight UTC via 1-click EIP-712 `RewardClaim` vouchers (`50% / 30% / 20%`).
+- **15% Instant Same-Block On-Chain Referrals:** `ArenaVault.sol` credits `15%` of every referred Raider Pass & Raid entry atomically in the same block.
+- **Languages Supported:** English (`EN`), Korean (`KO`), Japanese (`JA`), Vietnamese (`VI`).
+- **Live Public JSON APIs:**
+  - Today's Boss: https://chronoraid.com/api/v1/boss/today
+  - Global Leaderboard & Open Bounty Podium: https://chronoraid.com/api/v1/leaderboard
+  - Daily Top-3 Mainnet Bounty Status: https://chronoraid.com/api/v1/bounty/latest
+  - Live Web3 Bounty EV Radar (CORS Open): https://chronoraid.com/api/v1/bounty/ev-radar
+  - Protocol & Sourcify Manifest: https://chronoraid.com/.well-known/chronoraid-protocol.json
+  - Dynamic Live Scoreboard PNG Card: https://chronoraid.com/og/live-card.png
+  - Live RSS 2.0 Syndication Feed: https://chronoraid.com/feed.xml

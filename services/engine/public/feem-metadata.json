@@ -1,0 +1,26 @@
+{
+  "name": "ChronoRaid Arena",
+  "description": "90-Second Chain-Abstracted AI World Boss Raid RPG on Sonic & Kaia. Zero mid-combat wallet popups, 81% daily player-funded bounty pool, and 15% instant same-block on-chain referral payouts via ArenaVault.sol.",
+  "image": "https://chronoraid.com/logo-200.png",
+  "image_url": "https://chronoraid.com/logo-200.png",
+  "website": "https://chronoraid.com/",
+  "external_url": "https://chronoraid.com/",
+  "category": "Gaming",
+  "contracts": [
+    "0xf4bff9de75feae581ff663883915ef3fcb079f5b",
+    "0x7e4acbb3a8b3e794054357f01c7a5e516106d040",
+    "0xe497b03a3bf2d8c461ceefce38da68d234318411",
+    "0x78642769ab8ad2cae177503d8c572d720516ef06"
+  ],
+  "socials": {
+    "github": "https://github.com/chronoslabdev/chronoraidarena",
+    "twitter": "https://x.com/chronoraidarena",
+    "telegram": "https://t.me/ChronoRaidArena",
+    "telegram_mini_app": "https://t.me/ChronoRaidArenaBot"
+  },
+  "attributes": [
+    { "trait_type": "Studio", "value": "ChronosLabs" },
+    { "trait_type": "Genre", "value": "90s Boss Raid RPG" },
+    { "trait_type": "Chains", "value": "Sonic (146) & Kaia (8217)" }
+  ]
+}
